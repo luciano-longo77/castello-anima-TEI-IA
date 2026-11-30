@@ -712,7 +712,7 @@
         <encodingDesc>
             <p xml:base="abstract">
                 <seg n="1"> Questo teiHeader descrive un modello di edizione digitale avanzata del <title ref="#castello-anima">Castello dell’anima</title> di Teresa di San Geronimo, fondato su una trascrizione interpretativa a normalizzazione grafica dichiarata (cfr. la editorialDecl e la Nota al testo, Criteri di trascrizione), integrata con la descrizione materiale del testimone (mani, inchiostri, ductus, ritracciature) e con un sistema tassonomico esteso, progettato per rendere computabili le funzioni retoriche, i nodi dottrinali, gli stati mistici e le operazioni prudenziali tipiche della scrittura tardo-seicentesca soggetta a sorveglianza inquisitoriale. Il modello adotta una segmentazione granulare (div, p, seg) collegata ai facsimili e articolata secondo la progressione mistica dei tre Libri (incipientes, proficientes, perfectae). </seg>
-                <seg n="2"> Le normalizzazioni grafiche sono applicate silenziosamente e dichiarate una volta per tutte; le sole varianti d'autrice sostanziali (aggiunte, cassature, sostituzioni) sono rese con l'apparato critico in segmentazione parallela (app/lem/rdg), mentre le integrazioni editoriali restano segnalate (supplied/gap) e lo strato prudenziale tardivo a inchiostro scuro con retrace. L'encoding incorpora inoltre una pipeline IA controllata (expert-in-the-loop), impiegata esclusivamente per la generazione di eventi controfattuali (rimozione, ripristino dello stato anteriore a revisioni d'autrice — cassature o aggiunte —, integrazione di citazioni), sottoposti a controllo filologico expert-in-the-loop e utili alla misurazione dell'effetto della perturbazione su (1) chiarezza argomentativa, (2) coesione locale e (3) stabilità dottrinale percepita. L'insieme forma una infrastruttura editoriale FAIR, replicabile e orientata alla ricerca, capace di connettere la materialità del manoscritto con la dinamica prudenziale del testo mistico post-tridentino e di offrire un modello TEI interoperabile per future edizioni digitali di corpora affini. </seg>
+                <seg n="2"> Le normalizzazioni grafiche sono applicate silenziosamente e dichiarate una volta per tutte; le sole varianti d'autrice sostanziali (aggiunte, cassature, sostituzioni) sono rese con l'apparato critico in segmentazione parallela (app/lem/rdg), mentre le integrazioni editoriali restano segnalate (supplied/gap) e lo strato prudenziale tardivo a inchiostro scuro con retrace. L'encoding incorpora inoltre una pipeline IA controllata (expert-in-the-loop), impiegata esclusivamente per la generazione di eventi controfattuali (rimozione, ripristino dello stato anteriore a revisioni, d'autrice o di mano esterna, cassature o aggiunte, integrazione di citazioni), sottoposti a controllo filologico expert-in-the-loop e utili alla misurazione dell'effetto della perturbazione su (1) chiarezza argomentativa, (2) coesione locale e (3) stabilità dottrinale percepita. L'insieme forma una infrastruttura editoriale FAIR, replicabile e orientata alla ricerca, capace di connettere la materialità del manoscritto con la dinamica prudenziale del testo mistico post-tridentino e di offrire un modello TEI interoperabile per future edizioni digitali di corpora affini. </seg>
             </p>
 
             <projectDesc>
@@ -790,7 +790,7 @@
                     expert-in-the-loop e successivamente reimportati nel TEI come letture
                     alternative tramite <code>app</code>/<code>lem</code>/<code>rdg</code>, così da consentire
                     misurazioni comparative su: (D1) chiarezza argomentativa (incremento o riduzione
-                    delle ambiguità), (D2) coesione locale (continuità tematico‑referenziale), (D3)
+                    delle ambiguità), (D2) coesione strutturale (catene semantiche), (D3)
                     stabilità dottrinale percepita (oscillazioni della cornice teologica). </p>
                 
                 <p n="9"> Il progetto implementa un workflow completo: definizione
@@ -1598,7 +1598,7 @@
                             (-CIT).</catDesc>
                     </category>
                     <category xml:id="workflow-recupero-cancellature">
-                        <catDesc>Scenario controfattuale: ripristino dello stato anteriore a una revisione d'autrice (cassatura recuperata o aggiunta rimossa) 
+                        <catDesc>Scenario controfattuale: ripristino dello stato anteriore a una revisione, d'autrice o di mano esterna, (cassatura recuperata o aggiunta rimossa) 
                             (+TEXTsub).</catDesc>
                     </category>
                     <category xml:id="workflow-aggiunta">
@@ -1926,7 +1926,12 @@
             <mets:metsPtr xmlns:mets="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
-                        <change when="2026-09-09" who="#editor">Normalizzazione delle sigle citazionali (Sal in Ps, Fil in Phil, Tm in Tim, Gn in Gen) e della numerazione salmica alla sola Vulgata; correzione di riferimenti biblici; ripristino degli schemi vendorizzati nella dichiarazione xml-model del teiText; allineamento del modello IA dichiarato a Claude Opus 4.8.</change>
+                        <change when="2026-11-30" who="#editor" ana="#fase-quality-assurance"> 
+                        Allineamento terminologico e descrittivo: «coesione locale» → «coesione strutturale» (D2, catene semantiche) 
+                        e descrizione di +TEXTsub estesa alla mano esterna nel catDesc di workflow-recupero-cancellature, per coerenza 
+                        con il paper e con l'apparato variants. </change>
+                        <change when="2026-09-09" who="#editor">Normalizzazione delle sigle citazionali
+                         (Sal in Ps, Fil in Phil, Tm in Tim, Gn in Gen) e della numerazione salmica alla sola Vulgata; correzione di riferimenti biblici; ripristino degli schemi vendorizzati nella dichiarazione xml-model del teiText; allineamento del modello IA dichiarato a Claude Opus 4.8.</change>
                         <change when="2026-08-22" who="#editor">Aggiunte le catene semantiche del Libro I nello standOff semantic-chains 
                             (40 linkGrp type="tema", inclusi intertesto biblico e liturgico), fondate sulle aree del semantic-focus. 
                             Lo strato passa a 199 linkGrp su tutti e tre i libri (Libro I 40, Libro II 46, Libro III 113): 
