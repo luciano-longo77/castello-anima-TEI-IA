@@ -260,7 +260,7 @@ oscillazione dice *quanto il discorso dipende da esso*. È qui — e non nel val
 perturbazione verifica è ΔI. La variazione si proietta su tre dimensioni osservabili:
 
 - **D1 — chiarezza argomentativa** (riduzione delle ambiguità nei nodi sensibili);
-- **D2 — coesione locale** (continuità tematica e referenziale col contesto);
+- **D2 — coesione strutturale** (misurata sulle catene semantiche che legano il segmento agli altri);
 - **D3 — stabilità dottrinale percepita** (persistenza/oscillazione della cornice teologica).
 
 Un ΔI ampio a fronte di una `-CIT` segnala un nodo che *dipende* dal proprio presidio; un ΔI
@@ -271,7 +271,7 @@ da postulato a evidenza verificabile.
 
 L'IA agisce come **perturbatore controllato**, mai come interprete:
 
-- modello, parametri (**temperatura, top-p, seed**), prompt e audit-trail sono fissati e
+- modello, parametri (**temperatura, top-p; seed nominale**), prompt e audit-trail sono fissati e
   registrati nel blocco `xenoData` del teiHeader;
 - ogni output è sottoposto a controllo **expert-in-the-loop**: l'IA propone la perturbazione,
   il filologo ne stabilisce l'accettabilità dottrinale, teologica e stilistica;
