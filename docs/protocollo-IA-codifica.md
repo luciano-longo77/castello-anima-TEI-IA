@@ -146,7 +146,7 @@ Output: il frammento + la riga di anagrafe.
 ```
 **CODIFICA.** La variante approvata **non entra nel teiText**: si registra nell'apparato standoff **esterno** `variants/castello-anima-variants.xml` come `<app loc="<SEG_ID>" type="workflow-*">` con `<lem wit="#txt-c">…</lem>` e `<rdg resp="#AI_controllata" cert="…">…</rdg>`. L'operazione sta su **`@type`** (token: `workflow-rimozione` / `workflow-recupero-cancellature` / `workflow-aggiunta`), **non** su `@ana`: la tassonomia `workflow` è nel `teiHeader` (riservata al `revisionDesc`) e la guardia E2 risolve gli `@ana` del testo solo contro `tassonomia-gh.xml`.
 
-**VERIFICA**: `jing "$RNG" variants/castello-anima-variants.xml` (ben formato + valido) **+** una riga in `logs/runs.tsv` (`locus_id · operation · seed · prompt_hash · output_hash · reviewer · esito · notes`; `esito` ∈ `approvata · respinta · non-eseguibile`). Le operazioni sottrattive non toccano il teiText, quindi non richiedono la catena §3 sul testo; l'additiva, se e quando la citazione integrata venisse promossa nel testo di lettura, ricadrebbe sotto il **Task E** e la catena §3.
+**VERIFICA**: `jing "$RNG" variants/castello-anima-variants.xml` (ben formato + valido) **+** una riga in `logs/runs.tsv` (`locus_id · operation · seed · model · prompt_hash · output_hash · reviewer · esito · notes`; `esito` ∈ `approvata · respinta · non-eseguibile`). Le operazioni sottrattive non toccano il teiText, quindi non richiedono la catena §3 sul testo; l'additiva, se e quando la citazione integrata venisse promossa nel testo di lettura, ricadrebbe sotto il **Task E** e la catena §3.
 
 ## 3. Catena di verifica (identica alla CI)
 Dal root del repository. Ogni comando che fallisce è un blocco da correggere prima di consegnare.
@@ -526,7 +526,7 @@ Output: the fragment + the anagrafe row.
 ```
 **ENCODING.** The approved variant **does not enter the teiText**: it is recorded in the **external** standoff apparatus `variants/castello-anima-variants.xml` as `<app loc="<SEG_ID>" type="workflow-*">` with `<lem wit="#txt-c">…</lem>` and `<rdg resp="#AI_controllata" cert="…">…</rdg>`. The operation goes on **`@type`** (token: `workflow-rimozione` / `workflow-recupero-cancellature` / `workflow-aggiunta`), **not** on `@ana`: the `workflow` taxonomy lives in the `teiHeader` (reserved for `revisionDesc`), and the E2 guard resolves the text's `@ana` only against `tassonomia-gh.xml`.
 
-**VERIFY**: `jing "$RNG" variants/castello-anima-variants.xml` (well-formed + valid) **+** one row in `logs/runs.tsv` (`locus_id · operation · seed · prompt_hash · output_hash · reviewer · esito · notes`; `esito` ∈ `approvata · respinta · non-eseguibile`). Subtractive operations do not touch the teiText, so they do not require the §3 chain on the text; the additive one, if and when the integrated citation were promoted into the reading text, would fall under **Task E** and the §3 chain.
+**VERIFY**: `jing "$RNG" variants/castello-anima-variants.xml` (well-formed + valid) **+** one row in `logs/runs.tsv` (`locus_id · operation · seed · model · prompt_hash · output_hash · reviewer · esito · notes`; `esito` ∈ `approvata · respinta · non-eseguibile`). Subtractive operations do not touch the teiText, so they do not require the §3 chain on the text; the additive one, if and when the integrated citation were promoted into the reading text, would fall under **Task E** and the §3 chain.
 
 ## 3. Verification chain (identical to CI)
 From the repo root. Any failing command is a block to fix before shipping.
