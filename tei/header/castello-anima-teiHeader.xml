@@ -1598,7 +1598,7 @@
                             (-CIT).</catDesc>
                     </category>
                     <category xml:id="workflow-recupero-cancellature">
-                        <catDesc>Scenario controfattuale: ripristino dello stato anteriore a una revisione d'autrice o di mano esterna, (cassatura recuperata o aggiunta rimossa) 
+                        <catDesc>Scenario controfattuale: ripristino dello stato anteriore a una revisione d'autrice o di mano esterna (cassatura recuperata o aggiunta rimossa) 
                             (+TEXTsub).</catDesc>
                     </category>
                     <category xml:id="workflow-aggiunta">
