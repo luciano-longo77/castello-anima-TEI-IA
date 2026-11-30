@@ -38,10 +38,10 @@ Questo repository documenta un progetto che integra **TEI interpretativo** e **I
 - **(O4)** Implementare una **pipeline AI controllata** che consente:
 
   * **rimozione** di un dispositivo testuale dal testo **(`-CIT`)**,
-  * **ripristino** dello stato anteriore a una revisione d'autrice — cassatura recuperata o aggiunta rimossa — **(`+TEXTsub`)**,
+  * **ripristino** dello stato anteriore a una revisione, d'autrice o di mano esterna, — cassatura recuperata o aggiunta rimossa — **(`+TEXTsub`)**,
   * **integrazione** per esteso di una citazione richiamata ma non riportata **(`+CIT`)**,
 
-con successiva **valutazione degli effetti** su chiarezza argomentativa, coesione locale e stabilità dottrinale percepita.
+con successiva **valutazione degli effetti** su chiarezza argomentativa, coesione strutturale e stabilità dottrinale percepita.
 
 ---
 
@@ -97,7 +97,7 @@ L'**apparato standoff esterno** delle varianti controfattuali della pipeline IA 
 
 ### `/logs`
 
-Il **registro tracciabile** della pipeline IA e le **misure** del pilota. `runs.tsv` — una riga per run (seed, hash di prompt/output, reviewer, esito) — rende ogni esperimento **rigenerabile**; accanto stanno i file derivati delle misure: `delta-I.tsv` (indice d'impatto, ΔI), `D1-D3.tsv` (chiarezza **D1** / stabilità dottrinale **D3**), `D2-pilot.tsv` (coesione strutturale, rigenerabile con `tools/delta_cohesion.py`) e `T10-aggregato.tsv` (join finale, fonte dei grafici del §4).
+Il **registro tracciabile** della pipeline IA e le **misure** del pilota. `runs.tsv` — una riga per run (modello, seed, hash di prompt/output, reviewer, esito) — rende ogni esperimento **rigenerabile**; accanto stanno i file derivati delle misure: `delta-I.tsv` (indice d'impatto, ΔI), `D1-D3.tsv` (chiarezza **D1** / stabilità dottrinale **D3**), `D2-pilot.tsv` (coesione strutturale, rigenerabile con `tools/delta_cohesion.py`) e `T10-aggregato.tsv` (join finale, fonte dei grafici del §4).
 ➡️ [Leggi il README di `logs/`](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/logs/README.md).
 
 ### `/.github/workflows`
@@ -160,14 +160,14 @@ N e A si assegnano per **bande** (l'annotatore sceglie la banda, non il decimale
 La pipeline opera su eventi controfattuali generati sotto controllo, secondo tre procedure:
 
 - **`-CIT`**: rimozione di un dispositivo testuale (glossa o citazione) per valutare l'effetto della sua assenza;
-- **`+TEXTsub`**: ripristino dello stato anteriore a una revisione d'autrice — recupero di una cassatura o rimozione di un'aggiunta successiva — quando il manoscritto lo permette;
+- **`+TEXTsub`**: ripristino dello stato anteriore a una revisione, d'autrice o di mano esterna, — recupero di una cassatura o rimozione di un'aggiunta successiva — quando il manoscritto lo permette;
 - **`+CIT`**: integrazione per esteso di una citazione che l'autrice richiama senza riportarne le parole.
 
 Ogni evento è sottoposto a:
 
-1. generazione controllata, con seed deterministico per garantire replicabilità,
+1. generazione controllata, deterministica per le operazioni sottrattive e tracciata per l'integrazione con modello, prompt e hash dell'output,
 2. verifica esperta (*expert-in-the-loop*),
-3. rianalisi TEI con misurazione dell'impatto su chiarezza argomentativa, coesione locale e stabilità dottrinale percepita.
+3. rianalisi TEI con misurazione dell'impatto su chiarezza argomentativa, coesione strutturale e stabilità dottrinale percepita.
 
 > **Trasparenza sull'uso dell'IA.** Se e come strumenti di IA sono stati impiegati nel repository è dichiarato per esteso in [`AI-USE.md`](AI-USE.md): la responsabilità scientifica e autoriale resta interamente **umana**.
 
