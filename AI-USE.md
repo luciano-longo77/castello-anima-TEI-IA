@@ -13,15 +13,15 @@ Nell'ottica della **trasparenza** e dell'integrità della ricerca, questo docume
 ### Strumenti impiegati
 Non tutti gli strumenti elencati sono usati in ogni fase; la sezione **«Ambiti d'uso»** specifica l'impiego effettivo.
 
-- **Claude / Claude Code (Anthropic)** — assistente conversazionale e di programmazione.
-- **Google Gemini** e **Gemini Notebook** — assistente conversazionale e analisi/sintesi di documenti.
+- **Claude (claude-opus-4-8) / Claude Code (Anthropic)** — assistente conversazionale e di programmazione.
+- **Google Gemini** e **Gemini Notebook** — assistente conversazionale e analisi/sintesi di documenti; e modello di riserva della pipeline, configurato e mai invocato.
 - **Elicit** (elicit.com) — assistente di ricerca per il reperimento e la sintesi della letteratura scientifica.
 - **Litmaps** (litmaps.com) — mappatura e visualizzazione delle reti di citazioni della letteratura scientifica.
 
 ### Ambiti d'uso
 L'IA è stata usata come **strumento di supporto** per:
 - **Codifica TEI** — compiti tecnici e ripetitivi (controlli di validità XML/TEI, coerenza della marcatura, bozze di script di verifica) e **test di protocolli di trascrizione automatizzata**;
-- **Esperimenti controfattuali controllati** (Fase 2) — generazione di *varianti sperimentali* di singoli luoghi (rimozione di una citazione `-CIT`, ripristino dello stato anteriore a una revisione d'autrice (cassatura o aggiunta) `+TEXTsub`, integrazione di una citazione richiamata `+CIT`) al **solo scopo di misurarne l'effetto** su chiarezza, coesione e stabilità dottrinale. Ogni variante è **validata dall'editore** (l'IA *propone, non decide*; nessuna fonte inventata — la citazione deve esistere nell'anagrafe), è **tracciata** (seed, hash, esito in `logs/runs.tsv`) e **non entra mai nel testo costituito**: resta in un apparato standoff *esterno* (`variants/`), separato dall'edizione. Metodo in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
+- **Esperimenti controfattuali controllati** (Fase 2) — generazione di *varianti sperimentali* di singoli luoghi (rimozione di una citazione `-CIT`, ripristino dello stato anteriore a una revisione, d'autrice o di mano esterna, (cassatura o aggiunta) `+TEXTsub`, integrazione di una citazione richiamata `+CIT`) al **solo scopo di misurarne l'effetto** su chiarezza, coesione e stabilità dottrinale. Ogni variante è **validata dall'editore** (l'IA *propone, non decide*; nessuna fonte inventata — la citazione deve esistere nell'anagrafe), è **tracciata** (modello, seed, hash, esito in `logs/runs.tsv`) e **non entra mai nel testo costituito**: resta in un apparato standoff *esterno* (`variants/`), separato dall'edizione. Metodo in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
 - **Ricognizione bibliografica** — reperimento, mappatura e sintesi preliminare della letteratura (Elicit, Litmaps), sempre con **verifica diretta** di ogni fonte e citazione da parte dell'autore.
 
 ### Supervisione umana e responsabilità
@@ -59,15 +59,15 @@ In the spirit of **transparency** and research integrity, this document clearly 
 ### Tools used
 Not all listed tools are used at every stage; the **"Scope of use"** section specifies actual use.
 
-- **Claude / Claude Code (Anthropic)** — conversational and coding assistant.
-- **Google Gemini** and **Gemini Notebook** — conversational assistant and document analysis/synthesis.
+- **Claude (claude-opus-4-8) / Claude Code (Anthropic)** — conversational and coding assistant.
+- **Google Gemini** and **Gemini Notebook** — conversational assistant and document analysis/synthesis; and the pipeline's fallback model, configured and never invoked.
 - **Elicit** (elicit.com) — research assistant for finding and summarising scholarly literature.
 - **Litmaps** (litmaps.com) — mapping and visualisation of scholarly citation networks.
 
 ### Scope of use
 AI was used as a **supporting tool** for:
 - **TEI encoding** — technical and repetitive tasks (XML/TEI validity checks, markup consistency, drafts of verification scripts) and **testing of automated transcription protocols**;
-- **Controlled counterfactual experiments** (Phase 2) — generation of *experimental variants* of individual loci (citation removal `-CIT`, restoration of the state prior to an authorial revision (a cancellation or an addition) `+TEXTsub`, integration of an alluded citation `+CIT`) **solely to measure their effect** on clarity, cohesion and doctrinal stability. Every variant is **editor-validated** (the AI *proposes, does not decide*; no invented sources — the citation must exist in the authority list), **traced** (seed, hash, outcome in `logs/runs.tsv`) and **never enters the constituted text**: it stays in an *external* standoff apparatus (`variants/`), separate from the edition. Method in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
+- **Controlled counterfactual experiments** (Phase 2) — generation of *experimental variants* of individual loci (citation removal `-CIT`, restoration of the state prior to a revision, authorial or by an external hand, (a cancellation or an addition) `+TEXTsub`, integration of an alluded citation `+CIT`) **solely to measure their effect** on clarity, cohesion and doctrinal stability. Every variant is **editor-validated** (the AI *proposes, does not decide*; no invented sources — the citation must exist in the authority list), **traced** (model, seed, hash, outcome in `logs/runs.tsv`) and **never enters the constituted text**: it stays in an *external* standoff apparatus (`variants/`), separate from the edition. Method in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
 - **Bibliographic reconnaissance** — finding, mapping and preliminary summarising of the literature (Elicit, Litmaps), always with the author's **direct verification** of every source and citation.
 
 ### Human oversight and responsibility
