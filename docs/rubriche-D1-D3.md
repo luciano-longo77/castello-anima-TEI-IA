@@ -21,10 +21,11 @@ Ogni rubrica si applica a **entrambe** le letture del locus: il `<lem>` (**testo
 
 ## Procedura (expert-in-the-loop)
 
-L'**IA propone** un punteggio con una **motivazione** di una riga; l'**editore assegna** il punteggio
-definitivo (è l'autorità sul giudizio interpretativo, come sul re-banding di ΔI). Se il punteggio
-dell'editore diverge da quello proposto, si registrano **entrambi** (colonna `note`): la divergenza è un
-dato, non un errore. Nessun punteggio è "automatico".
+I punteggi **D1** e **D3** sono **assegnati dall'editore**, autorità sul giudizio interpretativo (come sul
+re-banding di ΔI), con una **motivazione** di una riga nella colonna `note` di `logs/D1-D3.tsv`
+(`rater=#editor`). Nessun punteggio è «automatico»: la valutazione è umana e documentata. Nella pipeline
+l'IA **esegue** le operazioni controfattuali (−CIT, +TEXTsub, +CIT), ma **non** assegna i punteggi di
+chiarezza e stabilità.
 
 ## D1 — Chiarezza argomentativa
 
