@@ -1926,6 +1926,13 @@
             <mets:metsPtr xmlns:mets="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+                        <change when="2026-12-02" who="#editor" ana="#fase-quality-assurance">
+                            Normalizzazione di note/@type. Vocabolario chiuso ampliato sugli usi reali a 27 valori
+                            (nessuna fusione, sfumature conservate) e dichiarato nella guida (sezione "Valori ammessi").
+                            Tipizzate le 16 note prive di @type (8 descriptive, 5 role, 1 archival, 1 historical, 1 editorial
+                            per il placeholder nel sourceDoc) e unificato relations in relation. Aggiunta la guardia
+                            note_type_guard.py al workflow Validate Text: controllo rigido che ogni note/@type sia presente
+                            e fra i valori dichiarati nella guida (unica fonte di verita). 51 note tutte conformi; CI verde. </change>
                         <change when="2026-11-30" who="#editor" ana="#fase-quality-assurance"> 
                         Allineamento terminologico e descrittivo: «coesione locale» → «coesione strutturale» (D2, catene semantiche) 
                         e descrizione di +TEXTsub estesa alla mano esterna nel catDesc di workflow-recupero-cancellature, per coerenza 
