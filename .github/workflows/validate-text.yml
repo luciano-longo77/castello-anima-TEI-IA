@@ -87,6 +87,8 @@ jobs:
         run: python3 .github/workflows/scripts/whitespace_guard.py "$TEXT"
       - name: Guardia note/@type (vocabolario chiuso delle note)
         run: python3 .github/workflows/scripts/note_type_guard.py "$TEXT" tei/header/castello-anima-teiHeader.xml docs/teiText-guida-codifica.md
+      - name: Guardia valori d'attributo (tabella §2.1)
+        run: python3 .github/workflows/scripts/attr_values_guard.py "$TEXT"
       - name: Guardia Schematron indice d'impatto (bande + ancore + formula)
         run: |
           python3 - <<'PY'
