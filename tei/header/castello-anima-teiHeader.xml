@@ -2407,6 +2407,6 @@
             </revisionDesc>
     </teiHeader>
     <sourceDoc>
-        <note/>
+        <note type="editorial"/>
     </sourceDoc>
 </TEI>
