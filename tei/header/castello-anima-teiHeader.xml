@@ -176,16 +176,16 @@
                 <listPlace>
                     <place xml:id="Palermo">
                         <placeName ref="https://www.geonames.org/2523920">Palermo</placeName>
-                        <note>Luogo di origine e produzione del manoscritto; utilizzato come punto
+                        <note type="descriptive">Luogo di origine e produzione del manoscritto; utilizzato come punto
                             di riferimento geografico</note>
                     </place>
                     <place xml:id="Caltanissetta">
                         <placeName ref="https://www.geonames.org/2525448/caltanissetta.html">Caltanissetta</placeName>
-                        <note>Presunto luogo di permanenza di Suor Teresa</note>
+                        <note type="descriptive">Presunto luogo di permanenza di Suor Teresa</note>
                     </place>
                     <place xml:id="Sicilia">
                         <placeName ref="https://www.geonames.org/2523118/sicily.html">Sicilia</placeName>
-                        <note>Regione di appartenenza del luogo di origine e produzione del
+                        <note type="descriptive">Regione di appartenenza del luogo di origine e produzione del
                             manoscritto</note>
                     </place>
                 </listPlace>
@@ -497,13 +497,13 @@
                         <author>Miguel de Molinos</author>
                         <title>Guida spirituale</title>
                         <date when="1675">1675/1677</date>
-                        <note>Modello strutturale e contenutistico</note>
+                        <note type="descriptive">Modello strutturale e contenutistico</note>
                     </bibl>
                     <bibl corresp="#p-avila" xml:id="avila-castello">
                         <author>Teresa d’Ávila</author>
                         <title>Castello interiore</title>
                         <date when="1577">1577</date>
-                        <note>Metafora del castello rielaborata da Teresa di S. Geronimo</note>
+                        <note type="descriptive">Metafora del castello rielaborata da Teresa di S. Geronimo</note>
                     </bibl>
                 </listBibl>
                 <listBibl>
@@ -517,7 +517,7 @@
                             (Anna La Longa) </author>
                         <title level="m">Castello dell’anima</title>
                         <date notBefore="1692" notAfter="1693"> 1692–1693 </date>
-                        <note>Manoscritto autografo conservato in Palermo, 
+                        <note type="descriptive">Manoscritto autografo conservato in Palermo, 
                             <name ref="http://viaf.org/viaf/133691077">Biblioteca Comunale</name>, ms.
                             2 Qq E 29</note>
                     </bibl>
@@ -538,14 +538,14 @@
                         <pubPlace>Alessandria</pubPlace>
                         <publisher>Edizioni dell'Orso</publisher>
                         <date when="2015">2015</date>
-                        <note>Edizione critica; in collaborazione con L. Longo, S. Mondino, R. Sciovè.</note>
+                        <note type="descriptive">Edizione critica; in collaborazione con L. Longo, S. Mondino, R. Sciovè.</note>
                     </bibl>
                     <bibl type="archival" xml:id="processo-teresa" corresp="#s-teresa">
                         <title level="u">Memoria difensiva di suor Teresa di San Geronimo</title>
                         <orgName>Archivo Histórico Nacional</orgName>
                         <placeName>Madrid</placeName>
                         <idno>Inquisición, Sicilia, Legajo 1747, f. 13</idno>
-                        <note>Traduzione castigliana. I verbali originali del processo inquisitoriale furono deliberatamente distrutti 
+                        <note type="archival">Traduzione castigliana. I verbali originali del processo inquisitoriale furono deliberatamente distrutti 
                             con l'archivio del tribunale di Palazzo Chiaramonte (lo Steri), Palermo, all'abolizione dell'Inquisizione siciliana (1783).</note>
                     </bibl>
                     <bibl xml:id="modica-vasta-1989">
@@ -682,7 +682,7 @@
                         <title level="m">Natural language processing for historical texts</title>
                         <publisher>Springer</publisher>
                         <date when="2024">2024</date>
-                        <note>Edizione aggiornata.</note>
+                        <note type="descriptive">Edizione aggiornata.</note>
                     </bibl>
                     <bibl xml:id="puren-2025">
                         <author>M. Puren</author>
@@ -1759,9 +1759,9 @@
                     <person xml:id="editor">
                         <persName ref="#editor">Editor</persName>
                         <trait>
-                            <note ana="#editor" n="1">Luciano Longo. Responsabile dell’edizione
+                            <note type="role" ana="#editor" n="1">Luciano Longo. Responsabile dell’edizione
                                 critica.</note>
-                            <note ana="#editor" n="2">Editor; modellazione TEI; annotazione
+                            <note type="role" ana="#editor" n="2">Editor; modellazione TEI; annotazione
                                 interpretativa </note>
                         </trait>
                     </person>
@@ -1769,7 +1769,7 @@
                     <person xml:id="QA">
                         <persName>Quality Assurance</persName>
                         <trait>
-                            <note>Controllo strutturale e tassonomico TEI </note>
+                            <note type="role">Controllo strutturale e tassonomico TEI </note>
                         </trait>
                     </person>
                 </listPerson>
@@ -1780,7 +1780,7 @@
                     <org xml:id="AI_controllata">
                         <name>Pipeline IA controllata</name>
                         <trait>
-                            <note>Generazione eventi contrafattuali sotto vincoli filologici </note>
+                            <note type="role">Generazione eventi contrafattuali sotto vincoli filologici </note>
                         </trait>
                     </org>
 
@@ -1789,7 +1789,7 @@
                         <orgName ref="http://viaf.org/viaf/133691077"> Biblioteca Comunale di
                             Palermo</orgName>
                         <trait>
-                            <note>Luogo di conservazione del manoscritto</note>
+                            <note type="role">Luogo di conservazione del manoscritto</note>
                         </trait>
                     </org>
                     <org xml:id="Carmelo">
@@ -1844,7 +1844,7 @@
                                         Sant’Uffizio, b. 124</title>, <date notBefore="1695" notAfter="1703">1695–1703</date>
                                 </bibl>. </p>
                         </note>
-                        <note type="relations">
+                        <note type="relation">
                             <list>
                                 <item>
                                     <label>Fondatore:</label>
@@ -1874,7 +1874,7 @@
                     </org>
                     <org xml:id="Inquisizione">
                         <orgName>Sant’Uffizio di Sicilia (Inquisizione spagnola)</orgName>
-                        <note>Tribunale del Sant’Uffizio di Sicilia, responsabile dei processi per eresia e quietismo nell’isola.</note>
+                        <note type="historical">Tribunale del Sant’Uffizio di Sicilia, responsabile dei processi per eresia e quietismo nell’isola.</note>
                     </org>
                 </listOrg>
 
