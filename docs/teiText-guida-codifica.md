@@ -151,14 +151,14 @@ Questi attributi ammettono **solo** i valori elencati.
 
 | Attributo | Valori |
 |---|---|
-| `div/@type` | `book` · `preface` · `chapter` |
-| `add/@type` | `correction` · `substitution` · `integration` · `punctuation` |
+| `div/@type` | `book` · `preface` · `proem` · `chapter` · `section` · `sub-section` |
+| `add/@type` | `correction` · `substitution` · `addition` · `integration` · `punctuation` |
 | `del/@type` | `correction` · `deletion` · `substitution` · `integration` · `punctuation` |
-| `add/@place`, `del/@place` | **canonici TEI:** `above` · `below` · `inline` · `margin` — **estensioni progetto:** `interlinear` · `interlinear-above` · `supralinear` · `margin-left` · `margin-right` |
+| `add/@place`, `del/@place` | **canonici TEI:** `above` · `below` · `inline` · `margin` — **estensioni progetto:** `interlinear` · `interlinear-above` · `supralinear` · `infralinear` · `margin-left` · `margin-right` · `margin-bottom` · `bottom` |
 | `del/@rend` | `strikethrough` · `erased` · `overwritten` · `expunged` · `crossed` |
-| `gap/@reason`, `unclear/@reason` | `illegible` · `damage` · `ink-fade` · `abrasion` · `binding` · `hole` · `stain` · `trimmed` |
+| `gap/@reason`, `unclear/@reason` | `illegible` · `damage` · `ink-fade` · `abrasion` · `binding` · `hole` · `stain` · `trimmed` · `cancelled` |
 | `gap/@unit`, `supplied/@unit` | `char` · `chars` · `word` · `words` · `line` · `lines` |
-| `supplied/@reason` | `hole` *(cause materiali, come `gap/@reason`)* |
+| `supplied/@reason` | **cause materiali** (come `gap/@reason`): `hole` · `damage` · `stain` · `illegible` — **integrazioni editoriali:** `omitted` · `editorial` · `heading-omitted` |
 | `app/@type` | `substitution` · `addition` · `deletion` · `transposition` · `variant` |
 | `rdg/@type` | `authorial` · `external` *(le varianti IA controfattuali stanno nell'apparato esterno: `app/@type=workflow-*` + `rdg/@resp=#AI_controllata`, cfr. §4)* |
 | `rdg/@cause` | `correction` · `clarification` · `orthodoxy` · `attenuation` · `precision` · `amplification` |
