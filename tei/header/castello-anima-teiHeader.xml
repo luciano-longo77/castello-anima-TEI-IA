@@ -1926,6 +1926,14 @@
             <mets:metsPtr xmlns:mets="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+                                    <change when="2026-12-02" who="#editor" ana="#fase-quality-assurance">
+                            Allineamento della tabella "Valori ammessi" (guida, 2.1) agli usi reali del teiText:
+                            ampliati div/@type (+proem, section, sub-section), add/@type (+addition), add/@place e
+                            del/@place (+infralinear, margin-bottom, bottom), gap/@reason e unclear/@reason (+cancelled)
+                            e supplied/@reason (cause materiali hole/damage/stain/illegible piu integrazioni editoriali
+                            omitted/editorial/heading-omitted), senza fusioni. Aggiunta la guardia attr_values_guard.py al
+                            workflow Validate Text: controllo rigido dei vocabolari chiusi di tutti gli attributi della
+                            tabella sul teiText. 2871 attributi conformi; CI verde. </change>
                         <change when="2026-12-02" who="#editor" ana="#fase-quality-assurance">
                             Normalizzazione di note/@type. Vocabolario chiuso ampliato sugli usi reali a 27 valori
                             (nessuna fusione, sfumature conservate) e dichiarato nella guida (sezione "Valori ammessi").
