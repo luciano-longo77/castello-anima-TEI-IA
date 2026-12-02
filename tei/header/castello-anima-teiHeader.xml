@@ -1926,6 +1926,14 @@
             <mets:metsPtr xmlns:mets="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+                        <change when="2026-12-02" who="#editor" ana="#fase-quality-assurance">
+                            Correzioni di coerenza con lo short paper (v6): in III.VIII,7 (seg-b3-c8p4) l'aggiunta
+                            #ink_3-dark nello specchio di scrittura passa da place="margin" a "inline"; in
+                            xenoData/indicators il doctrinal_stability e' allineato alle quattro bande di logs/D1-D3.tsv
+                            (alta/media/bassa/critica); nel seg n="2" dell'encodingDesc corretta la punteggiatura
+                            dell'inciso (revisioni d'autrice o di mano esterna, cassature o aggiunte fra parentesi) e
+                            precisata la descrizione dello strato tardivo a inchiostro scuro, reso con add attribuite a
+                            #ink_3-dark e non con retrace (che e' #ink_1). WF e CI verdi. </change>
                                     <change when="2026-12-02" who="#editor" ana="#fase-quality-assurance">
                             Allineamento della tabella "Valori ammessi" (guida, 2.1) agli usi reali del teiText:
                             ampliati div/@type (+proem, section, sub-section), add/@type (+addition), add/@place e
