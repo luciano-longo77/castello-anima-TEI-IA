@@ -34,7 +34,7 @@
 | `del/@rend` | `strikethrough` (76) |
 | `del/@place` | `inline` (74) |
 | `add/@type` | `addition` (8) · `substitution` (18) |
-| `add/@place` | `bottom` (1) · `infralinear` (2) · `inline` (16) · `margin` (4) · `margin-bottom` (1) · `margin-left` (9) · `margin-right` (9) · `supralinear` (21) |
+| `add/@place` | `bottom` (1) · `infralinear` (2) · `inline` (17) · `margin` (3) · `margin-bottom` (1) · `margin-left` (9) · `margin-right` (9) · `supralinear` (21) |
 | `gap/@reason` | `cancelled` (1) · `hole` (24) · `illegible` (42) |
 | `gap/@unit` | `char` (59) · `chars` (2) · `word` (6) |
 | `supplied/@reason` | `damage` (13) · `editorial` (5) · `heading-omitted` (1) · `hole` (161) · `illegible` (3) · `omitted` (7) · `stain` (10) |
@@ -95,7 +95,7 @@
 | 42 | `add` | 174r | seg-b3-c7p12-dichiarazione-ortodossia-consomato | margin-right | #ink_3-dark |  | quasi |
 | 43 | `add` | 174v | seg-b3-c7p17-glossa-fortezza-timore | margin-left | #ink_1 |  | cioè per la |
 | 44 | `add` | 174v | seg-b3-c7p17-glossa-desiderio-temporaneo | margin-left | #ink_1 |  | cioè per qualche tempo dura il |
-| 45 | `add` | 176r | seg-b3-c8p4-riequilibrio-vita | margin | #ink_3-dark | medium | sì bene lo |
+| 45 | `add` | 176r | seg-b3-c8p4-riequilibrio-vita | inline | #ink_3-dark | medium | sì bene lo |
 | 46 | `add` | 176v | seg-b3-c8p10-quattroparti | substitution | #ink_1 |  | i |
 | 47 | `add` | 178r | seg-b3-c8p22-replica-hore | supralinear | #ink_1 |  | cioè |
 | 48 | `add` | 179r | seg-b3-c8p27-continua-oratione | margin-right | #ink_3-dark | medium | sì bene i sensi non donano in desordene, |
