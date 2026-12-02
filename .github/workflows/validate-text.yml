@@ -85,6 +85,8 @@ jobs:
         run: python3 .github/workflows/scripts/regole_fissate_guard.py "$TEXT"
       - name: Guardia anti-corruzione whitespace (subst/choice)
         run: python3 .github/workflows/scripts/whitespace_guard.py "$TEXT"
+      - name: Guardia note/@type (vocabolario chiuso delle note)
+        run: python3 .github/workflows/scripts/note_type_guard.py "$TEXT" tei/header/castello-anima-teiHeader.xml docs/teiText-guida-codifica.md
       - name: Guardia Schematron indice d'impatto (bande + ancore + formula)
         run: |
           python3 - <<'PY'
