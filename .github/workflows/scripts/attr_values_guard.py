@@ -53,6 +53,9 @@ ALLOWED = {
                            "attenuation", "precision", "amplification"},
     ("hi", "rend"):       {"italic", "underline", "superscript", "larger", "spaced", "rubric"},
     ("fw", "type"):       {"header", "footer", "pageNum", "sig", "catch"},
+    ("fw", "place"):      {"bottom-right", "top", "top-centre", "bottom", "margin-left"},
+    ("seg", "type"):      {"indicatio"},
+    ("head", "type"):     {"main", "sub"},
 }
 CERT = {"low", "medium", "high"}  # attributo globale
 
