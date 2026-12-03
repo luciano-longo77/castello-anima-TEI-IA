@@ -152,6 +152,8 @@ Questi attributi ammettono **solo** i valori elencati.
 | Attributo | Valori |
 |---|---|
 | `div/@type` | `book` · `preface` · `proem` · `chapter` · `section` · `sub-section` |
+| `seg/@type` | `indicatio` |
+| `head/@type` | `main` · `sub` |
 | `add/@type` | `correction` · `substitution` · `addition` · `integration` · `punctuation` |
 | `del/@type` | `correction` · `deletion` · `substitution` · `integration` · `punctuation` |
 | `add/@place`, `del/@place` | **canonici TEI:** `above` · `below` · `inline` · `margin` — **estensioni progetto:** `interlinear` · `interlinear-above` · `supralinear` · `infralinear` · `margin-left` · `margin-right` · `margin-bottom` · `bottom` |
@@ -165,9 +167,27 @@ Questi attributi ammettono **solo** i valori elencati.
 | `note/@type` | `archival` · `biographical` · `biography-early` · `biography-late` · `context` · `contextual` · `contextual-biographical` · `contextual-historical` · `critical` · `descriptive` · `doctrinal` · `doctrinal-influence` · `editorial` · `glossa` · `historical` · `legal` · `linguistic` · `local-context` · `material` · `prudential` · `relation` · `role` · `stylistic` · `terminology` · `theological-risk` · `tradition` · `transmission` |
 | `hi/@rend` | `italic` · `underline` · `superscript` · `larger` · `spaced` · `rubric` |
 | `fw/@type` | `header` · `footer` · `pageNum` · `sig` · `catch` |
+| `fw/@place` | `bottom-right` · `top` · `top-centre` · `bottom` · `margin-left` |
 | `@cert` (globale) | `low` · `medium` · `high` |
 
 > Gli elementi `add`/`del`/`subst` compaiono **solo dentro `app`/`rdg`** (§3–4). Gli elementi diplomatici di normalizzazione (`choice`, `orig`/`reg`, `sic`/`corr`, `abbr`/`expan`) **non sono usati** nel modello interpretativo: la normalizzazione è silenziosa e dichiarata (§2).
+
+### Vocabolari aperti
+
+Gli attributi seguenti **non** hanno un elenco chiuso di valori: sono aperti per natura e la loro integrità è garantita dalla **risoluzione dei puntatori** o dalla forma standard del dato, non da una lista. Si dichiarano qui, come complemento della tabella «Valori ammessi».
+
+| Attributo | Natura | Integrità |
+| :--- | :--- | :--- |
+| `@ana` | puntatori `#id` a categorie interpretative e a vocabolari locali (figure `#fig-*`, aree `#area-*`) | **Guardia E2** (+ `fig_area_guard` per la risoluzione tipizzata di `#fig-*`/`#area-*`) |
+| `@ref` · `@corresp` · `@target` · `@wit` · `@resp` · `@who` · `@hand` · `@loc` | puntatori a `xml:id`, testimoni, mani, agenti, segmenti | RNG + guardie cross-file (es. `variants_crossref_guard`) |
+| `@xml:id` · `@n` | identificatori univoci ed etichette di numerazione | unicità (RNG); liberi per natura |
+| `@when` | date in forma ISO (`AAAA-MM-GG`) | RNG |
+| `xml:lang` | codici BCP-47 (`it`, `la`, `it-x-sicreg`) | RNG |
+| `seg/@subtype` | etichetta descrittiva libera del gesto del segmento (centinaia di valori) | nessuna: campo descrittivo |
+| `term/@type` · `rs/@type` | lessico interpretativo **in estensione** (mistico, ascetico, divinità, soggetto-mistico…): cresce col corpus | aperto per scelta |
+
+I vocabolari delle *feature structure* dell'indice d'impatto (`f/@name`, `symbol/@value`) sono invece **chiusi** e imposti dallo **Schematron** (`impactindex.sch`); i `@type` strutturali degli strati stand-off e delle catene (`standOff`, `spanGrp`, `interpGrp`, `link`, `linkGrp`) sono governati da RNG e dalle guardie delle catene. Non sono «aperti»: sono chiusi altrove.
+
 
 ## 2.2 Regole trasversali
 
