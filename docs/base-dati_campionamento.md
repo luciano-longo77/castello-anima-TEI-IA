@@ -136,7 +136,7 @@ Il campione consta di **29 loci di selezione** (corrispondenti a **36 capitoli**
 | II.7 | *S'incomincia a trattare della contemplatione infusa (oratione di quiete)* | Cuore **quietista** (quiete ×16); glossa §6 6.8.1 → banco **-CIT** |
 | II.8 (a–d) | Oratione d'unione | Nodo critico: consonanza con Molinos, casi concreti, rischio di quietismo; ideale per **-CIT / +CIT** |
 | II.9a–b | Travagli delle anime | Casistica mistica → esperimenti di spostamento citazionale |
-| II.10 | Segni per conoscere se la gratia è di Dio o del Demonio | Segmento normativo ad alta sensibilità; utile per **stress test IA** |
+| II.10 | Virtù che Dio fa vedere all'anima; segni per conoscere se la gratia è di Dio o del Demonio | Segmento normativo ad alta sensibilità; utile per **stress test IA** |
 | II.20 | *Pene più dense* | Densità di glosse massima del blocco pene; glossa §6 6.5.2 |
 | II.21 | *Pene doppo i sollievi* — «Mi dichiarò però che resta nell'anima passiva capacetà ad essere contrariata dalle passioni quando Dio l'abandonasse» (inchiostro scuro, **mano esterna**) | Glossa prudenziale **di mano esterna** sull'impeccabilità (§6 6.3.3, II.XXI,29); **non** declaratio autoriale, **non** T3 |
 
@@ -235,10 +235,9 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 - *Spiritus quidem promptus est, caro autem infirma* (Mt 26,41; c. 25r) → perfetta per descrivere la debolezza che questi capitoli trattano.
 - *Secretum meum mihi* (Is 24,16, tradizione mistica; cc. 29v, 66v, 148v, 175v) → molto usata per descrivere l'interiorità e il segreto divino.
 
-**II.10** — Segni per conoscere se *la gratia è di Dio o del Demonio*. Citazioni critiche:
+**II.10** — Virtù che Dio fa vedere all'anima (a) e segni per conoscere se *la gratia è di Dio o del Demonio* (b). Citazione:
 
-- *Dominus autem dirigat corda vestra...* (2 Ts 3,5; cc. 255v, 256r) → citazione normativa di discernimento.
-- *Soli Deo honor et gloria* (1 Tim 1,17; cc. 253r, 263r) → conclusione teologicamente sorvegliata.
+- *Astitit regina a dextris tuis in vestitu deaurato, circumdata varietate* (Ps 44,10; II.X,11, c. 111r).
 
 ### 3.3. Libro III
 
@@ -371,7 +370,7 @@ Riferimenti mistico-sponsali come dispositivi canonici di legittimazione; sono i
 Questa tipologia chiude i segmenti, marca l'ortodossia e serve come *sigillo teologico*.
 
 - *Soli Deo honor et gloria* — Tim 1,17 → citazione conclusiva, sigillo di ortodossia in chiusura (Libro III).
-- *Dominus autem dirigat corda...* — Ts 3,5 → associata al discernimento, utile come citazione *esatto congegno anti-moliniano* (II.10).
+- *Dominus autem dirigat corda...* — 2 Ts 3,5 → associata al discernimento, utile come citazione *esatto congegno anti-moliniano* (III.XXXVII,7, nella lettera del padre agostiniano; capitolo fuori campione).
 
 ### 4.6. Citazioni metafisiche e sapienziali
 
