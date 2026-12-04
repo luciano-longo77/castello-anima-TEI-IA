@@ -922,17 +922,18 @@
                 <p n="1"> L'edizione non trascrive l'intero <title>Castello dell'anima</title> ma un
                         <term>campione ragionato</term> di capitoli, selezionati come base dati per
                     l'analisi filologica e per la pipeline TEI+IA del progetto. La selezione
-                    risponde a quattro criterî convergenti: (a) <term>sensibilità dottrinale</term>
+                    risponde a tre criterî convergenti: (a) <term>sensibilità dottrinale</term>
                     (nodi mistici esposti al sospetto inquisitoriale: unione trasformante, sicurtà,
-                    annichilazione, impeccabilità, panteismo); (b) <term>densità
-                        intertestuale</term> (presenza di citazioni bibliche, liturgiche,
-                    patristiche e mistiche); (c) presenza di <term>glosse autoriali e dispositivi di
-                        sorveglianza</term> (attenuatio, precisatio, riequilibrio, declaratio); (d)
-                    utilità per gli esperimenti computazionali controllati (<code>-CIT</code>,
-                        <code>+TEXTsub</code>, <code>+CIT</code>). Il criterio completo, con la
-                    motivazione di ciascun capitolo, è documentato in <ref
-                        target="docs/base-dati_campionamento.md"
-                        >docs/base-dati_campionamento.md</ref>. </p>
+                    annichilazione, impeccabilità, panteismo), dove si addensano le <term>glosse
+                        autoriali e i dispositivi di sorveglianza</term> (attenuatio, precisatio,
+                    riequilibrio, declaratio); (b) <term>densità intertestuale</term> (presenza di
+                    citazioni bibliche, liturgiche, patristiche e mistiche); (c) <term>comparabilità
+                        strutturale</term> fra i tre libri. I luoghi così selezionati sono anche
+                    quelli utili agli esperimenti computazionali controllati (<code>-CIT</code>,
+                    <code>+TEXTsub</code>, <code>+CIT</code>). Il criterio completo, con la
+                    motivazione di ciascun capitolo, è documentato in 
+                    <ref target="docs/base-dati_campionamento.md">docs/base-dati_campionamento.md</ref>.
+                </p>
                 <p n="2"> Il piano di campionamento a regime comprende <num value="29">29</num> loci
                     di selezione (corrispondenti a <num value="36">36</num> capitoli, poiché I.1–2,
                     II.1–2 e II.4–5 raggruppano più capitoli e III.2–5 sono inclusi per intero come
@@ -940,7 +941,7 @@
                         <item><term>Libro I</term> (Anime principianti) — 5 loci: I.1–2, I.4, I.5,
                             I.6, I.11;</item>
                         <item><term>Libro II</term> (Anime proficienti) — 9 loci: II.1–2, II.3,
-                            II.4–5, II.7, II.8, II.9, II.10b, II.20, II.21;</item>
+                            II.4–5, II.7, II.8, II.9, II.10, II.20, II.21;</item>
                         <item><term>Libro III</term> (Anime perfette) — 15 loci: III.1, III.6,
                             III.7, III.8, III.10, III.12, III.14, III.16, III.19, III.24, III.32,
                             III.34, III.38, III.39, III.40, con i contigui III.2–III.5 inclusi per
@@ -2065,7 +2066,7 @@
             "semantic elaborations" ], "tei_integrity": true } }, "operations": { "remove_citation":
             { "code": "-CIT" }, "recover_deletions": { "code": "+TEXTsub" }, "integrate_citation": {
             "code": "+CIT", "max_words": 35 } }, "parameters": { "temperature": 0.2, "top_p": 0.95
-            }, "indicators": { "clarity_band": ["alta","media","bassa"], "cohesion_local":
+            }, "indicators": { "clarity_band": ["alta","media","bassa","nulla"], "cohesion_local":
             "referential chains delta pre/post", "doctrinal_stability":
             ["alta","media","bassa","critica"] }, "audit_trail": { "required_fields": [ "locus_id",
             "operation", "seed", "model", "prompt_hash", "output_hash", "reviewer", "esito", "notes"
