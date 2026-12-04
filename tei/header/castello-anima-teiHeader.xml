@@ -2075,6 +2075,14 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-04" who="#editor" ana="#fase-quality-assurance">
+                Aggiunta la guardia fig_area_guard.py al workflow Validate Text: risoluzione TIPIZZATA dei
+                puntatori dei vocabolari stand-off, oltre a quanto gia fa la Guardia E2. Impone che ogni
+                #fig-* referenziato in span/@ana risolva a un interp dentro standOff type="rhetorical-figures"
+                e ogni #area-* a un interp dentro standOff type="semantic-focus", e che gli span del gruppo
+                type="figura" puntino solo a #fig-* e quelli type="focus" solo a #area-*; gli id definiti ma
+                mai referenziati sono segnalati (warning non bloccante). Stato: 10 #fig-* + 31 #area-*, 41
+                referenze, 0 violazioni. teiText invariato; CI verde. </change>
             <change when="2026-12-03" who="#editor" ana="#fase-quality-assurance"> Vocabolari
                 d'attributo: dichiarati esplicitamente quelli legittimamente APERTI (puntatori
                 @ana/@ref/@corresp/@target/@wit/@resp/@who/@hand/@loc, identificatori @xml:id/@n,
