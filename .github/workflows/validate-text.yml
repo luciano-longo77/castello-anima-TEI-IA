@@ -69,6 +69,8 @@ jobs:
         run: xmllint --nofixup-base-uris --xinclude "$TEXT" > resolved.xml
       - name: Validazione RelaxNG (TEI All, schema vendorizzato)
         run: jing "$RNG" resolved.xml
+      - name: Validazione RelaxNG derivata dall'ODD del modello
+        run: jing tei/text/schema/castello-anima-teiText.rng resolved.xml
       - name: Guardia E2 (@ana -> tassonomia)
         run: python3 .github/workflows/scripts/e2_guard.py "$TEXT" "$TAX"
       - name: Guardia co-occorrenza (@ana)
