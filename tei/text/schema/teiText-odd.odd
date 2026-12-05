@@ -321,9 +321,11 @@
                                 <valItem ident="italic"/>
                                 <valItem ident="underline"/>
                                 <valItem ident="superscript"/>
+                                <valItem ident="sub"/>
                                 <valItem ident="larger"/>
                                 <valItem ident="spaced"/>
                                 <valItem ident="rubric"/>
+                                <valItem ident="bold"/>
                             </valList>
                         </attDef>
                     </attList>
