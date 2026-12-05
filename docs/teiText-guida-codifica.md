@@ -165,7 +165,7 @@ Questi attributi ammettono **solo** i valori elencati.
 | `rdg/@type` | `authorial` · `external` *(le varianti IA controfattuali stanno nell'apparato esterno: `app/@type=workflow-*` + `rdg/@resp=#AI_controllata`, cfr. §4)* |
 | `rdg/@cause` | `correction` · `clarification` · `orthodoxy` · `attenuation` · `precision` · `amplification` |
 | `note/@type` | `archival` · `biographical` · `biography-early` · `biography-late` · `context` · `contextual` · `contextual-biographical` · `contextual-historical` · `critical` · `descriptive` · `doctrinal` · `doctrinal-influence` · `editorial` · `glossa` · `historical` · `legal` · `linguistic` · `local-context` · `material` · `prudential` · `relation` · `role` · `stylistic` · `terminology` · `theological-risk` · `tradition` · `transmission` |
-| `hi/@rend` | `italic` · `underline` · `superscript` · `larger` · `spaced` · `rubric` |
+| `hi/@rend` | `italic` · `underline` · `superscript` · `sub` · `larger` · `spaced` · `rubric` · `bold` |
 | `fw/@type` | `header` · `footer` · `pageNum` · `sig` · `catch` |
 | `fw/@place` | `bottom-right` · `top` · `top-centre` · `bottom` · `margin-left` |
 | `@cert` (globale) | `low` · `medium` · `high` |
