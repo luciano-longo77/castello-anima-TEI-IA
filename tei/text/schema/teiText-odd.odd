@@ -48,6 +48,7 @@
                 <moduleRef key="namesdates"/>
                 <moduleRef key="msdescription"/>
                 <moduleRef key="tagdocs"/>
+                <moduleRef key="corpus"/>
 
                 <elementSpec ident="div" mode="change">
                     <attList>
