@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0"
+    xmlns:sch="http://purl.oclc.org/dsdl/schematron"
+    xml:id="odd-teiText-castello-anima"
+    xml:lang="it">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title type="main">ODD del modello del testo (teiText)</title>
+                <title type="sub">Customizzazione TEI P5 per l'edizione digitale del "Castello dell'anima"</title>
+                <author xml:id="p-longo">Luciano Longo</author>
+            </titleStmt>
+            <editionStmt>
+                <edition n="working">Versione di lavoro: prima strutturazione dell'ODD del modello, 05-12-2026.</edition>
+            </editionStmt>
+            <publicationStmt>
+                <publisher>Progetto TEI + IA controllata</publisher>
+                <idno type="filename">teiText-odd.odd</idno>
+                <date when="2026-12-05">5 dicembre 2026: prima strutturazione</date>
+                <availability>
+                    <licence target="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0 – Open Access</licence>
+                </availability>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Meta-schema (ODD) del modello del testo dell'edizione (<idno type="filename">castello-anima-teiText.xml</idno>). Raccoglie in un'unica fonte formale i <emph>vocabolari chiusi</emph> degli attributi, oggi documentati nella tabella "Valori ammessi" (§2.1) di <idno type="filename">docs/teiText-guida-codifica.md</idno> e imposti in CI dalle guardie Python (<code>note_type_guard</code>, <code>attr_values_guard</code>). L'ODD dichiara i moduli TEI usati e, per ciascun attributo a vocabolario chiuso, la relativa <gi>valList</gi>; non ridefinisce i modelli di contenuto (già coperti da <idno type="filename">schema/tei_all.rng</idno>). I vincoli numerici dell'indice d'impatto (<gi>fs</gi>: <att>name</att> di <gi>f</gi>, <att>value</att> di <gi>symbol</gi>, formula e banda) restano nel file Schematron <idno type="filename">schema/impactindex.sch</idno>, non duplicati qui.</p>
+            </sourceDesc>
+        </fileDesc>
+        <revisionDesc>
+            <change when="2026-12-05" who="#p-longo">Prima strutturazione dell'ODD del modello: moduli TEI dell'edizione e <gi>valList</gi> chiuse di tutti gli attributi a vocabolario controllato (tabella §2.1), più il vincolo globale di <att>cert</att>.</change>
+        </revisionDesc>
+    </teiHeader>
+
+    <text>
+        <body>
+            <schemaSpec ident="castello-anima-teiText" start="TEI" docLang="it" prefix="tei_">
+
+                <desc>Customizzazione del modello del testo: insieme dei moduli TEI effettivamente usati dall'edizione e liste di valori chiuse degli attributi controllati. Ambito: solo gli attributi (mode="change" sulle sole <gi>attList</gi>); i modelli di contenuto non sono ristretti rispetto a TEI All.</desc>
+
+                <moduleRef key="tei"/>
+                <moduleRef key="header"/>
+                <moduleRef key="core"/>
+                <moduleRef key="textstructure"/>
+                <moduleRef key="transcr"/>
+                <moduleRef key="textcrit"/>
+                <moduleRef key="analysis"/>
+                <moduleRef key="iso-fs"/>
+                <moduleRef key="linking"/>
+                <moduleRef key="namesdates"/>
+                <moduleRef key="msdescription"/>
+
+                <elementSpec ident="div" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Partizione strutturale dell'opera.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="book"/>
+                                <valItem ident="preface"/>
+                                <valItem ident="proem"/>
+                                <valItem ident="chapter"/>
+                                <valItem ident="section"/>
+                                <valItem ident="sub-section"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="seg" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Tipo funzionale del segmento interpretativo (unità di regolazione).</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="indicatio"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="head" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Livello della rubrica/titolo.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="main"/>
+                                <valItem ident="sub"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="add" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Natura dell'atto di aggiunta (dentro l'apparato).</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="correction"/>
+                                <valItem ident="substitution"/>
+                                <valItem ident="addition"/>
+                                <valItem ident="integration"/>
+                                <valItem ident="punctuation"/>
+                            </valList>
+                        </attDef>
+                        <attDef ident="place" mode="change" usage="opt">
+                            <desc>Collocazione topografica dell'aggiunta.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="above"/>
+                                <valItem ident="below"/>
+                                <valItem ident="inline"/>
+                                <valItem ident="margin"/>
+                                <valItem ident="interlinear"/>
+                                <valItem ident="interlinear-above"/>
+                                <valItem ident="supralinear"/>
+                                <valItem ident="infralinear"/>
+                                <valItem ident="margin-left"/>
+                                <valItem ident="margin-right"/>
+                                <valItem ident="margin-bottom"/>
+                                <valItem ident="bottom"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="del" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Natura dell'atto di cassatura (dentro l'apparato).</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="correction"/>
+                                <valItem ident="deletion"/>
+                                <valItem ident="substitution"/>
+                                <valItem ident="integration"/>
+                                <valItem ident="punctuation"/>
+                            </valList>
+                        </attDef>
+                        <attDef ident="place" mode="change" usage="opt">
+                            <desc>Collocazione topografica della cassatura.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="above"/>
+                                <valItem ident="below"/>
+                                <valItem ident="inline"/>
+                                <valItem ident="margin"/>
+                                <valItem ident="interlinear"/>
+                                <valItem ident="interlinear-above"/>
+                                <valItem ident="supralinear"/>
+                                <valItem ident="infralinear"/>
+                                <valItem ident="margin-left"/>
+                                <valItem ident="margin-right"/>
+                                <valItem ident="margin-bottom"/>
+                                <valItem ident="bottom"/>
+                            </valList>
+                        </attDef>
+                        <attDef ident="rend" mode="change" usage="opt">
+                            <desc>Modalità materiale della cassatura.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="strikethrough"/>
+                                <valItem ident="erased"/>
+                                <valItem ident="overwritten"/>
+                                <valItem ident="expunged"/>
+                                <valItem ident="crossed"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="gap" mode="change">
+                    <attList>
+                        <attDef ident="reason" mode="change" usage="opt">
+                            <desc>Causa materiale della lacuna.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="illegible"/>
+                                <valItem ident="damage"/>
+                                <valItem ident="ink-fade"/>
+                                <valItem ident="abrasion"/>
+                                <valItem ident="binding"/>
+                                <valItem ident="hole"/>
+                                <valItem ident="stain"/>
+                                <valItem ident="trimmed"/>
+                                <valItem ident="cancelled"/>
+                            </valList>
+                        </attDef>
+                        <attDef ident="unit" mode="change" usage="opt">
+                            <desc>Unità dell'estensione lacunosa.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="char"/>
+                                <valItem ident="chars"/>
+                                <valItem ident="word"/>
+                                <valItem ident="words"/>
+                                <valItem ident="line"/>
+                                <valItem ident="lines"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="unclear" mode="change">
+                    <attList>
+                        <attDef ident="reason" mode="change" usage="opt">
+                            <desc>Causa materiale della lettura incerta.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="illegible"/>
+                                <valItem ident="damage"/>
+                                <valItem ident="ink-fade"/>
+                                <valItem ident="abrasion"/>
+                                <valItem ident="binding"/>
+                                <valItem ident="hole"/>
+                                <valItem ident="stain"/>
+                                <valItem ident="trimmed"/>
+                                <valItem ident="cancelled"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="supplied" mode="change">
+                    <attList>
+                        <attDef ident="reason" mode="change" usage="opt">
+                            <desc>Motivo dell'integrazione (cause materiali e integrazioni editoriali).</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="hole"/>
+                                <valItem ident="damage"/>
+                                <valItem ident="stain"/>
+                                <valItem ident="illegible"/>
+                                <valItem ident="omitted"/>
+                                <valItem ident="editorial"/>
+                                <valItem ident="heading-omitted"/>
+                            </valList>
+                        </attDef>
+                        <attDef ident="unit" mode="change" usage="opt">
+                            <desc>Unità dell'estensione integrata.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="char"/>
+                                <valItem ident="chars"/>
+                                <valItem ident="word"/>
+                                <valItem ident="words"/>
+                                <valItem ident="line"/>
+                                <valItem ident="lines"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="app" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Tipo di variazione d'apparato (varianti d'autrice).</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="substitution"/>
+                                <valItem ident="addition"/>
+                                <valItem ident="deletion"/>
+                                <valItem ident="transposition"/>
+                                <valItem ident="variant"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="rdg" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Statuto della lezione (varianti IA: apparato esterno, app/@type=workflow-*).</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="authorial"/>
+                                <valItem ident="external"/>
+                            </valList>
+                        </attDef>
+                        <attDef ident="cause" mode="change" usage="opt">
+                            <desc>Causa/funzione della variante.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="correction"/>
+                                <valItem ident="clarification"/>
+                                <valItem ident="orthodoxy"/>
+                                <valItem ident="attenuation"/>
+                                <valItem ident="precision"/>
+                                <valItem ident="amplification"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="note" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Tipologia della nota (teiText: glossa/material/editorial; teiHeader: tipologie descrittive e tematiche).</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="archival"/>
+                                <valItem ident="biographical"/>
+                                <valItem ident="biography-early"/>
+                                <valItem ident="biography-late"/>
+                                <valItem ident="context"/>
+                                <valItem ident="contextual"/>
+                                <valItem ident="contextual-biographical"/>
+                                <valItem ident="contextual-historical"/>
+                                <valItem ident="critical"/>
+                                <valItem ident="descriptive"/>
+                                <valItem ident="doctrinal"/>
+                                <valItem ident="doctrinal-influence"/>
+                                <valItem ident="editorial"/>
+                                <valItem ident="glossa"/>
+                                <valItem ident="historical"/>
+                                <valItem ident="legal"/>
+                                <valItem ident="linguistic"/>
+                                <valItem ident="local-context"/>
+                                <valItem ident="material"/>
+                                <valItem ident="prudential"/>
+                                <valItem ident="relation"/>
+                                <valItem ident="role"/>
+                                <valItem ident="stylistic"/>
+                                <valItem ident="terminology"/>
+                                <valItem ident="theological-risk"/>
+                                <valItem ident="tradition"/>
+                                <valItem ident="transmission"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="hi" mode="change">
+                    <attList>
+                        <attDef ident="rend" mode="change" usage="opt">
+                            <desc>Resa grafica evidenziata.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="italic"/>
+                                <valItem ident="underline"/>
+                                <valItem ident="superscript"/>
+                                <valItem ident="larger"/>
+                                <valItem ident="spaced"/>
+                                <valItem ident="rubric"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="fw" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Tipo di elemento di cornice.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="header"/>
+                                <valItem ident="footer"/>
+                                <valItem ident="pageNum"/>
+                                <valItem ident="sig"/>
+                                <valItem ident="catch"/>
+                            </valList>
+                        </attDef>
+                        <attDef ident="place" mode="change" usage="opt">
+                            <desc>Collocazione dell'elemento di cornice.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="bottom-right"/>
+                                <valItem ident="top"/>
+                                <valItem ident="top-centre"/>
+                                <valItem ident="bottom"/>
+                                <valItem ident="margin-left"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <!-- Vincolo globale: @cert ammette solo low/medium/high -->
+                <classSpec ident="att.global.responsibility" type="atts" mode="change">
+                    <attList>
+                        <attDef ident="cert" mode="change" usage="opt">
+                            <desc>Grado di certezza dell'intervento (congetture, letture incerte, attribuzioni).</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="low"/>
+                                <valItem ident="medium"/>
+                                <valItem ident="high"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </classSpec>
+
+            </schemaSpec>
+        </body>
+    </text>
+</TEI>
