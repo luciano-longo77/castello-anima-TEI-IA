@@ -51,7 +51,7 @@ ALLOWED = {
     ("rdg", "type"):      {"authorial", "external"},
     ("rdg", "cause"):     {"correction", "clarification", "orthodoxy",
                            "attenuation", "precision", "amplification"},
-    ("hi", "rend"):       {"italic", "underline", "superscript", "larger", "spaced", "rubric"},
+    ("hi", "rend"):       {"italic", "underline", "superscript", "sub", "larger", "spaced", "rubric", "bold"},
     ("fw", "type"):       {"header", "footer", "pageNum", "sig", "catch"},
     ("fw", "place"):      {"bottom-right", "top", "top-centre", "bottom", "margin-left"},
     ("seg", "type"):      {"indicatio"},
