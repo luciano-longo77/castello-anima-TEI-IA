@@ -47,6 +47,7 @@
                 <moduleRef key="linking"/>
                 <moduleRef key="namesdates"/>
                 <moduleRef key="msdescription"/>
+                <moduleRef key="tagdocs"/>
 
                 <elementSpec ident="div" mode="change">
                     <attList>
