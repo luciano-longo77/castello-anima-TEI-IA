@@ -6,7 +6,7 @@
 **Editor**: Luciano Longo  
 **Licenza**: CC BY 4.0
 
-Questo repository documenta un progetto che integra **TEI interpretativo** e **Intelligenza Artificiale (IA) controllata** *expert-in-the-loop*, per lo studio delle funzioni intertestuali nel *Castello dell'anima* (1692–1693) di **suor Teresa di San Geronimo**. La ricerca si concentra sul modo in cui citazioni, glosse autoriali e rimandi mistici contribuiscono alla costruzione di *chiarezza*, *coesione* e *stabilità dottrinale* all'interno di un testo caratterizzato da **forte vigilanza teologica**.
+Questo repository documenta un progetto che integra **codifica TEI** e **Intelligenza Artificiale (IA) controllata** *expert-in-the-loop*, per lo studio delle funzioni intertestuali nel *Castello dell'anima* (1692–1693) di **suor Teresa di San Geronimo**. La ricerca si concentra sul modo in cui citazioni, glosse autoriali e rimandi mistici contribuiscono alla costruzione di *chiarezza*, *coesione* e *stabilità dottrinale* all'interno di un testo caratterizzato da **forte vigilanza teologica**.
 
 > 🔗 **Vocabolario SKOS navigabile online** — gli otto assi interpretativi sono pubblicati come **vocabolario controllato SKOS**, con URI dereferenziabili (ci clicchi e si apre): **[esplora il vocabolario](https://luciano-longo77.github.io/castello-anima-TEI-IA/vocab/site/)**.
 
@@ -68,7 +68,7 @@ Organizzata in tre sottocartelle:
 
 ### `/schema`
 
-Schema di validazione generale del progetto: il **`tei_all.rng` vendorizzato** (TEI All, versione fissata per una validazione riproducibile) e lo **Schematron dell'indice d'impatto** (`impactindex.sch`), a copertura dell'intero modello — non solo della tassonomia. L'**ODD del modello** è previsto (backlog): il suo contenuto è già documentato in [`docs/teiText-guida-codifica.md`](docs/teiText-guida-codifica.md).
+Schema di validazione generale del progetto: il **`tei_all.rng` vendorizzato** (TEI All, versione fissata per una validazione riproducibile) e lo **Schematron dell'indice d'impatto** (`impactindex.sch`), a copertura dell'intero modello — non solo della tassonomia. L'**ODD del modello** del testo (`tei/text/schema/teiText-odd.odd`), compilato in RelaxNG (`castello-anima-teiText.rng`), completa la catena: la CI valida il testo risolto anche contro di esso, e una guardia di coerenza mantiene allineate le liste di valori fra ODD, guida e guardie. Il suo contenuto è documentato in [`docs/teiText-guida-codifica.md`](docs/teiText-guida-codifica.md).
 
 ### `/vocab`
 
@@ -92,7 +92,7 @@ Strumenti d'ausilio all'annotazione: l'**Assistente @ana**, il **Calcolatore** e
 
 ### `/variants`
 
-L'**apparato standoff esterno** delle varianti controfattuali della pipeline IA (Fase 2): un `<TEI>` autonomo (`castello-anima-variants.xml`) con `<listApp type="counterfactual-ai">`, in cui ogni variante è un `<app loc="seg-…" type="workflow-*">` ancorato per `@loc` al `<seg>` del testo, con `<lem wit="#txt-c">` (lezione costituita) e `<rdg resp="#AI_controllata">` (il solo controfattuale). È tenuto **separato** dal teiText per non mescolare l'apparato genetico d'autrice con lo strato sperimentale IA; lo valida la CI **Validate Variants**. Include anche il backlog delle aggiunte marginali (`backlog-textsub-additions.md`).
+L'**apparato standoff esterno** degli esiti sperimentali della pipeline IA (Fase 2): un `<TEI>` autonomo (`castello-anima-variants.xml`) con `<listApp type="counterfactual-ai">`, in cui ogni esito è un `<app loc="seg-…" type="workflow-*">` ancorato per `@loc` al `<seg>` del testo, con `<lem wit="#txt-c">` (lezione costituita) e `<rdg resp="#AI_controllata">` (il solo sperimentale). È tenuto **separato** dal teiText per non mescolare l'apparato genetico d'autrice con lo strato sperimentale IA; lo valida la CI **Validate Variants**. Include anche il backlog delle aggiunte marginali (`backlog-textsub-additions.md`).
 ➡️ [Leggi il README di `variants/`](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/variants/README.md).
 
 ### `/logs`
@@ -106,7 +106,7 @@ Sei workflow di GitHub Actions, attivi a ogni push/PR (e avviabili a mano):
 
 - **Validate Text** — sul teiText: buona formazione, risoluzione `xi:include`, RelaxNG (TEI All, versione fissata), guardia **NFC**, guardia **E2** (ogni token `@ana` risolve a una categoria dichiarata), **co-occorrenza** degli assi, **cit/glossa**, **citazioni**, **commenti**, **interventi editoriali**, **regole-fissate** (retrace/naming/`@ana`-su-seg/sobrietà), **whitespace** (anti-corruzione: whitespace intra-parola in `subst`/`choice`) e **Schematron dell'indice d'impatto** (`impactindex.sch`).
 - **Validate Taxonomy** — sulla tassonomia: buona formazione, RelaxNG + Schematron dedicati, validazione degli esempi, e guardia **E1** (le tassonomie interpretative in `tassonomia-gh.xml` coincidono con la copia nel `classDecl` della testata).
-- **Validate Variants** — sull'apparato standoff **esterno** delle varianti controfattuali IA (`variants/*.xml`): buona formazione, guardia **NFC** e RelaxNG (TEI All). Tiene valido l'apparato sperimentale senza toccare il teiText (che ha la sua *Validate Text*).
+- **Validate Variants** — sull'apparato standoff **esterno** degli esiti sperimentali IA (`variants/*.xml`): buona formazione, guardia **NFC** e RelaxNG (TEI All). Tiene valido l'apparato sperimentale senza toccare il teiText (che ha la sua *Validate Text*).
 - **Vocab SKOS** — sul vocabolario: rigenera il `.ttl` dalla tassonomia e verifica **sync** (il file committato è byte-identico alla rigenerazione) e **round-trip** (ogni token `@ana` e ogni banda del teiText risolve a un `skos:Concept`).
 - **Genera data-dictionary** — esegue `tools/gen_data_dictionary.py` e ricommitta `docs/data-dictionary.md` se cambiato.
 - **Genera interventi-editoriali** — esegue `tools/estrattore_interventi.py` e ricommitta `docs/interventi-editoriali.md` se cambiato.
@@ -157,7 +157,7 @@ N e A si assegnano per **bande** (l'annotatore sceglie la banda, non il decimale
 
 ## Pipeline AI
 
-La pipeline opera su eventi controfattuali generati sotto controllo, secondo tre procedure:
+La pipeline opera su eventi sperimentali generati sotto controllo, secondo tre procedure:
 
 - **`-CIT`**: rimozione di un dispositivo testuale (glossa o citazione) per valutare l'effetto della sua assenza;
 - **`+TEXTsub`**: ripristino dello stato anteriore a una revisione d'autrice o di mano esterna — recupero di una cassatura o rimozione di un'aggiunta successiva — quando il manoscritto lo permette;
@@ -209,7 +209,7 @@ Il modello permette di:
 
 - **(1)** analizzare in modo sistematico il rapporto fra citazione, glossa e costruzione del discorso mistico;
 - **(2)** rendere osservabili e misurabili fenomeni normalmente affidati alla sola interpretazione qualitativa;
-- **(3)** verificare l'effetto delle varianti tramite scenari controfattuali controllati;
+- **(3)** verificare l'effetto delle procedure applicate tramite scenari sperimentali controllati;
 - **(4)** fornire un protocollo replicabile per lo studio di testi mistici post tridentini e materiali prodotti in contesti di sorveglianza dottrinale.
 
 ---
