@@ -1,4 +1,4 @@
-# `logs/` — registro delle run della pipeline IA
+# `logs/` - registro delle run della pipeline IA
 ## Intertestualità sotto sorveglianza
 ### *Modello TEI-driven e AI-assisted per l'analisi di citazioni, glosse e rimandi nel Castello dell'anima*
 
