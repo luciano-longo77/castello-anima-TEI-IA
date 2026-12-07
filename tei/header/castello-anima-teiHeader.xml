@@ -2076,17 +2076,17 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-07" who="#editor" ana="#fase-quality-assurance"> ODD del
+                modello del testo: aggiunto tei/text/schema/teiText-odd.odd (13 moduli TEI; 20
+                vocabolari chiusi + @cert) e la RelaxNG da esso derivata
+                (tei/text/schema/castello-anima-teiText.rng). La CI ora valida il testo risolto
+                anche contro la RNG derivata, accanto a TEI All e allo Schematron dell'indice
+                d'impatto; una nuova guardia odd_consistency_guard.py mantiene allineate le liste
+                di valori fra ODD, guida (par. 2.1) e guardia attr_values. Allineata la
+                documentazione (README, docs/teiText-guida-codifica.md, schema/README.md): l'ODD
+                non e' piu' "previsto" ma operativo, e il conteggio delle guardie Python e'
+                aggiornato a 12. teiText invariato; CI verde. </change>
             <change when="2026-12-04" who="#editor" ana="#fase-quality-assurance">
-                <change when="2026-12-07" who="#editor" ana="#fase-quality-assurance"> ODD del
-                    modello del testo: aggiunto tei/text/schema/teiText-odd.odd (13 moduli TEI; 20
-                    vocabolari chiusi + @cert) e la RelaxNG da esso derivata
-                    (tei/text/schema/castello-anima-teiText.rng). La CI ora valida il testo risolto
-                    anche contro la RNG derivata, accanto a TEI All e allo Schematron dell'indice
-                    d'impatto; una nuova guardia odd_consistency_guard.py mantiene allineate le liste
-                    di valori fra ODD, guida (par. 2.1) e guardia attr_values. Allineata la
-                    documentazione (README, docs/teiText-guida-codifica.md, schema/README.md): l'ODD
-                    non e' piu' "previsto" ma operativo, e il conteggio delle guardie Python e'
-                    aggiornato a 12. teiText invariato; CI verde. </change>
                 Aggiunta la guardia fig_area_guard.py al workflow Validate Text: risoluzione TIPIZZATA dei
                 puntatori dei vocabolari stand-off, oltre a quanto gia fa la Guardia E2. Impone che ogni
                 #fig-* referenziato in span/@ana risolva a un interp dentro standOff type="rhetorical-figures"
