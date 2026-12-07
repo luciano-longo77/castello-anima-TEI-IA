@@ -6,7 +6,7 @@
 **Editor**: Luciano Longo  
 **Licenza**: CC BY 4.0
 
-Questo repository documenta un progetto che integra **codifica TEI** e **Intelligenza Artificiale (IA) controllata** *expert-in-the-loop*, per lo studio delle funzioni intertestuali nel *Castello dell'anima* (1692–1693) di **suor Teresa di San Geronimo**. La ricerca si concentra sul modo in cui citazioni, glosse autoriali e rimandi mistici contribuiscono alla costruzione di *chiarezza*, *coesione* e *stabilità dottrinale* all'interno di un testo caratterizzato da **forte vigilanza teologica**.
+Questo repository documenta un progetto che integra **codifica TEI** e **Intelligenza Artificiale (IA) controllata** *expert-in-the-loop*, per lo studio delle funzioni di citazioni, glosse e dimandi nel *Castello dell'anima* (1692–1693) di **suor Teresa di San Geronimo**. La ricerca si concentra sul modo in cui citazioni, glosse autoriali e rimandi mistici contribuiscono alla costruzione di *chiarezza*, *coesione* e *stabilità dottrinale* all'interno di un testo caratterizzato da **forte vigilanza teologica**.
 
 > 🔗 **Vocabolario SKOS navigabile online** — gli otto assi interpretativi sono pubblicati come **vocabolario controllato SKOS**, con URI dereferenziabili (ci clicchi e si apre): **[esplora il vocabolario](https://luciano-longo77.github.io/castello-anima-TEI-IA/vocab/site/)**.
 
