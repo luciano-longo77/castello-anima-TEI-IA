@@ -20,7 +20,7 @@ Tre principi lo governano:
 
 1. **Ancoraggio.** Ogni puntatore (`#id`) usato — in `castello-anima-teiHeader.xml` (mani, testimoni, entità, tassonomia `workflow`) o in `tassonomia-gh.xml` (categorie `@ana`) — risolve a un `xml:id` reale.
 2. **Trasparenza filologica a due livelli.** La **normalizzazione grafica** è dichiarata *una volta per tutte* e applicata silenziosamente (nessun `@resp` per-istanza); gli interventi **sostanziali** (varianti d'apparato) e **congetturali** (integrazioni `supplied`) sono marcati, attribuiti e certificati **per-istanza**.
-3. **Verificabilità.** Elementi, attributi e annidamenti qui descritti sono verificati contro le specifiche **TEI P5** (`tei_all`): un esemplare che li esercita tutti supera il controllo strutturale con **0 errori**. La validazione RelaxNG completa e lo Schematron girano automatizzati in CI (`validate-text.yml`), con le 8 guardie Python; oXygen resta utile per l'editing interattivo.
+3. **Verificabilità.** Elementi, attributi e annidamenti qui descritti sono verificati contro le specifiche **TEI P5** (`tei_all`): un esemplare che li esercita tutti supera il controllo strutturale con **0 errori**. La validazione RelaxNG completa e lo Schematron girano automatizzati in CI (`validate-text.yml`), con le 12 guardie Python; oXygen resta utile per l'editing interattivo.
 
 > La forma canonica *machine-actionable* di questi vincoli è l'**ODD**; questo documento ne è il contenuto pronto (schema + manuale generabili in un secondo momento). Le liste di valori vincolati sono in [Appendice](#appendice--liste-di-valori-i-puntatori).
 
@@ -262,4 +262,4 @@ Vocabolario locale che proietta il testo su **31 aree concettuali** (dichiarate 
 
 ## Conformità
 
-Il set di tag qui descritto è verificato contro le specifiche **TEI P5** (`tei_all`): 0 errori al controllo strutturale (esistenza elementi, attributi ammessi, modelli di contenuto). La validazione **RelaxNG** completa e i vincoli **Schematron** (0-dangling cross-file, `subst` = `add`+`del`, `lem`=`#txt-c`, IA solo `rdg`) sono **già automatizzati in CI** (`validate-text.yml`, 8 guardie Python); un ODD del testo (previsto) li renderà anche derivabili da un unico sorgente.
+Il set di tag qui descritto è verificato contro le specifiche **TEI P5** (`tei_all`): 0 errori al controllo strutturale (esistenza elementi, attributi ammessi, modelli di contenuto). La validazione **RelaxNG** completa e i vincoli **Schematron** (0-dangling cross-file, `subst` = `add`+`del`, `lem`=`#txt-c`, IA solo `rdg`) sono **già automatizzati in CI** (`validate-text.yml`, 12 guardie Python). L'**ODD del modello** del testo (`tei/text/schema/teiText-odd.odd`), compilato in RelaxNG (`castello-anima-teiText.rng`) e anch'esso validato in CI, rende questi vincoli derivabili da un unico sorgente; una guardia di coerenza (`odd_consistency_guard.py`) mantiene allineate le liste di valori fra ODD, questa guida e le guardie.
