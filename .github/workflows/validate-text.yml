@@ -51,6 +51,8 @@ jobs:
           test -s "$SCH"  || { echo "::error::$SCH non trovato o vuoto"; exit 1; }
       - name: Guardia coerenza ODD/guida/guardie (vocabolari chiusi)
         run: python3 .github/workflows/scripts/odd_consistency_guard.py
+      - name: Guardia bande D1/D3 (griglia 0,25 e vocabolario bande)
+        run: python3 .github/workflows/scripts/rubriche_bands_guard.py
       - name: Guardia NFC (normalizzazione Unicode)
         run: |
           python3 - <<'PY'
