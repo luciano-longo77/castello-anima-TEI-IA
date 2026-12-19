@@ -14,7 +14,7 @@
 - [1. Definizione e perimetro del file](#1-definizione-e-perimetro-del-file)
 - [2. Architettura del testo](#2-architettura-del-testo)
 - [3. I piani della codifica](#3-i-piani-della-codifica)
-- [4. I quattro strati standOff](#4-i-quattro-strati-standoff)
+- [4. I quattro strati `standOff`](#4-i-quattro-strati-standoff)
 - [5. Convenzioni degli `xml:id`](#5-convenzioni-degli-xmlid)
 - [6. Validazione e qualità del dato](#6-validazione-e-qualità-del-dato)
 - [7. Citazione](#7-citazione)
@@ -53,7 +53,7 @@ Il testo è dato nella forma **interpretativa** costituita, a **normalizzazione 
 | **Interpretativo** | `@ana` sul `<seg>` (8 assi) | governato dal `classDecl`; **1 valore per asse**, con eccezioni: `func` 1..n · `mystic_state` 0..1 · `relation` 0..n; `#phase-critical` è un modificatore della fase, non un asse. Cardinalità imposte da `cooccurrence_guard.py` |
 | **Intertesto** | `<cit>`/`<quote xml:lang="la">`/`<bibl>` | **37** citazioni (di cui **32** latine), registrate anche in [`docs/anagrafe-citazioni.md`](../../docs/anagrafe-citazioni.md) |
 
-## 4. I quattro strati standOff
+## 4. I quattro strati `standOff`
 
 Fratelli di `<text>`, ancorati al testo per `@corresp`/`@from`/`@target`:
 
@@ -69,7 +69,7 @@ Gli `interpGrp` dei vocabolari `fig-*`/`area-*` sono dichiarati **una volta** ne
 - **Libro / capitolo**: `Libro-I` · `I-cap1`, `I-cap2`, … ; `Libro-III` · `III-cap1`, `III-cap2`, …
 - **Segmento**: **`seg-b<L>-cNpP-label`** (`b<L>` = numero del libro, es. `b1`, `b3`; es. `seg-b1-c2p6-nemico-demonio`, `seg-b3-c8p2-roma`); proemio `seg-b<L>-pro-pP-label`; titolo `seg-b<L>-tit-…`.
 - **Feature structure d'impatto**: `idx-<segid>` (es. `idx-seg-b3-c8p2-roma`).
-- **Vocabolari standOff**: `fig-*`, `area-*`.
+- **Vocabolari `standOff`**: `fig-*`, `area-*`.
 
 Le convenzioni sono **imposte in CI** dalla guardia `regole_fissate_guard.py`.
 

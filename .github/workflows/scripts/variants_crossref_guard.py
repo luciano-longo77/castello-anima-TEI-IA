@@ -14,7 +14,7 @@ CONTROLLI
      e viceversa ogni <app> ha la sua riga di run;
   3. l'operazione del log combacia con il @type dell'<app> (workflow-* ↔ -CIT/+TEXTsub/+CIT);
   4. l'esito (approvata/respinta/non-eseguibile) e' coerente fra runs.tsv e la <note type="run">
-     dell'<app>;
+     dell'<app>; idem il modello (model=, `n/a` per le operazioni deterministiche);
   5. lem/@wit, rdg/@resp e i @ref bibliografici interni ('#…') risolvono contro il teiHeader
      dell'edizione (richiamato via xi:include dal teiText).
 
@@ -100,11 +100,11 @@ for a in apps:
             if ref.startswith("#") and ref[1:] not in all_ids:
                 errors.append(f"<app @loc='{loc}'> <{localname(el.tag)}>@ref -> {ref} INESISTENTE")
 
-# esito dichiarato nella <note type="run"> di ciascuna app
-def app_esito(a):
+# campo (esito=, model=) dichiarato nella <note type="run"> di ciascuna app
+def app_field(a, key):
     for n in a.iter(T("note")):
         if n.get("type") == "run":
-            m = re.search(r"esito=([^\s·]+)", "".join(n.itertext()))
+            m = re.search(key + r"=([^\s·]+)", "".join(n.itertext()))
             if m: return m.group(1)
     return None
 
@@ -117,13 +117,14 @@ for k in runs_keys - app_keys:
 for k in app_keys - runs_keys:
     errors.append(f"<app> {k} non ha una riga in runs.tsv")
 
-# (4) esito coerente runs.tsv ↔ note della app
+# (4) esito e modello coerenti runs.tsv ↔ note della app
 runs_by_key = {(r["locus_id"], r["operation"]): r for r in runs}
 for k in app_keys & runs_keys:
-    e_run = runs_by_key[k]["esito"]
-    e_app = app_esito(app_by_key[k])
-    if e_app is not None and e_app != e_run:
-        errors.append(f"{k}: esito runs.tsv='{e_run}' ≠ note app='{e_app}'")
+    for field in ("esito", "model"):
+        v_run = runs_by_key[k].get(field)
+        v_app = app_field(app_by_key[k], field)
+        if v_app is not None and v_app != v_run:
+            errors.append(f"{k}: {field} runs.tsv='{v_run}' ≠ note app='{v_app}'")
 
 if errors:
     print(f"::error::Guardia cross-file variants: {len(errors)} disallineamenti.")

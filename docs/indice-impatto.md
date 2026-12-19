@@ -228,7 +228,7 @@ Le stesse due bande producono **output identico**: la riproducibilità è garant
 
 L'indice statico è la premessa di una **prova sperimentale**. La pipeline IA non tocca il
 testo stabilito: genera **eventi controfattuali** su unità già codificate e ne misura
-l'effetto, in un regime **expert-in-the-loop**.
+l'effetto, in un regime *expert-in-the-loop*.
 
 ### I tre scenari
 
@@ -273,7 +273,7 @@ L'IA agisce come **perturbatore controllato**, mai come interprete:
 
 - modello, parametri (**temperatura, top-p; seed nominale**), prompt e audit-trail sono fissati e
   registrati nel blocco `xenoData` del teiHeader;
-- ogni output è sottoposto a controllo **expert-in-the-loop**: l'IA propone la perturbazione,
+- ogni output è sottoposto a controllo *expert-in-the-loop*: l'IA propone la perturbazione,
   il filologo ne stabilisce l'accettabilità dottrinale, teologica e stilistica;
 - l'**indice d'impatto è calcolato dalla formula AHP su N/A/F ed è quindi indipendente dal
   modello IA**: l'IA interviene solo nella generazione degli scenari, non nel calcolo di I.

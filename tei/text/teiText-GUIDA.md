@@ -62,10 +62,10 @@ Cerca `xml:id="I-capN"` / `xml:id="III-capN"` (es. `I-cap2`, `III-cap8`) oppure 
 Il `<seg xml:id="seg-b3-c8p2-roma">` è collegato alla `<fs xml:id="idx-seg-b3-c8p2-roma" corresp="#seg-b3-c8p2-roma">` nello `standOff type="impact-index"`: stesso identificatore, prefisso `idx-`.
 
 ### 🔹 Per vedere le figure retoriche o l'area di un segmento
-Negli standOff `rhetorical-figures` e `semantic-focus` cerca lo `<span from="#seg-…">`.
+Negli `standOff` `rhetorical-figures` e `semantic-focus` cerca lo `<span from="#seg-…">`.
 
 ### 🔹 Per seguire una catena tematica
-Nello standOff `semantic-chains` cerca `<link target="#seg-…">`: ogni `<linkGrp>` raggruppa i `<seg>` che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). Le catene coprono **tutti e tre i libri** — 199 `<linkGrp>` (Libro I 40, Libro II 46, Libro III 113).
+Nello `standOff` `semantic-chains` cerca `<link target="#seg-…">`: ogni `<linkGrp>` raggruppa i `<seg>` che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). Le catene coprono **tutti e tre i libri** — 199 `<linkGrp>` (Libro I 40, Libro II 46, Libro III 113).
 
 ### 🔹 Per trovare una citazione
 Le citazioni sono `<cit><quote xml:lang="la">…</quote><bibl>…</bibl></cit>` dentro il `<seg>`. L'elenco completo con le carte è in [`../../docs/anagrafe-citazioni.md`](../../docs/anagrafe-citazioni.md).
@@ -81,11 +81,11 @@ Le citazioni sono `<cit><quote xml:lang="la">…</quote><bibl>…</bibl></cit>` 
 </seg>
 ```
 *(esempio reale, `@ana` completo: gli 8 assi nell'ordine canonico func · operation · risk · exposition · phase · mystic_state · relation · impact, più il modificatore `#phase-critical` e `#relation-*`.)*
-- `@xml:id` = ancora per apparato, indice d'impatto, standOff (formato `seg-b<L>-cNpP-label`, `b<L>` = numero del libro).
+- `@xml:id` = ancora per apparato, indice d'impatto, `standOff` (formato `seg-b<L>-cNpP-label`, `b<L>` = numero del libro).
 - `@ana` = l'interpretazione **a 8 assi** (`#phase-critical` è un modificatore, non un asse; `relation` è ripetibile). Le categorie vengono dal `classDecl`.
 - `@hand` = la mano fisica.
 
-Il calcolo dell'impatto **non** sta nel `seg` (che porta solo la classe `#impact-*`), ma nella `fs` gemella dello standOff.
+Il calcolo dell'impatto **non** sta nel `seg` (che porta solo la classe `#impact-*`), ma nella `fs` gemella dello `standOff`.
 
 ## 5. Come cercare velocemente
 

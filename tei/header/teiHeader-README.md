@@ -21,7 +21,7 @@
    - D. [Trascrizione Interpretativa e Integrazioni](#d-trascrizione-interpretativa-e-integrazioni)
    - E. [Genetica d'Autrice (nell'apparato)](#e-genetica-dautrice-nellapparato)
    - F. [Apparato Critico](#f-apparato-critico)
-   - G. [Annotazione Interpretativa e Stand-off](#g-annotazione-interpretativa-e-stand-off)
+   - G. [Annotazione Interpretativa e Standoff](#g-annotazione-interpretativa-e-standoff)
    - H. [Indice d'Impatto (Feature Structures)](#h-indice-dimpatto-feature-structures)
    - I. [Collegamenti e Citazioni](#i-collegamenti-e-citazioni)
    - J. [Entità Nominate, Termini e Note](#j-entità-nominate-termini-e-note)
@@ -127,7 +127,7 @@ Il tagset disciplina **70 elementi TEI**, dichiarati nel `tagsDecl` in un unico 
 | `titlePage`, `titlePart` | Frontespizio e sue porzioni (titolo, formula, responsabilità). |
 | `p`, `seg` | Unità minima del discorso e unità di struttura/interpretative. |
 | `pb`, `lb` | Foliazione originale (recto/verso) e interruzioni di riga. |
-| `fw`, `anchor` | Elementi di cornice (richiami, segnature) e punti d'ancoraggio per lo stand-off. |
+| `fw`, `anchor` | Elementi di cornice (richiami, segnature) e punti d'ancoraggio per lo standoff. |
 
 ### D. Trascrizione Interpretativa e Integrazioni
 
@@ -157,7 +157,7 @@ Il tagset disciplina **70 elementi TEI**, dichiarati nel `tagsDecl` in un unico 
 | :--- | :--- |
 | `app`, `lem`, `rdg` | Apparato *in situ*: lezione base e varianti d'autore (`Tb0`, `Tb1`, `T1`…). |
 
-### G. Annotazione Interpretativa e Stand-off
+### G. Annotazione Interpretativa e Standoff
 | Elemento | Uso Ecdotico / Computazionale |
 | :--- | :--- |
 | `spanGrp`, `span` | Gruppi e singole annotazioni analitiche su nuclei concettuali. |
@@ -198,7 +198,7 @@ L'edizione integra un **protocollo IA per la generazione di eventi controfattual
 | `+CIT` | Integrazione per esteso di una citazione richiamata |
 
 ### Principi di Controllo Filologico
-1. **Expert-in-the-Loop:** Nessuna variante generata dall'IA viene incorporata nel testo base. Ogni evento è verificato ed espresso come lettura alternativa (`<app>/<lem>/<rdg>`).
+1. **_Expert-in-the-loop_:** Nessuna variante generata dall'IA viene incorporata nel testo base. Ogni evento è verificato ed espresso come lettura alternativa (`<app>/<lem>/<rdg>`).
 2. **Auditability:** Parametri, vincoli e campi obbligatori dell'audit trail sono formalizzati in sintassi JSON all'interno di `xenoData`.
 
 ---

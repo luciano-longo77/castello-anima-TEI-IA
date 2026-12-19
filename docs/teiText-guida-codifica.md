@@ -51,7 +51,7 @@ L'unità portante dell'annotazione è **`<seg>`**, non `<ab>` né `<p>`: è l'un
 </seg>
 ```
 
-Dove serve un ancoraggio *senza* spezzare il flusso (per lo stand-off), si usa `<anchor xml:id="…"/>`.
+Dove serve un ancoraggio *senza* spezzare il flusso (per lo standoff), si usa `<anchor xml:id="…"/>`.
 
 ## 2. Trascrizione interpretativa e integrazioni
 
@@ -115,7 +115,7 @@ Gli **eventi IA controfattuali** (il protocollo -CIT / +TEXTsub / +CIT) sono anc
 
 L'annotazione interpretativa si àncora al testo tramite **`@ana` sul `seg`**, con puntatori alle categorie del `classDecl` (le 8 tassonomie): `@ana`, non un `@type` libero, perché deve restare *governata* dal vocabolario normativo. Regola: un valore per asse — eccezioni: `func` 1..n, `relation` 0..n, `mystic_state` 0..1, e `#phase-critical` trasversale; nel dubbio si sale alla categoria superiore (*astensione semantica*).
 
-Le **figure retoriche** si annotano in **stand-off** con `<span>`/`<spanGrp>`: il tratto di testo che realizza la figura si àncora per riferimento e si classifica con `@ana` su un vocabolario retorico locale (`#fig-metafora`, `#fig-similitudine`…), tenuto nel file del testo come `interpGrp`. Così l'annotazione retorica non spezza il flusso testuale e resta governata da un vocabolario, senza gravare sulla tassonomia normativa. Le relazioni esplicite fra loci (rischio↔operazione, intertesto) sono `<link>`/`<linkGrp>`; il referente generico è `<rs>`; il termine tecnico-mistico è `<term>`; la glossa autoriale è resa da `<add>` con una `<note type="glossa">` vuota (vedi sotto).
+Le **figure retoriche** si annotano in **standoff** con `<span>`/`<spanGrp>`: il tratto di testo che realizza la figura si àncora per riferimento e si classifica con `@ana` su un vocabolario retorico locale (`#fig-metafora`, `#fig-similitudine`…), tenuto nel file del testo come `interpGrp`. Così l'annotazione retorica non spezza il flusso testuale e resta governata da un vocabolario, senza gravare sulla tassonomia normativa. Le relazioni esplicite fra loci (rischio↔operazione, intertesto) sono `<link>`/`<linkGrp>`; il referente generico è `<rs>`; il termine tecnico-mistico è `<term>`; la glossa autoriale è resa da `<add>` con una `<note type="glossa">` vuota (vedi sotto).
 
 La glossa autoriale si codifica come **aggiunta materiale `<add>`** — con la collocazione grafica in `@place` (margin, interlinear…) e la mano in `@hand` — collocata **dentro il `<seg>`** che glossa e chiusa da una **`<note type="glossa">` vuota**, il cui `@ana` ne dichiara la funzione prudenziale (asse `operation`). Il contenimento nel segmento sostituisce il puntatore; `@corresp` resta riservato al solo legame `<fs>`-indice → `seg`.
 
@@ -135,7 +135,7 @@ L'**indice d'impatto** tiene distinta la *categoria discreta* dal *calcolo*. La 
 </standOff>
 ```
 
-Le **catene semantiche** raccolgono in **stand-off** i legami tematici e relazionali fra `<seg>`: nello `<standOff type="semantic-chains">` ogni `<linkGrp type="…" subtype="…">` contiene un `<link target="#seg-… #seg-…">` che unisce i segmenti che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). A differenza dell'indice d'impatto (una `<fs>` per seg) e del focus (una o più aree per seg), le catene sono **facoltative** e collegano *insiemi* di segmenti. Coprono **tutti e tre i libri**: 199 `<linkGrp>` in totale (Libro I 40, Libro II 46, Libro III 113).
+Le **catene semantiche** raccolgono in **standoff** i legami tematici e relazionali fra `<seg>`: nello `<standOff type="semantic-chains">` ogni `<linkGrp type="…" subtype="…">` contiene un `<link target="#seg-… #seg-…">` che unisce i segmenti che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). A differenza dell'indice d'impatto (una `<fs>` per seg) e del focus (una o più aree per seg), le catene sono **facoltative** e collegano *insiemi* di segmenti. Coprono **tutti e tre i libri**: 199 `<linkGrp>` in totale (Libro I 40, Libro II 46, Libro III 113).
 
 ## 6. Citazioni ed entità
 
@@ -186,7 +186,7 @@ Gli attributi seguenti **non** hanno un elenco chiuso di valori: sono aperti per
 | `seg/@subtype` | etichetta descrittiva libera del gesto del segmento (centinaia di valori) | nessuna: campo descrittivo |
 | `term/@type` · `rs/@type` | lessico interpretativo **in estensione** (mistico, ascetico, divinità, soggetto-mistico…): cresce col corpus | aperto per scelta |
 
-I vocabolari delle *feature structure* dell'indice d'impatto (`f/@name`, `symbol/@value`) sono invece **chiusi** e imposti dallo **Schematron** (`impactindex.sch`); i `@type` strutturali degli strati stand-off e delle catene (`standOff`, `spanGrp`, `interpGrp`, `link`, `linkGrp`) sono governati da RNG e dalle guardie delle catene. Non sono «aperti»: sono chiusi altrove.
+I vocabolari delle *feature structure* dell'indice d'impatto (`f/@name`, `symbol/@value`) sono invece **chiusi** e imposti dallo **Schematron** (`impactindex.sch`); i `@type` strutturali degli strati standoff e delle catene (`standOff`, `spanGrp`, `interpGrp`, `link`, `linkGrp`) sono governati da RNG e dalle guardie delle catene. Non sono «aperti»: sono chiusi altrove.
 
 
 ## 2.2 Regole trasversali
@@ -207,7 +207,7 @@ Il testo usa questi elementi (che il `tagsDecl` dell'header dichiara), raggruppa
 - **Integrazioni / incertezze:** `unclear` `gap` `supplied` `foreign`
 - **Genetica (dentro l'apparato):** `add` `del` `subst` `restore` `retrace` `metamark`
 - **Apparato sostanziale:** `app` `lem` `rdg`
-- **Interpretazione / stand-off:** `seg` `span` `spanGrp` `interp` `interpGrp` `link` `linkGrp` `rs` `hi` `term` `note` `soCalled`
+- **Interpretazione / standoff:** `seg` `span` `spanGrp` `interp` `interpGrp` `link` `linkGrp` `rs` `hi` `term` `note` `soCalled`
 - **Indice d'impatto:** `standOff` `fs` `f` `numeric` `symbol`
 - **Citazioni ed entità:** `cit` `quote` `bibl` `ref` `ptr` `persName` `placeName` `orgName` `date`
 

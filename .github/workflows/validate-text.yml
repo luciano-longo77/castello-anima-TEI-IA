@@ -9,6 +9,11 @@ on:
       - "tei/header/**"
       - "schema/tei_all.rng"
       - "schema/impactindex.sch"
+      - "docs/teiText-guida-codifica.md"
+      - "docs/rubriche-D1-D3.md"
+      - "logs/D1-D3.tsv"
+      - "tei/taxonomy/esempio/**"
+      - "requirements-ci.txt"
       - ".github/workflows/validate-text.yml"
       - ".github/workflows/scripts/**"
   pull_request:
@@ -19,6 +24,11 @@ on:
       - "tei/header/**"
       - "schema/impactindex.sch"
       - "schema/tei_all.rng"
+      - "docs/teiText-guida-codifica.md"
+      - "docs/rubriche-D1-D3.md"
+      - "logs/D1-D3.tsv"
+      - "tei/taxonomy/esempio/**"
+      - "requirements-ci.txt"
       - ".github/workflows/validate-text.yml"
       - ".github/workflows/scripts/**"
   workflow_dispatch:

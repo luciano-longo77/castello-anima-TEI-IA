@@ -1,0 +1,211 @@
+"""Fixture negative delle guardie: ogni guardia passa sul repository e FALLISCE su una copia mutata.
+
+Ogni test copia i dati reali in una cartella temporanea, applica una mutazione minima e lancia
+la guardia con i percorsi di default (relativi alla cartella di lavoro). Il repository non si tocca.
+"""
+import os, re, shutil, subprocess, sys
+from pathlib import Path
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ".github/workflows/scripts"
+TEXT = "tei/text/castello-anima-teiText.xml"
+HEADER = "tei/header/castello-anima-teiHeader.xml"
+GUIDA = "docs/teiText-guida-codifica.md"
+RUBRICHE = "docs/rubriche-D1-D3.md"
+TSV = "logs/D1-D3.tsv"
+VARIANTS = "variants/castello-anima-variants.xml"
+HGUIDA = "tei/header/teiHeader-GUIDA.md"
+
+GUARDS = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / SCRIPTS).glob("*_guard.py")) + [
+    "tools/conteggi_guard.py", "tools/revisionDesc_guard.py"]
+
+
+def run(guard, cwd):
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}   # console Windows: cp1252 non stampa ≠ → …
+    r = subprocess.run([sys.executable, str(ROOT / guard)], cwd=cwd, capture_output=True,
+                       text=True, encoding="utf-8", errors="replace", env=env)
+    return r.returncode, r.stdout + r.stderr
+
+
+@pytest.fixture
+def repo(tmp_path):
+    for d in ("tei", "docs", "logs", "variants", "vocab", "schema", SCRIPTS):
+        shutil.copytree(ROOT / d, tmp_path / d)
+    return tmp_path
+
+
+def mutate(repo, rel, old, new, regex=False, in_comments=False):
+    """Sostituisce la prima occorrenza; negli XML, salvo in_comments, solo FUORI dai commenti."""
+    p = repo / rel
+    s = p.read_text(encoding="utf-8")
+    hay = s
+    if rel.endswith(".xml") and not in_comments:   # maschera i commenti a parita' di lunghezza
+        hay = re.sub(r"<!--.*?-->", lambda m: "\0" * len(m.group(0)), s, flags=re.S)
+    m = re.search(old if regex else re.escape(old), hay)
+    assert m, f"frammento non trovato in {rel}: {old[:60]!r}"
+    s2 = s[:m.start()] + m.expand(new if regex else new.replace("\\", "\\\\")) + s[m.end():]
+    assert s2 != s, f"mutazione senza effetto su {rel}"
+    p.write_text(s2, encoding="utf-8", newline="")
+
+
+@pytest.mark.parametrize("guard", GUARDS)
+def test_guardia_passa_sul_repository(guard):
+    code, out = run(guard, ROOT)
+    assert code == 0, out[-2000:]
+
+
+# guardia -> (file, vecchio, nuovo[, regex]) : una violazione minima per ciascuna
+NEGATIVE = {
+    f"{SCRIPTS}/attr_values_guard.py": (TEXT, '<del rend="strikethrough"', '<del rend="sbarrato"'),
+    f"{SCRIPTS}/cit_glossa_guard.py": (TEXT, '<note type="glossa" ana="#operation-precisatio"/>',
+                                       '<note type="glossa" ana="#operation-precisatio #impact-low"/>'),
+    f"{SCRIPTS}/citazioni_guard.py": (TEXT, "<bibl>Ps 135,4</bibl>", "<bibl></bibl>"),
+    f"{SCRIPTS}/commenti_guard.py": (TEXT, "N=bassa/0.30", "N=bassa/None", False, True),
+    f"{SCRIPTS}/cooccurrence_guard.py": (TEXT, 'ana="#pedagogia-introduzione #operation-delimitazione',
+                                         'ana="#pedagogia-introduzione #operation-delimitazione #operation-precisatio'),
+    f"{SCRIPTS}/e2_guard.py": (TEXT, 'ana="#pedagogia-introduzione #operation-delimitazione',
+                               'ana="#pedagogia-introduzione #operation-inesistente'),
+    f"{SCRIPTS}/fig_area_guard.py": (TEXT, '<span from="#rs-castello-anima" ana="#fig-metafora">',
+                                     '<span from="#rs-castello-anima" ana="#area-metafora">'),
+    f"{SCRIPTS}/interventi_guard.py": (TEXT, '<supplied reason="hole" resp="#editor" cert="high">',
+                                       '<supplied reason="hole" resp="#editor">'),
+    f"{SCRIPTS}/note_type_guard.py": (TEXT, '<note type="material" resp="#editor">',
+                                      '<note type="materiale" resp="#editor">'),
+    f"{SCRIPTS}/odd_consistency_guard.py": (GUIDA, "`expunged` · `crossed` |", "`expunged` |"),
+    f"{SCRIPTS}/regole_fissate_guard.py": (TEXT, '<retrace hand="#ink_1" cert="medium">',
+                                           '<retrace hand="#ink_3-dark" cert="medium">'),
+    f"{SCRIPTS}/rubriche_bands_guard.py": (TSV, "media\tmedia\t+0.00", "media\tmedia\t+0.25"),
+    f"{SCRIPTS}/skos_guard.py": ("vocab/castello-anima-vocab.ttl", 'skos:notation "#operation-delimitazione"',
+                                 'skos:notation "#operation-delimitazioneX"'),
+    f"{SCRIPTS}/variants_crossref_guard.py": (VARIANTS, 'loc="seg-b2-c8p9-luce-tenebre"', 'loc="seg-inesistente"'),
+    f"{SCRIPTS}/whitespace_guard.py": (TEXT, r"([^\W\d_])(<subst\b[^>]*>)(<del)", r"\1\2\n   \3", True),  # subst saldato a parola
+    "tools/conteggi_guard.py": (TEXT, "<cit>", "<cit><quote>x</quote><bibl>x</bibl></cit><cit>"),
+    "tools/revisionDesc_guard.py": (HEADER, '<change when="2026-12-07"', '<change when="2025-12-07"'),
+}
+
+
+def test_ogni_guardia_ha_una_fixture_negativa():
+    assert set(NEGATIVE) == set(GUARDS)
+
+
+@pytest.mark.parametrize("guard", GUARDS)
+def test_guardia_fallisce_sulla_mutazione(guard, repo):
+    mutate(repo, *NEGATIVE[guard])
+    code, out = run(guard, repo)
+    assert code == 1, out[-2000:]
+
+
+# ---------------------------------------------------------------- casi specifici
+def fails_with(guard, repo, *needles):
+    code, out = run(guard, repo)
+    assert code == 1, out[-2000:]
+    for n in needles:
+        assert n in out, f"{n!r} assente da:\n{out[-2000:]}"
+
+
+RUB = f"{SCRIPTS}/rubriche_bands_guard.py"
+D1_NULLA = "| **nulla** | 0.15 |"
+
+
+def test_rubriche_tre_bande(repo):
+    s = (repo / RUBRICHE).read_text(encoding="utf-8")
+    line = next(l for l in s.splitlines(True) if l.startswith(D1_NULLA))
+    mutate(repo, RUBRICHE, line, "")
+    mutate(repo, HEADER, '"clarity_band": ["alta","media","bassa","nulla"]', '"clarity_band": ["alta","media","bassa"]')
+    tsv = repo / TSV   # nel TSV la banda tolta diventa 'bassa', per isolare il controllo sul numero di bande
+    tsv.write_text(tsv.read_text(encoding="utf-8").replace("\tnulla\t", "\tbassa\t"), encoding="utf-8", newline="")
+    fails_with(RUB, repo, "3 bande", "attese 4")
+
+
+def test_rubriche_cinque_bande(repo):
+    mutate(repo, RUBRICHE, D1_NULLA, "| **minima** | -0.10 | x |\n" + D1_NULLA)
+    fails_with(RUB, repo, "5 bande")
+
+
+def test_rubriche_banda_ripetuta_in_tabella(repo):
+    mutate(repo, RUBRICHE, D1_NULLA, "| **alta** | 0.90 | doppione |\n" + D1_NULLA)
+    fails_with(RUB, repo, "banda 'alta' ripetuta")
+
+
+def test_rubriche_nome_ripetuto_nel_header(repo):
+    mutate(repo, HEADER, '"clarity_band": ["alta","media","bassa","nulla"]',
+           '"clarity_band": ["alta","media","bassa","nulla","alta"]')
+    fails_with(RUB, repo, "nomi ripetuti", "'alta'")
+
+
+def test_rubriche_riga_tabella_illeggibile(repo):
+    mutate(repo, RUBRICHE, D1_NULLA, "| **nulla** | zero virgola quindici |")
+    fails_with(RUB, repo, "non leggibile")
+
+
+def test_rubriche_riga_corta_nel_tsv(repo):
+    lines = (repo / TSV).read_text(encoding="utf-8").splitlines(True)
+    mutate(repo, TSV, lines[1], "\t".join(lines[1].split("\t")[:6]) + "\n")
+    fails_with(RUB, repo, "riga con 6 colonne")
+
+
+def test_rubriche_tsv_solo_intestazione(repo):
+    lines = (repo / TSV).read_text(encoding="utf-8").splitlines(True)
+    (repo / TSV).write_text(lines[0], encoding="utf-8", newline="")
+    fails_with(RUB, repo, "nessuna riga di dati")
+
+
+@pytest.mark.parametrize("bad", ["nan", "NaN", "inf"])
+def test_rubriche_scarto_nan(repo, bad):
+    mutate(repo, TSV, "media\tmedia\t+0.00", f"media\tmedia\t{bad}")
+    fails_with(RUB, repo, "non numerico")
+
+
+def test_rubriche_ancore_fuori_intervallo(repo):
+    # spostate di +0,25: griglia e scarti restano corretti, solo l'intervallo [0,1] e' violato
+    for band, old, new in (("alta", "0.90", "1.15"), ("media", "0.65", "0.90"),
+                           ("bassa", "0.40", "0.65"), ("nulla", "0.15", "0.40")):
+        mutate(repo, RUBRICHE, f"| **{band}** | {old} |", f"| **{band}** | {new} |")
+    fails_with(RUB, repo, "fuori da [0,1]")
+
+
+VAR = f"{SCRIPTS}/variants_crossref_guard.py"
+
+
+def test_variants_model_disallineato(repo):
+    mutate(repo, VARIANTS, "model=n/a", "model=claude-opus-4-8")
+    fails_with(VAR, repo, "model runs.tsv='n/a'")
+
+
+def test_variants_esito_disallineato(repo):
+    mutate(repo, VARIANTS, "esito=approvata", "esito=respinta")
+    fails_with(VAR, repo, "esito runs.tsv=")
+
+
+RD = "tools/revisionDesc_guard.py"
+
+
+def test_revisiondesc_ordine(repo):
+    mutate(repo, HEADER, '<change when="2026-12-07"', '<change when="2025-12-07"')
+    fails_with(RD, repo, "[2]")
+
+
+def test_revisiondesc_data_non_iso(repo):
+    mutate(repo, HEADER, '<change when="2026-12-07"', '<change when="07/12/2026"')
+    fails_with(RD, repo, "[1]")
+
+
+def test_revisiondesc_who(repo):
+    mutate(repo, HEADER, '<change when="2026-12-07" who="#editor"', '<change when="2026-12-07" who="#nessuno"')
+    fails_with(RD, repo, "[3]", "#nessuno")
+
+
+def test_revisiondesc_ana(repo):
+    mutate(repo, HEADER, 'who="#editor" ana="#fase-quality-assurance"', 'who="#editor" ana="#impact-low"')
+    fails_with(RD, repo, "[4]", "#impact-low")
+
+
+def test_revisiondesc_conteggio(repo):
+    mutate(repo, HGUIDA, "**103 `<change>`**", "**104 `<change>`**")
+    fails_with(RD, repo, "[5]", "104")
+
+
+def test_xml_model_inesistente(repo):
+    mutate(repo, VARIANTS, 'href="../schema/tei_all.rng"', 'href="../schema/assente.rng"')
+    fails_with(RD, repo, "[6]", "assente.rng")

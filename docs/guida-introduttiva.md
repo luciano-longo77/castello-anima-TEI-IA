@@ -38,7 +38,7 @@ d'impatto** — una misura numerica della sua forza regolativa, a bande — e l'
 tematiche). Le citazioni latine sono marcate come `<cit>` e censite a parte.
 
 - il *cosa significa* di ogni asse e categoria → [`data-dictionary.md`](data-dictionary.md) *(derivato dalla tassonomia)*
-- il *come si codifica* (segmentazione, `@ana`, apparato, standOff) → [`teiText-guida-codifica.md`](teiText-guida-codifica.md) *(autorità del modello)*
+- il *come si codifica* (segmentazione, `@ana`, apparato, `standOff`) → [`teiText-guida-codifica.md`](teiText-guida-codifica.md) *(autorità del modello)*
 - il *come si calcola* l'indice d'impatto (formula, bande, ancore) → [`indice-impatto.md`](indice-impatto.md) → [`Protocollo-indice-impatto.md`](Protocollo-indice-impatto.md)
 - il *cosa si normalizza in silenzio e cosa resta* → [`criteri-trascrizione.md`](criteri-trascrizione.md)
 - le *citazioni* e le loro carte → [`anagrafe-citazioni.md`](anagrafe-citazioni.md)
