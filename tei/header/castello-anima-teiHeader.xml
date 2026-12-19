@@ -2277,6 +2277,17 @@
                 indice d'impatto → collegamenti e citazioni → entità e note). Intervento
                 preparatorio alla codifica del <code>text</code> (Libro III). </change>
 
+            <change when="2026-08-07" who="#editor" ana="#fase-precisione-metodologica"> Aggiornato
+                l'indice d'impatto al modello AHP: <hi rend="italic">I = (4·F_norm + 2·N +
+                    1·A)/7</hi> (pesi F:N:A = 4:2:1), con F come classe formale ordinale derivata
+                dall'asse <code>operation</code> (delimitazione=1;
+                attenuatio/precisatio/riequilibrio=2; declaratio=3) e soglie calibrate sulla
+                distribuzione reale del campione. Aggiunta la dichiarazione formale
+                    <code>interpretation xml:id="imp-idx"</code> in <code>editorialDecl</code>;
+                allineati il punto (3) di <code>projectDesc</code> e i <code>catDesc</code> della
+                tassonomia <code>impact</code>. Sostituita la precedente formula a pesi ad hoc
+                (0.40·N + 0.35·A + 0.25·F). </change>
+
             <change when="2026-07-31" who="#editor" ana="#fase-revisione-header"> Revisione
                 integrale del <code>teiHeader</code> per conformità TEI P5 e interoperabilità DH.
                 Interventi principali: <list>
@@ -2308,17 +2319,6 @@
                 </list> A seguito degli interventi il documento risulta ben formato, con
                     <code>@xml:id</code> univoci e riferimenti interni tutti risolti, e validato
                 contro <code>tei_all</code>. </change>
-
-            <change when="2026-08-07" who="#editor" ana="#fase-precisione-metodologica"> Aggiornato
-                l'indice d'impatto al modello AHP: <hi rend="italic">I = (4·F_norm + 2·N +
-                    1·A)/7</hi> (pesi F:N:A = 4:2:1), con F come classe formale ordinale derivata
-                dall'asse <code>operation</code> (delimitazione=1;
-                attenuatio/precisatio/riequilibrio=2; declaratio=3) e soglie calibrate sulla
-                distribuzione reale del campione. Aggiunta la dichiarazione formale
-                    <code>interpretation xml:id="imp-idx"</code> in <code>editorialDecl</code>;
-                allineati il punto (3) di <code>projectDesc</code> e i <code>catDesc</code> della
-                tassonomia <code>impact</code>. Sostituita la precedente formula a pesi ad hoc
-                (0.40·N + 0.35·A + 0.25·F). </change>
 
             <change when="2026-07-18" who="#editor" ana="#fase-revisione-struttura"> Convertito in
                 encodingDesc l'elemento <code>ab xml:base="abstract"</code> in <code>p
