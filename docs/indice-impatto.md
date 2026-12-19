@@ -233,7 +233,7 @@ l'effetto, in un regime **expert-in-the-loop**.
 ### I tre scenari
 
 Ogni perturbazione è una lettura alternativa `<rdg>`, marcata con un token di workflow e
-registrata nel `<revisionDesc>`:
+registrata nell'apparato esterno (`variants/castello-anima-variants.xml`) e nel registro delle esecuzioni (`logs/runs.tsv`):
 
 | Token workflow | Sigla | Operazione |
 |----------------|:-----:|------------|
