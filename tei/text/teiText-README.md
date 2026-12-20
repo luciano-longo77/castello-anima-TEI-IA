@@ -78,7 +78,7 @@ Le convenzioni sono **imposte in CI** dalla guardia `regole_fissate_guard.py`.
 Il file è **NFC**, ben formato, e valido contro:
 - **RelaxNG** `../../schema/tei_all.rng` (TEI All vendorizzato) sul documento risolto (`xi:include`);
 - **Schematron** `../../schema/impactindex.sch` (indice d'impatto);
-- le **8 guardie** Python in `../../.github/workflows/scripts/` (E2 `@ana`→tassonomia, co-occorrenza, cit/glossa, citazioni, commenti, interventi, regole-fissate, whitespace-anticorruzione).
+- le **guardie Python** in `../../.github/workflows/scripts/` (elenco e conteggio nel [README del repository](../../README.md#githubworkflows)).
 
 La CI (`Validate Text`) esegue tutta la catena a ogni push/PR. La **metodologia di codifica** è in [`docs/teiText-guida-codifica.md`](../../docs/teiText-guida-codifica.md); la **navigazione** del file in [`teiText-GUIDA.md`](teiText-GUIDA.md).
 

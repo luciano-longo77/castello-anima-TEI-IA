@@ -26,7 +26,8 @@ sensitivity.py), da lanciare a mano o in un check di release. NON e' una «nona
 guardia» di validate-text.yml. Se un giorno lo si vuole in CI, va aggiunto come
 STEP di un workflow gia' esistente (categoria a se', come NFC / RelaxNG /
 Schematron) - MAI come nuovo workflow o nuova guardia, per non intaccare il
-conteggio «8 guardie / 6 workflow» dichiarato in docs e paper.
+conteggio «18 guardie / 6 workflow» dichiarato nel README e nel paper, che questa
+stessa guardia verifica (script in .github/workflows/scripts/ + controlli in main.yml).
 
 Fallisce (exit 1) elencando ogni numero divergente (atteso vs osservato).
 
@@ -52,6 +53,10 @@ EXPECTED = {
     "span_rhetorical":    409,   # figure retoriche (standOff rhetorical-figures)
     "span_semantic":     1011,   # fuochi semantici (standOff semantic-focus)
 }
+# guardie Python (README principale, §/.github/workflows): 15 script + 3 controlli inline
+# in main.yml (validate_taxonomy, validate_esempi, e1_guard); 6 file di workflow.
+EXPECTED_GUARDS = {"script": 15, "inline_main": 3, "totale": 18, "workflow": 6}
+
 # catene per libro (Libro I / II / III), desunte dal prefisso seg-b<L> dei membri
 EXPECTED_CHAINS_BY_BOOK = {"1": 40, "2": 46, "3": 113}
 
@@ -177,6 +182,19 @@ def main(argv):
         if obs != exp:
             errors.append(f"serialità {k}: atteso {exp}, osservato {obs}")
 
+    # guardie e workflow, contati sui file (percorsi relativi alla radice del repository)
+    import glob, os
+    wf = ".github/workflows"
+    n_script = len(glob.glob(os.path.join(wf, "scripts", "*_guard.py")))
+    main_yml = os.path.join(wf, "main.yml")
+    n_inline = (len(re.findall(r"cat > \w+\.py <<", open(main_yml, encoding="utf-8").read()))
+                if os.path.exists(main_yml) else 0)
+    n_wf = len(glob.glob(os.path.join(wf, "*.yml")))
+    for k, obs in (("script", n_script), ("inline_main", n_inline),
+                   ("totale", n_script + n_inline), ("workflow", n_wf)):
+        if obs != EXPECTED_GUARDS[k]:
+            errors.append(f"guardie {k}: atteso {EXPECTED_GUARDS[k]}, osservato {obs}")
+
     if errors:
         print(f"::error::Guardia conteggi: {len(errors)} numero/i canonico/i divergente/i "
               f"(prosa docs+paper da riallineare o modifica non voluta del corpus).")
@@ -185,11 +203,12 @@ def main(argv):
         return 1
 
     print("Guardia conteggi superata: %d seg = %d fs (1:1), %d cit, %d linkGrp "
-          "(Libro I %d · II %d · III %d), %d figure retoriche, %d fuochi semantici — "
-          "tutti i numeri canonici combaciano con docs e paper." % (
+          "(Libro I %d · II %d · III %d), %d figure retoriche, %d fuochi semantici, "
+          "%d guardie in %d workflow — tutti i numeri canonici combaciano con docs e paper." % (
               observed["seg"], observed["fs"], observed["cit"], observed["linkGrp"],
               chains_by_book.get("1", 0), chains_by_book.get("2", 0), chains_by_book.get("3", 0),
-              observed["span_rhetorical"], observed["span_semantic"]))
+              observed["span_rhetorical"], observed["span_semantic"],
+              n_script + n_inline, n_wf))
     return 0
 
 

@@ -7,7 +7,8 @@ silenziosa e dichiarata; apparato sostanziale solo in app/rdg).
 
 Verifiche ATTIVE nel modello interpretativo:
   - ogni `supplied` con `@resp` E `@cert` (integrazione congetturale/su guasto);
-  - ogni `subst` ben formato (almeno un `add` e un `del`).
+  - ogni `subst` ben formato (almeno un `add` e un `del`);
+  - ogni `lem` dell'apparato con `@wit="#txt-c"` (il lemma e' sempre il testo costituito).
 
 Controlli LEGACY (rete di sicurezza; vacui finche' non esistono `<choice>`, che il modello
 interpretativo non usa - la normalizzazione grafica non e' marcata nel testo di lettura):
@@ -68,6 +69,12 @@ for e in R.iter(T("supplied")):
 for s in R.iter(T("subst")):
     if not s.findall(T("add")) or not s.findall(T("del")):
         errors.append("`subst` malformato a c.%s (manca add o del)" % folio_of.get(s, "?"))
+# 5) lem = #txt-c
+n_lem = 0
+for l in R.iter(T("lem")):
+    n_lem += 1
+    if (l.get("wit") or "").strip() != "#txt-c":
+        errors.append("`lem` con @wit=%r a c.%s (seg %s): atteso '#txt-c'" % (l.get("wit"), folio_of.get(l, "?"), seg_of(l)))
 
 if errors:
     print("::error::Guardia interventi editoriali: %d violazioni." % len(errors))
@@ -75,5 +82,5 @@ if errors:
         print("  -", e)
     sys.exit(1)
 print("Guardia interventi editoriali superata: reg/expan ad attribuzione globale, "
-      "corr pienamente attribuito, %d supplied con @resp+@cert, subst ben formati."
-      % sum(1 for _ in R.iter(T("supplied"))))
+      "corr pienamente attribuito, %d supplied con @resp+@cert, subst ben formati, %d lem su #txt-c."
+      % (sum(1 for _ in R.iter(T("supplied"))), n_lem))

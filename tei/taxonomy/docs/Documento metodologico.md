@@ -41,7 +41,7 @@ Per questo motivo la tassonomia è modellizzata come **oggetto TEI autonomo**, c
 
 ## 2. Architettura della tassonomia interpretativa prudenziale
 
-### 2.1 Razionale della struttura multi‑asse
+### 2.1 Razionale della struttura multi-asse
 
 L'interpretazione di un testo mistico non è riducibile a una singola dimensione semantica. Una stessa unità testuale può, simultaneamente, svolgere una funzione retorica, attivare un rischio dottrinale, richiedere un'operazione prudenziale e avere un impatto interpretativo differente sul contesto immediato e sull'opera nel suo complesso.
 

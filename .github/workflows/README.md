@@ -26,19 +26,22 @@ semantiche (Schematron), infine le **guardie** Python che impongono le invariant
 Tutti e sei accettano l'avvio manuale dalla scheda **Actions** (`workflow_dispatch`).
 
 ### `validate-text.yml` — Validate Text
-Sul file `tei/text/castello-anima-teiText.xml`, in sequenza:
+Sul file `tei/text/castello-anima-teiText.xml`, in sequenza (prima dei controlli sul testo girano due guardie di coerenza della documentazione: **coerenza ODD/guida/guardie**, che tiene allineati i vocabolari chiusi, e **bande D1/D3**, che impone la griglia 0,25 su rubriche, teiHeader e `logs/D1-D3.tsv`):
 1. **NFC** — tutti i file XML in forma Unicode NFC.
 2. **Ben formato + XInclude** (`xmllint --xinclude`) e composizione del documento risolto.
-3. **RelaxNG** (`jing schema/tei_all.rng`) sul documento risolto.
+3. **RelaxNG** (`jing schema/tei_all.rng`) sul documento risolto, poi la RNG derivata dall'ODD del modello (`tei/text/schema/castello-anima-teiText.rng`).
 4. **Guardia E2** — ogni token `@ana` risolve a una categoria della tassonomia o a un id locale.
 5. **Guardia co-occorrenza** — 1 `#impact-*`, 1 `#operation-*`, 1 fase base per `seg`; `#phase-critical` con base.
 6. **Guardia cit/glossa** — `cit` dentro `seg` con `quote`; `note type="glossa"` vuota in `add` (asse operation); nessuna `fs` verso cit/note.
 7. **Guardia citazioni** — grammatica di `cit`/`quote`/`bibl` (struttura del `cit`, `quote@xml:lang`, presenza e forma di `bibl`/`ref`).
 8. **Guardia commenti** — grammatica dei commenti `<!-- … -->` sui `seg` (clausola N/A/F→I, ancore col decimale, `commento-I == fs-I`, keyword ammesse).
-9. **Guardia interventi editoriali** — ogni `supplied` con `@resp` + `@cert`; `subst` ben formato. *(La normalizzazione grafica è silenziosa e dichiarata: nessun `choice`.)*
+9. **Guardia interventi editoriali** — ogni `supplied` con `@resp` + `@cert`; `subst` ben formato; ogni `lem` dell'apparato con `@wit="#txt-c"`. *(La normalizzazione grafica è silenziosa e dichiarata: nessun `choice`.)*
 10. **Guardia regole-fissate** — invarianti stratigrafiche/strutturali: `retrace` = `#ink_1` (mai `#ink_3-dark`, mai annidato in `add`); naming `seg-b<L>-cNpP-label`; `@ana` interpretativo solo sul `seg`; sobrietà del `#phase-critical`.
 11. **Guardia anti-corruzione whitespace** — nessun whitespace iniettato dentro `subst`/`choice` intra-parola (anti-corruzione da riformattazione dell'editor).
-12. **Schematron** (`schema/impactindex.sch`) — R1 vocabolario bande, R2 ancore + formula, R3 classe ↔ I.
+12. **Guardia note/@type** — ogni `note` del testo e del teiHeader ha un `@type` della lista ammessa nella guida di codifica.
+13. **Guardia valori d'attributo** — gli attributi a vocabolario chiuso usano solo i valori della tabella §2.1 della guida.
+14. **Guardia fig/area** — ogni `#fig-*` e `#area-*` risolve all'`interp` del proprio strato standoff.
+15. **Schematron** (`schema/impactindex.sch`) — R1 vocabolario bande, R2 ancore + formula, R3 classe ↔ I.
 
 ### `main.yml` — Validate Taxonomy
 Due job:
@@ -46,7 +49,7 @@ Due job:
 - **e1-guard** — **guardia E1**: le tassonomie interpretative copiate nel `classDecl` dell'header sono **identiche** alla fonte `tassonomia-gh.xml` (categorie e `catDesc`). Impedisce che header e fonte divergano.
 
 ### `validate-variants.yml` — Validate Variants
-Sull'apparato standoff **esterno** delle varianti sperimentali IA (`variants/*.xml`), un file `<TEI>` autonomo (nessun `xi:include`): **NFC**, **buona formazione** (`xmllint --noout`) e **RelaxNG** (`jing schema/tei_all.rng`). Valida lo strato sperimentale — che per scelta editoriale **non entra nel teiText** — senza toccare la *Validate Text*; il teiText di produzione resta l'edizione pulita.
+Sull'apparato standoff **esterno** delle varianti sperimentali IA (`variants/*.xml`), un file `<TEI>` autonomo (nessun `xi:include`): **NFC**, **buona formazione** (`xmllint --noout`) e **RelaxNG** (`jing schema/tei_all.rng`). Valida lo strato sperimentale — che per scelta editoriale **non entra nel teiText** — senza toccare la *Validate Text*; il teiText di produzione resta l'edizione pulita. Chiude la **guardia cross-file** (`variants_crossref_guard.py`): ogni variante aggancia un `seg` del testo e la sua riga di `logs/runs.tsv`, con operazione, esito e modello coerenti; `rdg/@resp` risolve al teiHeader e `lem/@wit` è `#txt-c`.
 
 ### `vocab-skos.yml` — Vocab SKOS
 Sul vocabolario SKOS: rigenera il `.ttl` dalla tassonomia con `tools/gen_skos.py` e verifica **sync** (il file committato è byte-identico alla rigenerazione) e **round-trip** (ogni token `@ana` e ogni banda del teiText risolve a un `skos:Concept`), tramite la guardia `.github/workflows/scripts/skos_guard.py`.
@@ -68,9 +71,16 @@ Script Python indipendenti, richiamati dai workflow ma eseguibili anche **in loc
 | `cit_glossa_guard.py` | modello intertestuale: `cit` nel `seg` con `quote`; `note glossa` vuota in `add` con `@ana` operation; indice solo sul `seg` |
 | `citazioni_guard.py` | grammatica delle citazioni: struttura di `cit`, `quote@xml:lang`, forma e presenza di `bibl`/`ref` |
 | `commenti_guard.py` | grammatica dei commenti dei `seg` (clausola N/A/F→I, ancore col decimale, `commento-I == fs-I`, keyword `Genetico:`/`Norm:`) |
-| `interventi_guard.py` | interventi marcati: ogni `supplied` con `@resp` + `@cert`; `subst` ben formato (controlli `reg`/`expan`/`corr` legacy, vacui: 0 `choice`) |
+| `interventi_guard.py` | interventi marcati: ogni `supplied` con `@resp` + `@cert`; `subst` ben formato; ogni `lem` con `@wit="#txt-c"` (controlli `reg`/`expan`/`corr` legacy, vacui: 0 `choice`) |
 | `regole_fissate_guard.py` | regole fissate: `retrace` = `#ink_1` (mai `#ink_3-dark`, mai annidato in `add`); naming `seg-b<L>-cNpP`; `@ana` solo sul `seg`; sobrietà del `#phase-critical` |
 | `whitespace_guard.py` | anti-corruzione: nessun whitespace iniettato dentro `subst`/`choice` intra-parola (riformattazione dell'editor) |
+| `note_type_guard.py` | vocabolario chiuso di `note/@type`, letto dalla guida di codifica |
+| `attr_values_guard.py` | valori degli attributi a vocabolario chiuso (tabella §2.1 della guida) |
+| `fig_area_guard.py` | risoluzione tipizzata di `#fig-*` e `#area-*` negli strati standoff |
+| `odd_consistency_guard.py` | coerenza dei vocabolari chiusi fra ODD, guida §2.1 e guardia dei valori d'attributo |
+| `rubriche_bands_guard.py` | bande D1/D3: quattro ancore a passo 0,25, allineate fra rubriche, teiHeader e `logs/D1-D3.tsv` |
+| `variants_crossref_guard.py` | apparato esterno: aggancio delle varianti al testo e a `logs/runs.tsv`; `lem/@wit` = `#txt-c` |
+| `skos_guard.py` | round-trip SKOS: ogni token `@ana` e ogni banda del testo risolve a uno `skos:Concept` |
 
 ## Dove stanno gli schemi
 

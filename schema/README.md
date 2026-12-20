@@ -19,7 +19,7 @@ Il `teiHeader` dichiara questi schemi via `<?xml-model?>` (→ `tei_all.rng` loc
 ## Dove trovare ODD, RNG e Schematron
 
 - **Testo (questa cartella).** RNG = `tei_all.rng`; Schematron = `impactindex.sch`.
-  Ai due schemi si aggiungono, in CI, **12 guardie Python** (`.github/workflows/scripts/`)
+  Ai due schemi si aggiungono, in CI, le **guardie Python** (`.github/workflows/scripts/`)
   che coprono i vincoli non esprimibili in RNG (co-occorrenza `@ana`, grammatica dei
   commenti-`seg`, citazioni, interventi editoriali, regole fissate, whitespace anti-corruzione).
   L'**ODD del modello** del testo (`tei/text/schema/teiText-odd.odd`), compilato in
@@ -38,7 +38,7 @@ Il `teiHeader` dichiara questi schemi via `<?xml-model?>` (→ `tei_all.rng` loc
 ## Come li usa la CI
 
 - **`Validate Text`** (`.github/workflows/validate-text.yml`): NFC → XInclude →
-  `jing schema/tei_all.rng` sul documento risolto → 8 guardie → `impactindex.sch`.
+  `jing schema/tei_all.rng` sul documento risolto → guardie Python → `impactindex.sch`.
 - **`Validate Taxonomy`** (`.github/workflows/main.yml`): valida
   `tei/taxonomy/tassonomia-gh.xml` contro `taxonomy-rng.rng` + `taxonomy-sch.sch`.
 

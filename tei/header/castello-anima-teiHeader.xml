@@ -2076,6 +2076,15 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Conteggio delle
+                guardie riallineato ai file: diciotto guardie Python (quindici script e tre controlli
+                in main.yml), dichiarate una sola volta nel README e verificate da
+                tools/conteggi_guard.py; gli altri documenti rinviano al README. Il README della CI e
+                la catena di verifica del protocollo IA elencano tutte le guardie del testo. La guida
+                di codifica attribuisce i vincoli strutturali alle guardie Python e non allo
+                Schematron; il vincolo lem = #txt-c è imposto da interventi_guard.py e da
+                variants_crossref_guard.py, con prove negative in tests/. Corrette quattordici ancore
+                dei sommari e il refuso «meccaniac». </change>
             <change when="2026-12-20" who="#editor" ana="#fase-armonizzazione-terminologica">
                 Terminologia: le varianti e le operazioni della Fase 2 sono dette «sperimentali» in
                 luogo di «controfattuali» nelle descrizioni del teiHeader (projectDesc, encodingDesc,

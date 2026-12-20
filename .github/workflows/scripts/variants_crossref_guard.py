@@ -16,7 +16,8 @@ CONTROLLI
   4. l'esito (approvata/respinta/non-eseguibile) e' coerente fra runs.tsv e la <note type="run">
      dell'<app>; idem il modello (model=, `n/a` per le operazioni deterministiche);
   5. lem/@wit, rdg/@resp e i @ref bibliografici interni ('#…') risolvono contro il teiHeader
-     dell'edizione (richiamato via xi:include dal teiText).
+     dell'edizione (richiamato via xi:include dal teiText);
+  6. ogni <lem> porta @wit="#txt-c": il lemma e' sempre il testo costituito.
 
 Fallisce (exit 1) elencando ogni disallineamento.
 
@@ -88,6 +89,9 @@ for a in apps:
         app_by_key[(loc, op)] = a
     # (5) lem/@wit, rdg/@resp, @ref interni risolvono
     for lem in a.iter(T("lem")):
+        # (6) il lemma e' sempre il testo costituito
+        if (lem.get("wit") or "").strip() != "#txt-c":
+            errors.append(f"<app @loc='{loc}'> lem/@wit='{lem.get('wit')}' (atteso '#txt-c')")
         for w in (lem.get("wit") or "").split():
             if w.startswith("#") and w[1:] not in all_ids:
                 errors.append(f"<app @loc='{loc}'> lem/@wit -> {w} INESISTENTE")

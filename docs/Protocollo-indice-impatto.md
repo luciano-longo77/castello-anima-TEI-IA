@@ -15,16 +15,16 @@
 ## Indice
 
 - [Il modello mentale: due metà separate](#il-modello-mentale-due-metà-separate)
-- [Passo 0 — Perimetro](#passo-0--perimetro-a-che-cosa-si-applica)
-- [Passo 1 — N (necessità interpretativa)](#passo-1--assegnare-n-necessità-interpretativa--giudizio)
-- [Passo 2 — A (riduzione dell'ambiguità)](#passo-2--assegnare-a-riduzione-dellambiguità--giudizio)
-- [Passo 3 — F (funzione prudenziale)](#passo-3--leggere-f-funzione-prudenziale--lettura-non-stima)
-- [Passo 4 — cert](#passo-4--registrare-cert-certezza-dellannotatore)
-- [Passo 5 — Calcolo](#passo-5--calcolo--meccanico)
-- [Passo 6 — Discretizzazione](#passo-6--discretizzazione--meccanico)
-- [Passo 7 — Codifica](#passo-7--codifica--la-doppia-registrazione)
-- [Passo 8 — Validazione](#passo-8--validazione--meccanico-checklist)
-- [Esempio svolto — c. 159r](#esempio-svolto-per-intero--c-159r)
+- [Passo 0 — Perimetro](#passo-0---perimetro-a-che-cosa-si-applica)
+- [Passo 1 — N (necessità interpretativa)](#passo-1---assegnare-n-necessità-interpretativa-giudizio)
+- [Passo 2 — A (riduzione dell'ambiguità)](#passo-2---assegnare-a-riduzione-dellambiguità-giudizio)
+- [Passo 3 — F (funzione prudenziale)](#passo-3---leggere-f-funzione-prudenziale-lettura-non-stima)
+- [Passo 4 — cert](#passo-4---registrare-cert-certezza-dellannotatore)
+- [Passo 5 — Calcolo](#passo-5---calcolo-meccanico)
+- [Passo 6 — Discretizzazione](#passo-6---discretizzazione-meccanico)
+- [Passo 7 — Codifica](#passo-7---codifica-la-doppia-registrazione)
+- [Passo 8 — Validazione](#passo-8---validazione-meccanico-checklist)
+- [Esempio svolto — c. 159r](#esempio-c-159r)
 - [Parametri fissati e residui](#parametri-fissati-e-residui)
 
 ## Il modello mentale: due metà separate
@@ -173,7 +173,7 @@ nell'`editorialDecl`, non ripetuta a ogni occorrenza.
 </standOff>
 ```
 
-## Passo 8 - Validazione *meccaniac* (checklist)
+## Passo 8 - Validazione *meccanico* (checklist)
 
 - [ ] il segmento ha `@xml:id`;
 - [ ] `@ana` contiene la classe `#impact-X` più func (rischio) / operation / risk / exposition;

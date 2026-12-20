@@ -201,9 +201,33 @@ def test_revisiondesc_ana(repo):
     fails_with(RD, repo, "[4]", "#impact-low")
 
 
+INT = f"{SCRIPTS}/interventi_guard.py"
+
+
+def test_interventi_lem_non_txt_c(repo):
+    mutate(repo, TEXT, '<lem wit="#txt-c"', '<lem wit="#txt-b0"')
+    fails_with(INT, repo, "atteso '#txt-c'")
+
+
+def test_variants_lem_non_txt_c(repo):
+    mutate(repo, VARIANTS, '<lem wit="#txt-c"', '<lem wit="#txt-b0"')
+    fails_with(VAR, repo, "atteso '#txt-c'")
+
+
+CONT = "tools/conteggi_guard.py"
+
+
+def test_conteggi_guardia_in_piu(repo):
+    shutil.copy(ROOT / ".github/workflows/main.yml", repo / ".github/workflows/main.yml")
+    for y in (ROOT / ".github/workflows").glob("*.yml"):
+        shutil.copy(y, repo / ".github/workflows" / y.name)
+    (repo / SCRIPTS / "nuova_guard.py").write_text("", encoding="utf-8")
+    fails_with(CONT, repo, "guardie script: atteso 15, osservato 16", "guardie totale: atteso 18, osservato 19")
+
+
 def test_revisiondesc_conteggio(repo):
-    mutate(repo, HGUIDA, "**106 `<change>`**", "**107 `<change>`**")
-    fails_with(RD, repo, "[5]", "107")
+    mutate(repo, HGUIDA, "**107 `<change>`**", "**108 `<change>`**")
+    fails_with(RD, repo, "[5]", "108")
 
 
 def test_xml_model_inesistente(repo):

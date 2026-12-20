@@ -14,7 +14,7 @@
 
 `docs/` raccoglie la **documentazione metodologica ed editoriale** dell'edizione: i criteri di trascrizione, il modello dell'indice d'impatto, il protocollo della codifica assistita da AI, il dizionario delle categorie, l'anagrafe delle citazioni, la base-dati del campione e i rendiconti verificabili. Il **testo** e la sua annotazione stanno in [`../tei/text/`](../tei/text/); i **metadati** (mani, testimoni, tassonomia, criteri) nel [`teiHeader`](../tei/header/); gli **schemi e le guardie** in [`../schema/`](../schema/) e [`../.github/workflows/`](../.github/workflows/).
 
-Il modello è **interpretativo**: normalizzazione grafica **silenziosa e dichiarata**, apparato **solo sostanziale** (`app`/`lem`/`rdg`), **zero `choice`**; naming dei segmenti `seg-b<L>-cNpP-label`. Coerenza garantita in CI da **8 guardie** + RelaxNG + Schematron. L'annotazione interpretativa vive in quattro strati `<standOff>` — indice d'impatto, figure retoriche, aree semantiche e **catene semantiche** (`<link>`/`<linkGrp>`): le catene coprono **tutti e tre i libri** (199 `<linkGrp>`: Libro I 40, Libro II 46, Libro III 113).
+Il modello è **interpretativo**: normalizzazione grafica **silenziosa e dichiarata**, apparato **solo sostanziale** (`app`/`lem`/`rdg`), **zero `choice`**; naming dei segmenti `seg-b<L>-cNpP-label`. Coerenza garantita in CI da RelaxNG, Schematron e [guardie Python](../README.md#githubworkflows). L'annotazione interpretativa vive in quattro strati `<standOff>` — indice d'impatto, figure retoriche, aree semantiche e **catene semantiche** (`<link>`/`<linkGrp>`): le catene coprono **tutti e tre i libri** (199 `<linkGrp>`: Libro I 40, Libro II 46, Libro III 113).
 
 ---
 
@@ -45,7 +45,7 @@ Il modello è **interpretativo**: normalizzazione grafica **silenziosa e dichiar
 | [`Protocollo-indice-impatto.md`](Protocollo-indice-impatto.md) | Protocollo operativo: come si applicano ancore, bande e formula caso per caso. | a mano |
 | [`sensitivity-indice-impatto.md`](sensitivity-indice-impatto.md) | **Analisi di sensibilità** dell'indice: quanti dei 944 `<seg>` cambiano banda perturbando pesi AHP, ancore e soglie. | a mano (rigenerabile via [`../tools/sensitivity.py`](../tools/sensitivity.py)) |
 | [`rubriche-D1-D3.md`](rubriche-D1-D3.md) | **Rubriche ancorate** per misurare le varianti sperimentali (`../variants/`): D1 *chiarezza* e D3 *stabilità dottrinale* (Δ = rdg − lem). | a mano |
-| [`protocollo-IA-codifica.md`](protocollo-IA-codifica.md) | Runbook della codifica **assistita da AI** (IT/EN): ruolo dell'AI, 8 guardie, verifica umana finale. | a mano |
+| [`protocollo-IA-codifica.md`](protocollo-IA-codifica.md) | Runbook della codifica **assistita da AI** (IT/EN): ruolo dell'AI, guardie, verifica umana finale. | a mano |
 | [`data-dictionary.md`](data-dictionary.md) | Dizionario degli **8 assi** e delle categorie della tassonomia, con gli `xml:id` usati in `@ana`. | **derivato** da `tassonomia-gh.xml` |
 | [`anagrafe-citazioni.md`](anagrafe-citazioni.md) | Anagrafe delle **citazioni latine** (`cit`/`quote`/`bibl`) con carte e fonti. | a mano |
 | [`base-dati_campionamento.md`](base-dati_campionamento.md) | **Base-dati del campione ragionato**: loci, capitoli, criteri di selezione, matrice d'impatto. | a mano |
@@ -71,7 +71,7 @@ Due file di questa cartella sono **rigenerati da script**: le modifiche manuali 
 - **Tassonomia**: [`../tei/taxonomy/`](../tei/taxonomy/) (fonte normativa degli 8 assi).
 - **Apparato sperimentale (Fase 2)**: [`../variants/`](../variants/) (`castello-anima-variants.xml`: le varianti IA `lem`/`rdg` agganciate al testo per `@loc`).
 - **Misure e rendiconti**: [`../logs/`](../logs/) (`runs.tsv` tracciamento run · `delta-I.tsv` ΔI · `D1-D3.tsv`, `D2-pilot.tsv`, `T10-aggregato.tsv` le tre dimensioni · `checklist-filologica.tsv`).
-- **Schemi e validazione**: [`../schema/`](../schema/) (RelaxNG + Schematron) · [`../.github/workflows/README.md`](../.github/workflows/README.md) (CI e 8 guardie) · [`../requirements-ci.txt`](../requirements-ci.txt) (versioni pinnate per la riproducibilità della CI).
+- **Schemi e validazione**: [`../schema/`](../schema/) (RelaxNG + Schematron) · [`../.github/workflows/README.md`](../.github/workflows/README.md) (CI e guardie) · [`../requirements-ci.txt`](../requirements-ci.txt) (versioni pinnate per la riproducibilità della CI).
 - **Strumenti**: [`../tools/README.md`](../tools/README.md) (assistente `@ana`, calcolatore e visualizzatore dell'indice).
 - **Panoramica del progetto**: [`../README.md`](../README.md).
 

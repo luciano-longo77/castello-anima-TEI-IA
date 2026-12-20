@@ -15,7 +15,7 @@ Questo repository documenta un progetto che integra **codifica TEI** e **Intelli
 ## Indice
 
 - [Intertestualità sotto sorveglianza](#intertestualità-sotto-sorveglianza)
-  * [Obiettivi](#obiettivi)
+  * [Obiettivi](#obiettivi-o)
   * [Struttura del repository](#struttura-del-repository)
   * [Modello TEI](#modello-tei)
   * [Pipeline AI](#pipeline-ai)
@@ -104,12 +104,14 @@ Il **registro tracciabile** della pipeline IA e le **misure** del pilota. `runs.
 
 Sei workflow di GitHub Actions, attivi a ogni push/PR (e avviabili a mano):
 
-- **Validate Text** — sul teiText: buona formazione, risoluzione `xi:include`, RelaxNG (TEI All, versione fissata), guardia **NFC**, guardia **E2** (ogni token `@ana` risolve a una categoria dichiarata), **co-occorrenza** degli assi, **cit/glossa**, **citazioni**, **commenti**, **interventi editoriali**, **regole-fissate** (retrace/naming/`@ana`-su-seg/sobrietà), **whitespace** (anti-corruzione: whitespace intra-parola in `subst`/`choice`) e **Schematron dell'indice d'impatto** (`impactindex.sch`).
+- **Validate Text** — sul teiText: buona formazione, risoluzione `xi:include`, RelaxNG (TEI All, versione fissata), guardia **NFC**, guardia **E2** (ogni token `@ana` risolve a una categoria dichiarata), **co-occorrenza** degli assi, **cit/glossa**, **citazioni**, **commenti**, **interventi editoriali**, **regole-fissate** (retrace/naming/`@ana`-su-seg/sobrietà), **whitespace** (anti-corruzione: whitespace intra-parola in `subst`/`choice`), **note/@type**, **valori d'attributo**, **fig/area**, **coerenza ODD/guida/guardie**, **bande D1/D3**, RelaxNG derivata dall'**ODD del modello** e **Schematron dell'indice d'impatto** (`impactindex.sch`).
 - **Validate Taxonomy** — sulla tassonomia: buona formazione, RelaxNG + Schematron dedicati, validazione degli esempi, e guardia **E1** (le tassonomie interpretative in `tassonomia-gh.xml` coincidono con la copia nel `classDecl` della testata).
-- **Validate Variants** — sull'apparato standoff **esterno** degli esiti sperimentali IA (`variants/*.xml`): buona formazione, guardia **NFC** e RelaxNG (TEI All). Tiene valido l'apparato sperimentale senza toccare il teiText (che ha la sua *Validate Text*).
+- **Validate Variants** — sull'apparato standoff **esterno** degli esiti sperimentali IA (`variants/*.xml`): buona formazione, guardia **NFC**, RelaxNG (TEI All) e guardia **cross-file** (ogni variante aggancia un `seg` del testo e la sua riga di `logs/runs.tsv`). Tiene valido l'apparato sperimentale senza toccare il teiText (che ha la sua *Validate Text*).
 - **Vocab SKOS** — sul vocabolario: rigenera il `.ttl` dalla tassonomia e verifica **sync** (il file committato è byte-identico alla rigenerazione) e **round-trip** (ogni token `@ana` e ogni banda del teiText risolve a un `skos:Concept`).
 - **Genera data-dictionary** — esegue `tools/gen_data_dictionary.py` e ricommitta `docs/data-dictionary.md` se cambiato.
 - **Genera interventi-editoriali** — esegue `tools/estrattore_interventi.py` e ricommitta `docs/interventi-editoriali.md` se cambiato.
+
+Le **guardie Python** sono **18**: i 15 script di `.github/workflows/scripts/` (13 eseguiti da *Validate Text*, uno da *Validate Variants*, uno da *Vocab SKOS*) e i 3 controlli scritti dentro `main.yml` da *Validate Taxonomy* (validazione della tassonomia, validazione degli esempi, guardia **E1**). Ogni script è contato una volta, anche quando più workflow lo eseguono. Il numero è dichiarato solo qui: gli altri documenti rinviano a questo paragrafo, e `tools/conteggi_guard.py` lo verifica sui file.
 
 ➡️ [Leggi il README della CI](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/.github/workflows/README.md)
 
