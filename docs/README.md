@@ -50,6 +50,7 @@ Il modello è **interpretativo**: normalizzazione grafica **silenziosa e dichiar
 | [`anagrafe-citazioni.md`](anagrafe-citazioni.md) | Anagrafe delle **citazioni latine** (`cit`/`quote`/`bibl`) con carte e fonti. | a mano |
 | [`base-dati_campionamento.md`](base-dati_campionamento.md) | **Base-dati del campione ragionato**: loci, capitoli, criteri di selezione, matrice d'impatto. | a mano |
 | [`interventi-editoriali.md`](interventi-editoriali.md) | Rendiconto verificabile di **ogni intervento marcato**: apparato `add`/`del`/`subst`, `retrace`, integrazioni. | **derivato** da `castello-anima-teiText.xml` |
+| [`figure/`](figure/) | **Figure dei dati**, pagine HTML autonome: [grafo intertestuale](figure/Figura1_grafo-intertestuale.html) (citazioni, famiglie di catene, assi di rischio) e [heatmap dell'indice d'impatto](figure/Figura2_heatmap-impatto.html) per i capitoli codificati del Libro III. I valori sono ricavati dal TEI; gli archi del grafo sono una schematizzazione interpretativa. Documentazione di riferimento: [`anagrafe-citazioni.md`](anagrafe-citazioni.md), [`data-dictionary.md`](data-dictionary.md), [`indice-impatto.md`](indice-impatto.md). | a mano |
 
 ---
 

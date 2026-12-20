@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figura 2 – Heatmap indice d'impatto | Castello dell'anima</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root { --ink:#1a1208; --parchment:#f5edd8; --parchment-dark:#e8d9b8; --gold:#b8860b; --shadow:rgba(26,18,8,0.15); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--parchment); font-family:'EB Garamond',Georgia,serif; color:var(--ink); min-height:100vh; }
+  .page-bg { position:fixed; inset:0; background: radial-gradient(ellipse at 15% 30%, rgba(184,134,11,0.07) 0%, transparent 55%), radial-gradient(ellipse at 85% 70%, rgba(139,26,26,0.05) 0%, transparent 55%); pointer-events:none; z-index:0; }
+  .container { position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:2rem 2rem 3rem; }
+  header { text-align:center; border-bottom:2px solid var(--gold); padding-bottom:1.2rem; margin-bottom:1.2rem; }
+  .fig-label { font-family:'JetBrains Mono',monospace; font-size:0.72rem; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase; display:block; margin-bottom:0.4rem; }
+  header h1 { font-size:1.5rem; font-weight:500; font-style:italic; line-height:1.3; }
+  header p.subtitle { font-size:0.88rem; color:#5a4a2a; margin-top:0.35rem; font-style:italic; }
+  .assumption { background:rgba(184,134,11,0.12); border-left:3px solid var(--gold); padding:0.5rem 0.8rem; font-size:0.8rem; color:#5a4a2a; margin-bottom:1.1rem; border-radius:2px; }
+  .assumption strong { color:var(--ink); }
+  .grid-wrapper { overflow-x:auto; margin-bottom:1rem; }
+  .heatmap-outer { min-width:1000px; background:rgba(255,255,255,0.4); border:1px solid var(--parchment-dark); border-radius:4px; box-shadow:0 2px 16px var(--shadow); padding:1.2rem 1.4rem 1rem; }
+  .hm-layout { display:grid; grid-template-columns:172px repeat(20, 1fr); gap:2px; }
+  .col-header { font-size:0.66rem; font-family:'JetBrains Mono',monospace; color:#5a4a2a; text-align:center; padding:0.2rem 0.05rem 0.5rem; line-height:1.2; }
+  .row-label { font-size:0.78rem; font-style:italic; display:flex; flex-direction:column; justify-content:center; padding-right:0.5rem; line-height:1.2; color:#3a2a10; }
+  .row-label em { font-size:0.64rem; font-family:'JetBrains Mono',monospace; color:#7a6040; font-style:normal; margin-top:1px; }
+  .cell { border-radius:2px; cursor:pointer; position:relative; display:flex; align-items:center; justify-content:center; min-height:40px; transition:transform 0.1s, box-shadow 0.1s; border:1px solid rgba(26,18,8,0.08); }
+  .cell:hover { transform:scale(1.12); box-shadow:0 3px 12px rgba(26,18,8,0.25); z-index:10; }
+  .cell-val { font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:500; line-height:1; }
+  .cell.na { background:rgba(26,18,8,0.04); }
+  .section-label { grid-column:1 / -1; font-size:0.68rem; font-family:'JetBrains Mono',monospace; color:#7a6040; letter-spacing:0.08em; text-transform:uppercase; padding:0.6rem 0 0.15rem; border-top:1px solid var(--parchment-dark); margin-top:3px; }
+  .section-label.first { border-top:none; margin-top:0; }
+  .legend-section { display:flex; gap:2rem; flex-wrap:wrap; margin-bottom:1rem; align-items:flex-start; }
+  .colorscale-title { font-size:0.72rem; font-family:'JetBrains Mono',monospace; color:#5a4a2a; margin-bottom:0.3rem; }
+  .cs-gradient { width:220px; height:14px; border-radius:2px; border:1px solid rgba(26,18,8,0.15); }
+  .cs-labels { display:flex; justify-content:space-between; width:220px; font-size:0.62rem; font-family:'JetBrains Mono',monospace; color:#7a6040; margin-top:2px; }
+  .tooltip { position:fixed; background:#1a1208; color:#f5edd8; padding:0.6rem 0.9rem; border-radius:3px; font-size:0.8rem; font-family:'EB Garamond',serif; max-width:300px; pointer-events:none; opacity:0; transition:opacity 0.12s; z-index:9999; line-height:1.5; border-left:3px solid var(--gold); }
+  .tooltip.visible { opacity:1; }
+  .caption { margin-top:1rem; font-size:0.83rem; color:#5a4a2a; line-height:1.6; border-top:1px solid var(--parchment-dark); padding-top:0.8rem; }
+  .caption strong { color:var(--ink); }
+  .method-note { margin-top:0.6rem; font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:#7a6040; background:rgba(184,134,11,0.07); padding:0.4rem 0.7rem; border-left:2px solid var(--gold); }
+</style>
+</head>
+<body>
+<div class="page-bg"></div>
+<div class="container">
+
+  <header>
+    <span class="fig-label">Figura 2</span>
+    <h1>Heatmap dell'indice d'impatto — Libro III</h1>
+    <p class="subtitle">Distribuzione dell'esposizione dottrinale per capitolo · dati rigenerati dal repo (ms. 2 Qq E 29, BCP)</p>
+  </header>
+
+  <div class="assumption">
+    <strong>Metrica.</strong> Per scelta dell'autore la metrica della heatmap è l'<strong>indice d'impatto <em>I</em></strong> = (4·F<sub>norm</sub> + 2·N + A) / 7, descritta in <a href="../indice-impatto.md">indice-impatto.md</a>. La mappa riporta, per ciascun capitolo del Libro III, il valore medio, il valore massimo e la quota di segmenti in banda <em>high</em>/<em>critical</em>.
+  </div>
+
+  <div class="legend-section">
+    <div>
+      <div class="colorscale-title">Bande dell'indice I (soglie assolute)</div>
+      <canvas class="cs-gradient" id="csCanvas"></canvas>
+      <div class="cs-labels"><span>low &lt;0.50</span><span>medium 0.50–0.66</span><span>high 0.66–0.82</span><span>critical ≥0.82</span></div>
+    </div>
+  </div>
+
+  <div class="grid-wrapper">
+    <div class="heatmap-outer">
+      <div class="hm-layout" id="heatmap"></div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <div class="caption">
+    <strong>Metodo:</strong> ogni cella aggrega le feature structure d'impatto (<code>//fs</code>) dei segmenti del capitolo.
+    Le tre righe usano l'indice <em>I</em>: valore medio, valore massimo e quota di segmenti in banda
+    <em>high</em>/<em>critical</em>; il colore cresce in modo continuo con il valore, e la banda di ciascuna cella è indicata nel
+    riquadro al passaggio del cursore (sull'intero campione: low 720 · medium 93 · high 115 · critical 16).
+    Il gradiente per Libro (I medio: I 0,34 · II 0,46 · III 0,50) e i valori più alti di III.7, III.8 e III.16
+    rendono visibile la concentrazione dei presidi dove la materia mistica si fa più ardita.
+  </div>
+  <div class="caption">
+    <strong>Nel repository:</strong> modello, formula e bande in <a href="../indice-impatto.md">indice-impatto.md</a>;
+    applicazione caso per caso in <a href="../Protocollo-indice-impatto.md">Protocollo-indice-impatto.md</a>;
+    tenuta delle bande in <a href="../sensitivity-indice-impatto.md">sensitivity-indice-impatto.md</a>; dati nello strato
+    <code>impact-index</code> di <a href="../../tei/text/castello-anima-teiText.xml">castello-anima-teiText.xml</a>.
+  </div>
+  <div class="method-note">
+    TEI query: //fs/f[@name='I']/numeric/@value per //div[@type='chapter'] · bande {low&lt;0.50 · 0.50≤med&lt;0.66 · 0.66≤high&lt;0.82 · crit≥0.82}
+  </div>
+
+</div>
+
+<script>
+// ── real per-chapter data (Libro III), extracted from the TEI ──────────────
+const chapters = [
+  { id:'pro', label:'Pref.', note:'Prologo Libro III · obbedienza · ethos', meanI:0.569, maxI:0.907, hcShare:2/7,  cit:null, risk:null },
+  { id:'1',  label:'III.1',  note:'Notte dello spirito · purificazione',      meanI:0.476, maxI:0.760, hcShare:4/24, cit:0, risk:24 },
+  { id:'2',  label:'III.2',  note:'Illuminazione · lux-purificatio',          meanI:0.468, maxI:0.692, hcShare:2/22, cit:0, risk:22 },
+  { id:'3',  label:'III.3',  note:'Unione / matrimonio · glossa precisatio (mirabilia)', meanI:0.518, maxI:0.882, hcShare:8/43, cit:1, risk:43 },
+  { id:'4',  label:'III.4',  note:'Quiete · otium',                           meanI:0.462, maxI:0.692, hcShare:1/15, cit:0, risk:15 },
+  { id:'5',  label:'III.5',  note:'Non desiderar la morte · glossa precisatio', meanI:0.498, maxI:0.692, hcShare:5/24, cit:0, risk:24 },
+  { id:'6',  label:'III.6',  note:'Impeccabilità · fomite del peccato',        meanI:0.512, maxI:0.692, hcShare:10/35, cit:0, risk:35 },
+  { id:'7',  label:'III.7',  note:'Deificazione / participatione · panteismo', meanI:0.571, maxI:0.907, hcShare:12/28, cit:2, risk:28 },
+  { id:'8',  label:'III.8',  note:'Cella secreta · «divenuta un altro Dio» · glosse riequilibrio/delimitazione', meanI:0.522, maxI:0.950, hcShare:12/47, cit:2, risk:47 },
+  { id:'10', label:'III.10', note:'Soggillo · annichilazione',                meanI:0.503, maxI:0.907, hcShare:4/14, cit:1, risk:14 },
+  { id:'12', label:'III.12', note:'Otio delle potenze',                       meanI:0.526, maxI:0.692, hcShare:3/10, cit:0, risk:10 },
+  { id:'14', label:'III.14', note:'Silentio · direzione spirituale',          meanI:0.508, maxI:0.692, hcShare:3/10, cit:1, risk:10 },
+  { id:'16', label:'III.16', note:'Sorte straordinaria d\'unione · sicurtà',   meanI:0.522, maxI:0.950, hcShare:11/40, cit:2, risk:40 },
+  { id:'19', label:'III.19', note:'Unione naturale vs sovrannaturale',        meanI:0.455, maxI:0.717, hcShare:4/25, cit:0, risk:25 },
+  { id:'24', label:'III.24', note:'Passione (grumo citazionale, 8 cit) · glossa humanità: +TEXTsub RESPINTA', meanI:0.429, maxI:0.717, hcShare:1/17, cit:8, risk:17 },
+  { id:'32', label:'III.32', note:'Consummatum est · In manus tuas',          meanI:0.469, maxI:0.692, hcShare:1/7, cit:3, risk:7 },
+  { id:'34', label:'III.34', note:'Tentazione · Agostino · dittico −CIT/+CIT', meanI:0.510, maxI:0.717, hcShare:8/26, cit:1, risk:26 },
+  { id:'38', label:'III.38', note:'Sigillo d\'ortodossia · «mi dichiaro»',      meanI:0.412, maxI:0.907, hcShare:1/21, cit:0, risk:21 },
+  { id:'39', label:'III.39', note:'Guardie tardive T3 · anti-panteista/anti-quietista', meanI:0.456, maxI:0.950, hcShare:4/25, cit:1, risk:25 },
+  { id:'40', label:'III.40', note:'Dossologia conclusiva (−CIT nodo-cerniera)', meanI:0.493, maxI:0.950, hcShare:2/7, cit:1, risk:7 },
+];
+
+const rows = [
+  { section:'Indice d\'impatto I — per capitolo (Libro III)', first:true },
+  { id:'meanI', label:'I medio', sub:'media per capitolo', kind:'band', get:c=>c.meanI, fmt:v=>v.toFixed(2) },
+  { id:'maxI',  label:'I massimo', sub:'picco per capitolo', kind:'band', get:c=>c.maxI, fmt:v=>v.toFixed(2) },
+  { id:'hc',    label:'segm. high+critical', sub:'quota su segm. capitolo', kind:'band', get:c=>c.hcShare, fmt:v=>Math.round(v*100)+'%', bandFromShare:true },
+];
+
+// ── colour ─────────────────────────────────────────────────────────────────
+function lerp(a,b,t){ return a+(b-a)*t; }
+const parch=[245,237,216], ochreC=[220,180,120], burnt=[180,100,60], crim=[139,26,26];
+function bandColor(I){ // absolute scale mapped to band gradient 0.30..0.95
+  let t=Math.max(0,Math.min(1,(I-0.30)/(0.95-0.30)));
+  let a,b,seg;
+  if(t<0.33){seg=t/0.33;a=parch;b=ochreC;} else if(t<0.66){seg=(t-0.33)/0.33;a=ochreC;b=burnt;} else {seg=(t-0.66)/0.34;a=burnt;b=crim;}
+  return `rgb(${Math.round(lerp(a[0],b[0],seg))},${Math.round(lerp(a[1],b[1],seg))},${Math.round(lerp(a[2],b[2],seg))})`;
+}
+function countColor(t){ // 0..1 crimson gradient
+  let a,b,seg;
+  if(t<0.5){seg=t/0.5;a=parch;b=burnt;} else {seg=(t-0.5)/0.5;a=burnt;b=crim;}
+  return `rgb(${Math.round(lerp(a[0],b[0],seg))},${Math.round(lerp(a[1],b[1],seg))},${Math.round(lerp(a[2],b[2],seg))})`;
+}
+function textColor(t){ return t>0.55?'#f5edd8':'#1a1208'; }
+function band(I){ return I>=0.82?'critical':I>=0.66?'high':I>=0.50?'medium':'low'; }
+
+// gradient legends
+function paint(id,stops){ const c=document.getElementById(id); const x=c.getContext('2d'); c.width=220;c.height=14; const g=x.createLinearGradient(0,0,220,0); stops.forEach(s=>g.addColorStop(s[0],s[1])); x.fillStyle=g; x.fillRect(0,0,220,14); }
+paint('csCanvas',[[0,'rgb(245,237,216)'],[0.33,'rgb(220,180,120)'],[0.66,'rgb(180,100,60)'],[1,'rgb(139,26,26)']]);
+
+// ── build ───────────────────────────────────────────────────────────────────
+const hm=document.getElementById('heatmap'), tooltip=document.getElementById('tooltip');
+const corner=document.createElement('div'); corner.className='col-header'; hm.appendChild(corner);
+chapters.forEach(ch=>{ const d=document.createElement('div'); d.className='col-header'; d.innerHTML=`<strong>${ch.label}</strong>`; hm.appendChild(d); });
+
+// precompute row max for count rows
+const rowMax={};
+rows.forEach(r=>{ if(r.kind==='count'){ rowMax[r.id]=Math.max(...chapters.map(c=>r.get(c)||0)); } });
+
+rows.forEach(r=>{
+  if(r.section){ const s=document.createElement('div'); s.className='section-label'+(r.first?' first':''); s.textContent=r.section; hm.appendChild(s); return; }
+  const rl=document.createElement('div'); rl.className='row-label'; rl.innerHTML=`${r.label}<em>${r.sub}</em>`; hm.appendChild(rl);
+  chapters.forEach(ch=>{
+    const cell=document.createElement('div'); cell.className='cell';
+    const val=r.get(ch);
+    if(val==null){ cell.classList.add('na'); const v=document.createElement('div'); v.className='cell-val'; v.style.color='#9a8a6a'; v.textContent='–'; cell.appendChild(v); hm.appendChild(cell); return; }
+    let t, bg, bandName='';
+    if(r.kind==='band'){
+      const Ival = r.bandFromShare ? (0.30 + val*0.65) : val; // share row: reuse band ramp for intensity only
+      t=Math.max(0,Math.min(1,((r.bandFromShare?Ival:val)-0.30)/0.65));
+      bg=bandColor(r.bandFromShare?Ival:val);
+      if(!r.bandFromShare) bandName=band(val);
+    } else {
+      t=rowMax[r.id]? (val/rowMax[r.id]) : 0; bg=countColor(t);
+    }
+    cell.style.background=bg;
+    const v=document.createElement('div'); v.className='cell-val'; v.style.color=textColor(t); v.textContent=r.fmt(val); cell.appendChild(v);
+    cell.addEventListener('mouseenter',()=>{ tooltip.innerHTML=`<strong>${ch.label}</strong> · <em>${r.label}</em><br>valore: <strong>${r.fmt(val)}</strong>${bandName?` · banda ${bandName}`:''}<br><span style="opacity:0.8">${ch.note}</span>`; tooltip.classList.add('visible'); });
+    cell.addEventListener('mousemove',(e)=>{ tooltip.style.left=(e.clientX+16)+'px'; tooltip.style.top=(e.clientY-10)+'px'; });
+    cell.addEventListener('mouseleave',()=>tooltip.classList.remove('visible'));
+    hm.appendChild(cell);
+  });
+});
+</script>
+</body>
+</html>

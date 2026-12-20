@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figura 1 – Grafo Intertestuale | Castello dell'anima</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5edd8;
+    --parchment-dark: #e8d9b8;
+    --gold: #b8860b;
+    --gold-light: #d4a820;
+    --crimson: #8b1a1a;
+    --cobalt: #1a3a6b;
+    --forest: #2d5a27;
+    --ochre: #c4820a;
+    --shadow: rgba(26,18,8,0.18);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--parchment); font-family: 'EB Garamond', Georgia, serif; color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+  .page-bg {
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(184,134,11,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(139,26,26,0.05) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(26,18,8,0.03) 40px);
+    pointer-events: none; z-index: 0;
+  }
+  .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 2rem 2rem 3rem; }
+  header { text-align: center; border-bottom: 2px solid var(--gold); padding-bottom: 1.2rem; margin-bottom: 1.5rem; }
+  .fig-label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 0.4rem; }
+  header h1 { font-size: 1.5rem; font-weight: 500; font-style: italic; line-height: 1.3; }
+  header p.subtitle { font-size: 0.9rem; color: #5a4a2a; margin-top: 0.4rem; font-style: italic; }
+  .legend-row { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.2rem; font-size: 0.82rem; }
+  .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  svg#graph { display: block; width: 100%; height: 640px; background: rgba(255,255,255,0.35); border: 1px solid var(--parchment-dark); border-radius: 4px; box-shadow: 0 2px 18px var(--shadow); }
+  .tooltip { position: fixed; background: var(--ink); color: var(--parchment); padding: 0.6rem 0.9rem; border-radius: 3px; font-size: 0.8rem; font-family: 'EB Garamond', serif; max-width: 280px; pointer-events: none; opacity: 0; transition: opacity 0.15s; z-index: 100; line-height: 1.5; border-left: 3px solid var(--gold); }
+  .tooltip.visible { opacity: 1; }
+  .caption { margin-top: 1rem; font-size: 0.83rem; color: #5a4a2a; line-height: 1.6; border-top: 1px solid var(--parchment-dark); padding-top: 0.8rem; }
+  .caption strong { color: var(--ink); }
+  .method-note { margin-top: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: #7a6040; background: rgba(184,134,11,0.07); padding: 0.4rem 0.7rem; border-left: 2px solid var(--gold); }
+</style>
+</head>
+<body>
+<div class="page-bg"></div>
+<div class="container">
+
+  <header>
+    <span class="fig-label">Figura 1</span>
+    <h1>Grafo intertestuale — <em>Il Castello dell'anima</em></h1>
+    <p class="subtitle">Rete delle 199 catene semantiche &lt;linkGrp&gt; e dei 37 &lt;cit&gt; estratti dal TEI (ms. 2 Qq E 29, BCP) · dati rigenerati dal repo</p>
+  </header>
+
+  <div class="legend-row">
+    <div class="legend-item"><div class="legend-dot" style="background:#1a3a6b;border:2px solid #0d2247"></div> Scrittura (hub, 37 &lt;cit&gt;)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2d6b3a;border:2px solid #1a4a25"></div> Catene per famiglia (tema/stato/metafora/allegoria)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4a7a9b;border:2px solid #2a5a7b"></div> Liturgia · Patristica · Mistica</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#b8600a;border:2px solid #884000"></div> Asse di rischio dottrinale</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8b1a1a;border:2px solid #5a0808"></div> Nodo ad alta esposizione</div>
+  </div>
+
+  <svg id="graph" viewBox="0 0 1060 620"></svg>
+  <div class="tooltip" id="tooltip"></div>
+
+  <div class="caption">
+    <strong>Metodo:</strong> i nodi e i loro valori sono ricavati dal TEI. Al centro la Scrittura come polo delle
+    trentasette citazioni (<code>//cit</code>); attorno, le quattro famiglie in cui si ripartiscono le
+    <strong>199 catene semantiche</strong> (<code>//linkGrp/@type</code>: <em>tema</em> 181, <em>stato</em> 11,
+    <em>metafora</em> 6, <em>allegoria</em> 1), i grumi citazionali reali (Passione, <em>secretum meum mihi</em>,
+    obbedienza, unione/sponsale, deificazione) e i cinque assi di rischio (<code>#risk-*</code>). Gli archi sono una
+    schematizzazione interpretativa dell'editore: legami, etichette e spessori sono fissati a mano e non derivano dai
+    <code>&lt;link&gt;</code>. Alone rosso = nodo ad alta esposizione dottrinale. Il nodo «Molinos» delle versioni
+    precedenti è stato espunto perché <strong>non attestato</strong> nella codifica.
+  </div>
+  <div class="caption">
+    <strong>Nel repository:</strong> citazioni in <a href="../anagrafe-citazioni.md">anagrafe delle citazioni</a>;
+    catene semantiche e citazioni nella <a href="../teiText-guida-codifica.md#5-linterpretazione-e-lindice-dimpatto">guida alla codifica, §5</a>
+    e <a href="../teiText-guida-codifica.md#6-citazioni-ed-entità">§6</a>; assi di rischio e stati mistici nel
+    <a href="../data-dictionary.md">dizionario delle categorie</a>; dati in
+    <a href="../../tei/text/castello-anima-teiText.xml">castello-anima-teiText.xml</a>.
+  </div>
+  <div class="method-note">
+    TEI query: //linkGrp/@type (199) · //cit + //bibl (37) · #risk-* {ambiguità 773 · quietismo 62 · impeccabilità 43 · dottrinale 36 · panteismo 30}
+    · #mystic_state-* {purificazione 391 · unione 285 · quiete 110 · otium 82 · illuminazione 50} · indice I = (4·Fnorm + 2·N + A)/7
+  </div>
+
+</div>
+
+<script>
+const svg = document.getElementById('graph');
+const tooltip = document.getElementById('tooltip');
+const CX = 530, CY = 305;
+
+// ── NODE DATA (data-driven from TEI) ──────────────────────────────────────
+const nodes = [
+  // Central hub — Scripture
+  { id:'scrittura', label:'Scrittura', x:CX, y:CY, r:40, color:'#1a3a6b', stroke:'#0d2247', strokeW:3,
+    info:'37 &lt;cit&gt; totali · 4 (Libro I) · 10 (Libro II) · 23 (Libro III) · polo di legittimazione, rischio e sponsalitas', risk:false },
+
+  // Chain families (green) — sized by count
+  { id:'tema', label:'catene\\ntema', x:CX-330, y:CY-150, r:34, color:'#2d6b3a', stroke:'#1a4a25', strokeW:2,
+    info:'181 catene &lt;linkGrp type="tema"&gt; · la spina dorsale tematica dell\'opera (obbedienza, unione, notte, otium, humiltà…)', risk:false },
+  { id:'stato', label:'catene\\nstato', x:CX-360, y:CY+70, r:20, color:'#3a7a4a', stroke:'#1a4a25', strokeW:2,
+    info:'11 catene &lt;linkGrp type="stato"&gt; · stati mistici (purificazione, unione, quiete, otium, illuminazione)', risk:false },
+  { id:'metafora', label:'catene\\nmetafora', x:CX-250, y:CY+210, r:17, color:'#4a8a5a', stroke:'#1a4a25', strokeW:1.5,
+    info:'6 catene &lt;linkGrp type="metafora"&gt; · castello, giardino, notte, sole/luce', risk:false },
+  { id:'allegoria', label:'alleg.', x:CX-100, y:CY+245, r:12, color:'#6aaa6a', stroke:'#1a4a25', strokeW:1.5,
+    info:'1 catena &lt;linkGrp type="allegoria"&gt;', risk:false },
+
+  // Citation clusters (biblical, cobalt) — real bibl sources
+  { id:'passione', label:'Passione', x:CX+150, y:CY+215, r:24, color:'#1a5a8b', stroke:'#0d3a6b', strokeW:2,
+    info:'Grumo cristologico (III.24, III.32): Mc 15,34 ×3 · Lc 23,34 ×2 · Lc 23,46 ×2 · Mt 26,38 · Mc 14,36 · Ignatius Ad Rom. VII,2', risk:true },
+  { id:'secretum', label:'secretum\\nmeum mihi', x:CX+320, y:CY-40, r:19, color:'#1a5a8b', stroke:'#0d3a6b', strokeW:1.5,
+    info:'Is 24,16 ripreso 4 volte · sigillo dell\'ineffabilità · #risk-ambiguita', risk:false },
+  { id:'obbedienza', label:'obbedienza\\nPhil 2,8', x:CX-160, y:CY-235, r:17, color:'#1a5a8b', stroke:'#0d3a6b', strokeW:1.5,
+    info:'Phil 2,8 (Libro I) · nodo-perno della coesione: −CIT accorcia 2 catene, ne spezza 1, grado 18 · ΔI = 0', risk:false },
+  { id:'unione', label:'unione /\\nsponsale', x:CX+150, y:CY-235, r:19, color:'#5a2d7a', stroke:'#3a1a5a', strokeW:1.5,
+    info:'Ct 2,10-11 · Ps 44,10 (Astitit regina) · Gen 1,26 · catene unione-matrimonio, sposalitio · #mystic_state-unione (285)', risk:true },
+  { id:'deificazione', label:'deificazione\\nGal 2,20', x:CX+380, y:CY+120, r:16, color:'#7a3020', stroke:'#5a1a10', strokeW:1.5,
+    info:'Gal 2,20 (vivo ego, iam non ego) · «divenuta un altro Dio» (III.8) · +CIT spezza una delle due catene, ma il segmento resta connesso (grado 6, nessun isolato)', risk:true },
+
+  // Non-biblical authorities
+  { id:'liturgia', label:'Liturgia', x:CX+300, y:CY-190, r:15, color:'#4a7a9b', stroke:'#2a5a7b', strokeW:1.5,
+    info:'Te Deum (Dignare Domine; In te Domine speravi, Ps 30,2) · funzione di legittimazione ecclesiale', risk:false },
+  { id:'patristica', label:'Patristica', x:CX+400, y:CY-70, r:16, color:'#6b3a8b', stroke:'#4a2060', strokeW:1.5,
+    info:'Ignazio d\'Antiochia (Ad Rom. VII,2) · Agostino (In hoc bello…, III.34): −CIT ΔD3 −0.25, +CIT ΔD3 +0.25', risk:false },
+  { id:'giovanni', label:'G. della\\nCroce', x:CX+90, y:CY+240, r:14, color:'#6b3a8b', stroke:'#4a2060', strokeW:1.5,
+    info:'Giovanni della Croce (intendire non intendendo) · lessico mistico tecnico · unica auctoritas mistica esplicita', risk:false },
+
+  // Risk axes (ochre / crimson)
+  { id:'risk-ambiguita', label:'#risk\\nambiguità', x:CX+250, y:CY+90, r:22, color:'#b8600a', stroke:'#884000', strokeW:2,
+    info:'773 occorrenze #risk-ambiguita · l\'asse dominante: presidiato dai marcatori seriali cioè / s\'intende (142 / 73 nel testo, esclusi rdg e del)', risk:true },
+  { id:'risk-dottr', label:'#risk\\ndottrinale', x:CX+420, y:CY+30, r:15, color:'#8b1a1a', stroke:'#5a0808', strokeW:2,
+    info:'quietismo 62 · impeccabilità 43 · dottrinale 36 · panteismo 30 · presidiati dalle guardie tardive T3 (III.39) e dalle 3 declaratio «mi dichiaro»', risk:true },
+];
+
+// ── EDGE DATA ─────────────────────────────────────────────────────────────
+const edges = [
+  { from:'scrittura', to:'tema', color:'#2d6b3a', w:3.2, label:'legittimazione' },
+  { from:'scrittura', to:'stato', color:'#3a7a4a', w:2, label:'stati mistici' },
+  { from:'scrittura', to:'passione', color:'#1a5a8b', w:2.6, label:'imitatio\\npassionis' },
+  { from:'scrittura', to:'secretum', color:'#1a5a8b', w:2, label:'ineffabilitas' },
+  { from:'scrittura', to:'obbedienza', color:'#1a5a8b', w:2.4, label:'obbedienza' },
+  { from:'scrittura', to:'unione', color:'#5a2d7a', w:2.6, label:'sponsalitas\\nunio' },
+  { from:'scrittura', to:'deificazione', color:'#7a3020', w:2, label:'participatio' },
+  { from:'scrittura', to:'liturgia', color:'#4a7a9b', w:1.6, label:'invocatio' },
+  { from:'scrittura', to:'patristica', color:'#6b3a8b', w:1.6, label:'auctoritas' },
+  { from:'tema', to:'metafora', color:'#2d6b3a', w:1.6, label:'castello\\ngiardino' },
+  { from:'tema', to:'allegoria', color:'#2d6b3a', w:1.2 },
+  { from:'stato', to:'tema', color:'#3a7a4a', w:1.6 },
+  { from:'giovanni', to:'stato', color:'#6b3a8b', w:1.4, label:'notte dello\\nspirito' },
+  { from:'unione', to:'risk-dottr', color:'#8b1a1a', w:2, dashed:true, label:'panteismo' },
+  { from:'deificazione', to:'risk-dottr', color:'#8b1a1a', w:2, dashed:true, label:'unione-sostanza' },
+  { from:'passione', to:'unione', color:'#5a2d7a', w:1.6, label:'morte-vita' },
+  { from:'secretum', to:'risk-ambiguita', color:'#b8600a', w:2, dashed:true },
+  { from:'unione', to:'risk-ambiguita', color:'#b8600a', w:1.6, dashed:true },
+  { from:'patristica', to:'risk-dottr', color:'#8b1a1a', w:1.4, dashed:true, label:'quietismo' },
+  { from:'tema', to:'obbedienza', color:'#2d6b3a', w:1.6 },
+];
+
+// ── DRAW ──────────────────────────────────────────────────────────────────
+const ns = 'http://www.w3.org/2000/svg';
+function el(tag, attrs){ const e=document.createElementNS(ns,tag); for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v); return e; }
+const defs = el('defs', {});
+const palette = ['#2d6b3a','#3a7a4a','#6b3a8b','#8b1a1a','#b8600a','#4a7a9b','#5a2d7a','#1a5a8b','#7a3020'];
+palette.forEach((color,i)=>{ const m=el('marker',{id:`arrow${i}`,markerWidth:'8',markerHeight:'6',refX:'6',refY:'3',orient:'auto'}); m.appendChild(el('polygon',{points:'0 0, 8 3, 0 6',fill:color,opacity:'0.8'})); defs.appendChild(m); });
+const colorToMarker = Object.fromEntries(palette.map((c,i)=>[c,i]));
+svg.appendChild(defs);
+
+edges.forEach(e=>{
+  const from=nodes.find(n=>n.id===e.from), to=nodes.find(n=>n.id===e.to);
+  if(!from||!to) return;
+  const dx=to.x-from.x, dy=to.y-from.y, dist=Math.sqrt(dx*dx+dy*dy), ux=dx/dist, uy=dy/dist;
+  const x1=from.x+ux*from.r, y1=from.y+uy*from.r, x2=to.x-ux*(to.r+8), y2=to.y-uy*(to.r+8);
+  const mi = colorToMarker[e.color] ?? 0;
+  const mx=(x1+x2)/2+(-dy/dist)*40, my=(y1+y2)/2+(dx/dist)*40;
+  svg.appendChild(el('path',{ d:`M${x1},${y1} Q${mx},${my} ${x2},${y2}`, stroke:e.color, 'stroke-width':e.w, fill:'none', opacity:'0.62', 'stroke-dasharray':e.dashed?'5,4':'none', 'marker-end':`url(#arrow${mi})` }));
+  if(e.label){ const lx=(x1+mx*2+x2)/4, ly=(y1+my*2+y2)/4; e.label.split('\\n').forEach((line,i)=>{ const t=el('text',{x:lx,y:ly+i*11-(e.label.split('\\n').length-1)*5.5,'text-anchor':'middle',fill:e.color,'font-size':'9','font-family':'EB Garamond, serif','font-style':'italic',opacity:'0.85'}); t.textContent=line; svg.appendChild(t); }); }
+});
+
+nodes.forEach(n=>{
+  const g=el('g',{cursor:'pointer',transform:`translate(${n.x},${n.y})`});
+  if(n.risk) g.appendChild(el('circle',{r:n.r+8,fill:'none',stroke:'#8b1a1a','stroke-width':'1.5',opacity:'0.35','stroke-dasharray':'3,3'}));
+  g.appendChild(el('circle',{r:n.r+2,fill:'rgba(26,18,8,0.12)',transform:'translate(2,3)'}));
+  const circle=el('circle',{r:n.r,fill:n.color,stroke:n.stroke,'stroke-width':n.strokeW,opacity:'0.92'});
+  g.appendChild(circle);
+  const lines=n.label.split('\\n');
+  lines.forEach((line,i)=>{ const t=el('text',{x:0,y:(i-(lines.length-1)/2)*13,'text-anchor':'middle','dominant-baseline':'central',fill:'#f5edd8','font-size':n.r>25?'12':'9.5','font-family':'EB Garamond, serif','font-weight':n.r>25?'500':'400'}); t.textContent=line; g.appendChild(t); });
+  g.addEventListener('mouseenter',()=>{ circle.setAttribute('opacity','1'); circle.setAttribute('stroke-width',String(n.strokeW+1.5)); tooltip.innerHTML=`<strong>${n.label.replace(/\\n/g,' ')}</strong><br>${n.info}`; tooltip.classList.add('visible'); });
+  g.addEventListener('mousemove',(evt)=>{ tooltip.style.left=(evt.clientX+14)+'px'; tooltip.style.top=(evt.clientY-10)+'px'; });
+  g.addEventListener('mouseleave',()=>{ circle.setAttribute('opacity','0.92'); circle.setAttribute('stroke-width',String(n.strokeW)); tooltip.classList.remove('visible'); });
+  svg.appendChild(g);
+});
+</script>
+</body>
+</html>

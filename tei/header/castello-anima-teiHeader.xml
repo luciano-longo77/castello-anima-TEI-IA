@@ -2076,6 +2076,13 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Figure dei dati in
+                docs/figure/, collegate alla documentazione del repository: grafo intertestuale e heatmap dell'indice d'impatto del Libro
+                III, con i valori ricontrollati sul TEI. Nel grafo gli archi sono dichiarati
+                schematizzazione interpretativa e il conteggio dei marcatori cioè/s'intende ha il
+                criterio esplicito; nella heatmap la didascalia indica i capitoli con i valori più alti
+                (III.7, III.8, III.16) e la legenda riporta gli intervalli delle bande.
+            </change>
             <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Guardia E2
                 ristretta per elemento: sugli span degli strati standoff un token @ana risolve a una
                 categoria della tassonomia o a un interp/interpGrp locale, su ogni altro elemento solo a
