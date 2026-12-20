@@ -50,7 +50,7 @@ Per capire *dov'è* e *com'è codificato* un passo, si usa la guida del testo ([
  │     ├── <langUsage> · <textClass>
  │     └── <particDesc>              ← <listPerson> / <listOrg>: agenti e riferimenti
  ├── <xenoData> ×2                  ← ★ protocollo IA (JSON) + puntatore METS
- └── <revisionDesc>                 ← ★ 107 <change>: il diario editoriale datato
+ └── <revisionDesc>                 ← ★ 108 <change>: il diario editoriale datato
 ```
 
 I tre nodi contrassegnati con ★ — `classDecl`, `xenoData`, `revisionDesc` — sono quelli che il `teiText` richiama continuamente: le categorie di `@ana`, il protocollo di simulazione IA e la cronologia delle fasi/operazioni.
@@ -153,11 +153,11 @@ Il primo `<xenoData>` è un blocco **JSON** che formalizza il protocollo di simu
 - **audit_trail.required_fields** — `locus_id · operation · seed · model · prompt_hash · output_hash · reviewer · esito · notes`: **le stesse 9 colonne, nello stesso ordine**, di [`../../logs/runs.tsv`](../../logs/runs.tsv);
 - **governance** — `expert-in-the-loop`.
 
-Il secondo `<xenoData type="mets">` contiene il puntatore METS (`mets.xml`). Il razionale completo del protocollo è in [`../../docs/protocollo-IA-codifica.md`](../../docs/protocollo-IA-codifica.md); sul `seed` **nominale** in `+CIT` (il motore non espone un `seed`, la riproducibilità poggia su modello+versione, prompt e `output_hash`) vedi lì e in [`../../logs/README.md`](../../logs/README.md).
+Il secondo `<xenoData type="mets">` contiene il puntatore METS (`mets.xml`). Il razionale completo del protocollo è in [`../../docs/protocollo-IA-codifica.md`](../../docs/protocollo-IA-codifica.md); sul `seed` **nominale** in `+CIT` (il motore non espone un `seed`: l'esito non è riproducibile, e ne garantiscono la tracciabilità modello+versione, prompt e `output_hash`) vedi lì e in [`../../logs/README.md`](../../logs/README.md).
 
 ## 8. Il diario editoriale (revisionDesc)
 
-Il `revisionDesc` raccoglie **107 `<change>`** datati e attribuiti. Ogni voce ha:
+Il `revisionDesc` raccoglie **108 `<change>`** datati e attribuiti. Ogni voce ha:
 
 - `@when` — la data;
 - `@who` — l'agente (`#editor`, `#QA`, `#AI_controllata`);

@@ -20,7 +20,7 @@ Campi obbligatori — coincidono con `teiHeader` → `xenoData` → `audit_trail
 | `locus_id` | `xml:id` del `<seg>` perturbato |
 | `operation` | `-CIT` · `+TEXTsub` · `+CIT` |
 | `seed` | seed della generazione: **deterministico** per le sottrattive (-CIT/+TEXTsub); **nominale** per il +CIT (il motore non espone un `seed`) |
-| `model` | modello IA **+ versione** dell'operazione **generativa** (`+CIT`), su cui — non sul seed — poggia la riproducibilità: `claude-opus-4-8`. `n/a` per le operazioni **deterministiche** (-CIT/+TEXTsub): non usano un modello |
+| `model` | modello IA **+ versione** dell'operazione **generativa** (`+CIT`), che con prompt e `output_hash` ne garantisce la tracciabilità (l'esito non è riproducibile): `claude-opus-4-8`. `n/a` per le operazioni **deterministiche** (-CIT/+TEXTsub): non usano un modello |
 | `prompt_hash` | hash del prompt usato |
 | `output_hash` | hash dell'output generato |
 | `reviewer` | chi ha validato (editore) |
@@ -31,8 +31,8 @@ Campi obbligatori — coincidono con `teiHeader` → `xenoData` → `audit_trail
 Due famiglie, due regimi. Le operazioni **sottrattive** (-CIT/+TEXTsub) sono **deterministiche**:
 fissando `seed` + `prompt_hash` la run è **riproducibile** e verificabile da terzi. Il **+CIT** è
 l'unica operazione **generativa** e il motore adottato **non espone un parametro `seed`**: il `seed`
-in `runs.tsv` è quindi **nominale** e la riproducibilità poggia su **modello+versione, prompt e
-`output_hash`** (non sul seed). `output_hash` certifica quale testo è stato
+in `runs.tsv` è quindi **nominale** e l'esito **non è riproducibile**: ne garantiscono la **tracciabilità**
+**modello+versione, prompt e `output_hash`**. `output_hash` certifica quale testo è stato
 effettivamente validato ed eventualmente codificato come `<rdg resp="#AI_controllata">` in un `<app type="workflow-*">` nell'apparato
 standoff **esterno** [`../variants/castello-anima-variants.xml`](../variants/castello-anima-variants.xml)
 (ancorato per `@loc` al `<seg>`), senza toccare il teiText di produzione.

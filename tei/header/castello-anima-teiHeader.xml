@@ -2076,6 +2076,12 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Allineata la
+                documentazione sull'integrazione delle citazioni (+CIT): l'esito non è
+                riproducibile e ne garantiscono la tracciabilità modello, versione, prompt e
+                output_hash, come già in docs/indice-impatto.md; corretti logs/README.md,
+                docs/protocollo-IA-codifica.md, variants/README.md, tei/header/teiHeader-GUIDA.md e
+                README.md. </change>
             <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Conteggio delle
                 guardie riallineato ai file: diciotto guardie Python (quindici script e tre controlli
                 in main.yml), dichiarate una sola volta nel README e verificate da

@@ -34,8 +34,8 @@ Nessuna variante è validata senza il **vaglio dell'editore** (protocollo
 lezioni inventate). Le operazioni **sottrattive** (-CIT, +TEXTsub) sono deterministiche per
 costruzione (rimozione/ripristino di una porzione già presente nella tradizione); l'operazione
 **additiva** (+CIT) è generativa: il motore adottato **non espone un parametro `seed`**, quindi il
-`seed` registrato è **nominale** e la riproducibilità poggia su **modello+versione, prompt e
-`output_hash`** (generazione a `temperature 0.2`, `top_p 0.95`). La distinzione è formalizzata nel protocollo.
+`seed` registrato è **nominale** e l'esito non è riproducibile: ne garantiscono la tracciabilità
+**modello+versione, prompt e `output_hash`** (generazione a `temperature 0.2`, `top_p 0.95`). La distinzione è formalizzata nel protocollo.
 
 ## Tracciabilità
 Ogni variante approvata è:

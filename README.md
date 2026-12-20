@@ -97,7 +97,7 @@ L'**apparato standoff esterno** degli esiti sperimentali della pipeline IA (Fase
 
 ### `/logs`
 
-Il **registro tracciabile** della pipeline IA e le **misure** del pilota. `runs.tsv` — una riga per run (modello, seed, hash di prompt/output, reviewer, esito) — rende ogni esperimento **rigenerabile**; accanto stanno i file derivati delle misure: `delta-I.tsv` (indice d'impatto, ΔI), `D1-D3.tsv` (chiarezza **D1** / stabilità dottrinale **D3**), `D2-pilot.tsv` (coesione strutturale, rigenerabile con `tools/delta_cohesion.py`) e `T10-aggregato.tsv` (join finale, fonte dei grafici del §4).
+Il **registro tracciabile** della pipeline IA e le **misure** del pilota. `runs.tsv` — una riga per run (modello, seed, hash di prompt/output, reviewer, esito) — rende ogni esperimento **rigenerabile** (le operazioni sottrattive) o **tracciabile** (il +CIT); accanto stanno i file derivati delle misure: `delta-I.tsv` (indice d'impatto, ΔI), `D1-D3.tsv` (chiarezza **D1** / stabilità dottrinale **D3**), `D2-pilot.tsv` (coesione strutturale, rigenerabile con `tools/delta_cohesion.py`) e `T10-aggregato.tsv` (join finale, fonte dei grafici del §4).
 ➡️ [Leggi il README di `logs/`](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/logs/README.md).
 
 ### `/.github/workflows`
