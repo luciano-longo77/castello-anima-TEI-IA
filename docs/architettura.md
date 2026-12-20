@@ -92,20 +92,20 @@ flowchart LR
 
 ## 4. I derivati
 
-Dalla tassonomia si generano il [dizionario delle categorie](data-dictionary.md) e il [vocabolario SKOS](../vocab/), pubblicato con indirizzi stabili in [`w3id/`](../w3id/); dal testo si genera il [rendiconto degli interventi editoriali](interventi-editoriali.md). I derivati non si modificano a mano: i workflow *Genera data-dictionary*, *Genera interventi-editoriali* e *Vocab SKOS* li rigenerano o ne verificano l'allineamento.
+Dalla tassonomia si generano il [dizionario delle categorie](data-dictionary.md) e il [vocabolario SKOS](../vocab/), pubblicato con indirizzi stabili in [`w3id/`](../w3id/); dal testo si genera il [rendiconto degli interventi editoriali](interventi-editoriali.md). I derivati non si modificano a mano: li producono gli script di `tools/` (`gen_data_dictionary.py`, `gen_skos.py`, `estrattore_interventi.py`), e i workflow *Genera data-dictionary*, *Genera interventi-editoriali* e *Vocab SKOS* li rigenerano o ne verificano l'allineamento.
 
 ```mermaid
-flowchart LR
+flowchart TB
   X["<b>Tassonomia</b>"]
   T["<b>Testo</b>"]
   DD["docs/data-dictionary.md<br/>le categorie degli assi"]
   VO["vocab/<br/>vocabolario SKOS e sito"]
   W["w3id/<br/>indirizzi stabili"]
   IE["docs/interventi-editoriali.md<br/>ogni intervento marcato"]
-  X -- "gen_data_dictionary.py" --> DD
-  X -- "gen_skos.py" --> VO
+  X --> DD
+  X --> VO
   VO --> W
-  T -- "estrattore_interventi.py" --> IE
+  T --> IE
 ```
 
 ## 5. La sperimentazione con l'IA
