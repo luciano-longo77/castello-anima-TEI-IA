@@ -37,6 +37,8 @@ effettivamente validato ed eventualmente codificato come `<rdg resp="#AI_control
 standoff **esterno** [`../variants/castello-anima-variants.xml`](../variants/castello-anima-variants.xml)
 (ancorato per `@loc` al `<seg>`), senza toccare il teiText di produzione.
 
+**Come si calcola e si verifica `output_hash`.** È lo SHA-256 dell'esito, troncato ai primi 12 caratteri esadecimali. Per il +CIT l'esito è il contenuto del `<rdg>` così com'è scritto nell'apparato, markup interno compreso; per le operazioni sottrattive è il testo del segmento risultante, cioè il testo del `<seg>` in cui il testo del `<lem>` è sostituito da quello del `<rdg>`. `tools/verify_output_hash.py` ricalcola i codici dai file e li confronta con `runs.tsv`: 14 su 16 tornano; per `seg-b2-c8p9-luce-tenebre` e `seg-b1-c6p5-obedienza-penitenza` la base non si ricostruisce dai file, e la garanzia resta la rigenerazione deterministica dell'operazione. I codici registrati non si riscrivono: sono storia delle esecuzioni.
+
 ## Le misure del pilota (file derivati)
 Oltre a `runs.tsv`, la cartella raccoglie le **misure** calcolate sui loci del **pilota**
 (l'elenco dei loci è in [`../tools/pilot-loci.tsv`](../tools/pilot-loci.tsv), con la nota di metodo in

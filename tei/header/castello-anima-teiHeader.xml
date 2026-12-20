@@ -2076,6 +2076,13 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Nuovo
+                tools/verify_output_hash.py (strumento autonomo, non guardia di CI): ricalcola gli
+                output_hash delle varianti dai file conservati, sul contenuto del rdg per il +CIT e sul
+                testo del segmento risultante per le operazioni sottrattive; 14 codici su 16 tornano, e
+                per seg-b2-c8p9-luce-tenebre e seg-b1-c6p5-obedienza-penitenza la base non si ricostruisce
+                dai file. I codici registrati restano invariati. Regola di calcolo descritta in
+                logs/README.md; prove in tests/. </change>
             <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Allineata la
                 documentazione sull'integrazione delle citazioni (+CIT): l'esito non è
                 riproducibile e ne garantiscono la tracciabilità modello, versione, prompt e
