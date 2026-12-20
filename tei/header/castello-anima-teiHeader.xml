@@ -2076,6 +2076,18 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Guardia E2
+                ristretta per elemento: sugli span degli strati standoff un token @ana risolve a una
+                categoria della tassonomia o a un interp/interpGrp locale, su ogni altro elemento solo a
+                una categoria; prove negative in tests/ e descrizioni allineate (README, README della
+                CI, Schematron di riferimento del protocollo IA). Protocollo IA e log: la definizione di -CIT
+                nomina la formula attributiva; dichiarato che il prompt_hash identifica il prompt
+                istanziato, non conservato, e che le operazioni sottrattive si verificano con
+                l'output_hash. Guida di codifica: la funzione della glossa autoriale è
+                dichiarata dall'@ana del seg, con note type="glossa" in quattro casi. Tassonomia: la
+                nota di edizione dice che l'allineamento con gli @ana, vocabolari locali degli span
+                compresi, è verificato dalla guardia E2.
+            </change>
             <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Nuovo
                 tools/verify_output_hash.py (strumento autonomo, non guardia di CI): ricalcola gli
                 output_hash delle varianti dai file conservati, sul contenuto del rdg per il +CIT e sul

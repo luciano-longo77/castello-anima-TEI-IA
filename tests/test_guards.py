@@ -201,6 +201,21 @@ def test_revisiondesc_ana(repo):
     fails_with(RD, repo, "[4]", "#impact-low")
 
 
+E2 = f"{SCRIPTS}/e2_guard.py"
+
+
+def test_e2_id_non_categoria_su_seg(repo):
+    mutate(repo, TEXT, 'ana="#pedagogia-introduzione #operation-delimitazione',
+           'ana="#seg-b1-c1p1-miseria-creato #operation-delimitazione')
+    fails_with(E2, repo, "non e' una categoria della tassonomia")
+
+
+def test_e2_interp_locale_su_seg(repo):
+    mutate(repo, TEXT, 'ana="#pedagogia-introduzione #operation-delimitazione',
+           'ana="#fig-metafora #operation-delimitazione')
+    fails_with(E2, repo, "non e' una categoria della tassonomia")
+
+
 INT = f"{SCRIPTS}/interventi_guard.py"
 
 
@@ -226,8 +241,8 @@ def test_conteggi_guardia_in_piu(repo):
 
 
 def test_revisiondesc_conteggio(repo):
-    mutate(repo, HGUIDA, "**109 `<change>`**", "**110 `<change>`**")
-    fails_with(RD, repo, "[5]", "110")
+    mutate(repo, HGUIDA, "**110 `<change>`**", "**111 `<change>`**")
+    fails_with(RD, repo, "[5]", "111")
 
 
 def test_xml_model_inesistente(repo):

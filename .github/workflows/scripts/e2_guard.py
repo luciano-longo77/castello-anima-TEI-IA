@@ -2,11 +2,12 @@
 """
 Guardia E2 - integrità referenziale di @ana nel testo.
 
-Verifica che OGNI token di @ana nel file di testo TEI risolva a:
-  - un xml:id di <category> dichiarato nella tassonomia (tassonomia-gh.xml), oppure
-  - un xml:id di vocabolario locale dichiarato nel testo (es. <interp>/<interpGrp>
-    negli strati <standOff>), oppure
-  - un qualunque xml:id presente nel documento del testo.
+Verifica che OGNI token di @ana nel file di testo TEI risolva, secondo l'elemento:
+  - su <span> (strati <standOff> di figure e aree): a un xml:id di <category> della
+    tassonomia (tassonomia-gh.xml) oppure a un <interp>/<interpGrp> del vocabolario locale;
+  - su ogni altro elemento (<seg>, <note>, ...): SOLO a un xml:id di <category> della
+    tassonomia. Un xml:id del documento che non sia una categoria (es. l'id di un altro
+    <seg>) non basta.
 
 Fallisce (exit 1) se trova token @ana non dichiarati, oppure @ana in pseudo-sintassi
 (con ';' o 'asse:valore') invece di puntatori '#id' separati da spazio.
@@ -37,17 +38,18 @@ except Exception as e:
     sys.exit(1)
 
 tax_ids   = ids_of(tax, ".//t:category")
-local_ids = {e.get(XMLID) for e in text.iter() if e.get(XMLID)}
-declared  = tax_ids | local_ids
+local_ids = ids_of(text, ".//t:interp") | ids_of(text, ".//t:interpGrp")
 
 errors = []
 bad_syntax = []
 n_tokens = 0
 
 for el in text.iter():
-    a = el.get("ana")
+    a = el.get("ana") if isinstance(el.tag, str) else None
     if not a:
         continue
+    span = etree.QName(el).localname == "span"
+    declared = tax_ids | local_ids if span else tax_ids
     # pseudo-sintassi non ammessa
     if ";" in a or re.search(r"(^|\s)[A-Za-z_]+:[^#/\s]", a):
         bad_syntax.append((el.sourceline, a[:80]))
@@ -59,7 +61,8 @@ for el in text.iter():
             continue
         tid = tok[1:]
         if tid not in declared:
-            errors.append((el.sourceline, tok, "non dichiarato in tassonomia ne' localmente"))
+            errors.append((el.sourceline, tok, "non dichiarato nel vocabolario locale (interp/interpGrp) ne' in tassonomia" if span
+                           else f"non e' una categoria della tassonomia (ammessa su <{etree.QName(el).localname}>)"))
 
 if bad_syntax:
     print("::error::@ana in pseudo-sintassi (usare '#id' separati da spazio):")
@@ -75,4 +78,4 @@ if bad_syntax or errors:
     sys.exit(1)
 
 print(f"Guardia E2 superata: {n_tokens} token @ana, tutti risolti "
-      f"({len(tax_ids)} categorie in tassonomia + {len(local_ids)} id locali).")
+      f"({len(tax_ids)} categorie in tassonomia; {len(local_ids)} interp/interpGrp locali, ammessi solo sugli <span>).")

@@ -29,7 +29,8 @@ Campi obbligatori — coincidono con `teiHeader` → `xenoData` → `audit_trail
 
 ## Determinismo e replicabilità
 Due famiglie, due regimi. Le operazioni **sottrattive** (-CIT/+TEXTsub) sono **deterministiche**:
-fissando `seed` + `prompt_hash` la run è **riproducibile** e verificabile da terzi. Il **+CIT** è
+l'esito si rigenera dalla lezione costituita e si verifica ricalcolando l'`output_hash` con `tools/verify_output_hash.py`
+(fanno eccezione i due codici storici dichiarati non ricostruibili, vedi sotto). Il **+CIT** è
 l'unica operazione **generativa** e il motore adottato **non espone un parametro `seed`**: il `seed`
 in `runs.tsv` è quindi **nominale** e l'esito **non è riproducibile**: ne garantiscono la **tracciabilità**
 **modello+versione, prompt e `output_hash`**. `output_hash` certifica quale testo è stato
@@ -37,7 +38,7 @@ effettivamente validato ed eventualmente codificato come `<rdg resp="#AI_control
 standoff **esterno** [`../variants/castello-anima-variants.xml`](../variants/castello-anima-variants.xml)
 (ancorato per `@loc` al `<seg>`), senza toccare il teiText di produzione.
 
-**Come si calcola e si verifica `output_hash`.** È lo SHA-256 dell'esito, troncato ai primi 12 caratteri esadecimali. Per il +CIT l'esito è il contenuto del `<rdg>` così com'è scritto nell'apparato, markup interno compreso; per le operazioni sottrattive è il testo del segmento risultante, cioè il testo del `<seg>` in cui il testo del `<lem>` è sostituito da quello del `<rdg>`. `tools/verify_output_hash.py` ricalcola i codici dai file e li confronta con `runs.tsv`: 14 su 16 tornano; per `seg-b2-c8p9-luce-tenebre` e `seg-b1-c6p5-obedienza-penitenza` la base non si ricostruisce dai file, e la garanzia resta la rigenerazione deterministica dell'operazione. I codici registrati non si riscrivono: sono storia delle esecuzioni.
+**Come si calcola e si verifica `output_hash`.** È lo SHA-256 dell'esito, troncato ai primi 12 caratteri esadecimali. Per il +CIT l'esito è il contenuto del `<rdg>` così com'è scritto nell'apparato, markup interno compreso; per le operazioni sottrattive è il testo del segmento risultante, cioè il testo del `<seg>` in cui il testo del `<lem>` è sostituito da quello del `<rdg>`. `tools/verify_output_hash.py` ricalcola i codici dai file e li confronta con `runs.tsv`: 14 su 16 tornano; per `seg-b2-c8p9-luce-tenebre` e `seg-b1-c6p5-obedienza-penitenza` la base non si ricostruisce dai file, e la garanzia resta la rigenerazione deterministica dell'operazione. I codici registrati non si riscrivono: sono storia delle esecuzioni. Il `prompt_hash` è il codice del prompt istanziato sul locus (il modello pubblicato nel protocollo, con `<SEG_ID>` e `<RIF>` sostituiti); quei prompt non sono conservati, quindi il `prompt_hash` non si ricalcola dai file: la traccia verificabile del prompt è il modello pubblicato.
 
 ## Le misure del pilota (file derivati)
 Oltre a `runs.tsv`, la cartella raccoglie le **misure** calcolate sui loci del **pilota**

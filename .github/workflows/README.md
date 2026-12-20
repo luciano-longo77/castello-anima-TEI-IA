@@ -30,9 +30,9 @@ Sul file `tei/text/castello-anima-teiText.xml`, in sequenza (prima dei controlli
 1. **NFC** — tutti i file XML in forma Unicode NFC.
 2. **Ben formato + XInclude** (`xmllint --xinclude`) e composizione del documento risolto.
 3. **RelaxNG** (`jing schema/tei_all.rng`) sul documento risolto, poi la RNG derivata dall'ODD del modello (`tei/text/schema/castello-anima-teiText.rng`).
-4. **Guardia E2** — ogni token `@ana` risolve a una categoria della tassonomia o a un id locale.
+4. **Guardia E2** — ogni token `@ana` risolve a una categoria della tassonomia; sugli `<span>` degli strati standoff è ammesso anche un `<interp>`/`<interpGrp>` del vocabolario locale.
 5. **Guardia co-occorrenza** — 1 `#impact-*`, 1 `#operation-*`, 1 fase base per `seg`; `#phase-critical` con base.
-6. **Guardia cit/glossa** — `cit` dentro `seg` con `quote`; `note type="glossa"` vuota in `add` (asse operation); nessuna `fs` verso cit/note.
+6. **Guardia cit/glossa** — `cit` dentro `seg` con `quote`; `note type="glossa"`, dove presente, vuota in `add` (asse operation); nessuna `fs` verso cit/note.
 7. **Guardia citazioni** — grammatica di `cit`/`quote`/`bibl` (struttura del `cit`, `quote@xml:lang`, presenza e forma di `bibl`/`ref`).
 8. **Guardia commenti** — grammatica dei commenti `<!-- … -->` sui `seg` (clausola N/A/F→I, ancore col decimale, `commento-I == fs-I`, keyword ammesse).
 9. **Guardia interventi editoriali** — ogni `supplied` con `@resp` + `@cert`; `subst` ben formato; ogni `lem` dell'apparato con `@wit="#txt-c"`. *(La normalizzazione grafica è silenziosa e dichiarata: nessun `choice`.)*

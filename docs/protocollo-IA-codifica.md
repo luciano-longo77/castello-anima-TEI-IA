@@ -124,11 +124,11 @@ Genera una variante **sperimentale** di un locus per misurarne l'effetto (ΔI, c
 
 | operazione | codice | famiglia | determinismo |
 | :--- | :--- | :--- | :--- |
-| rimozione di glossa o citazione | **-CIT** | **sottrattiva** | deterministica: rimuove una porzione **già presente** nel testo; nessuna generazione, nessun rischio di lezione inventata |
+| rimozione di glossa o citazione | **-CIT** | **sottrattiva** | deterministica: rimuove la citazione di legittimazione e la sua formula attributiva, **già presenti** nel testo (es. `seg-b2-c8p9-luce-tenebre`); nessuna generazione, nessun rischio di lezione inventata |
 | ripristino pre-revisione | **+TEXTsub** | **sottrattiva** | deterministica, due sottotipi: *ripristino-cassatura* (ripristina una lezione **già presente** nel `<rdg wit="#txt-b0">`, cassata d'autrice) · *rimozione-aggiunta* (toglie una guardia tardiva a margine/interlinea, `#ink_3-dark` d'autrice o `#ink_4-external` di mano esterna) |
 | integrazione citazione | **+CIT** | **additiva** | **generativa** (l'unica operazione che produce testo): esplicita una citazione *allusa e attestata* (max 35 parole) → il motore adottato **non espone un parametro `seed`**, quindi il seed registrato è **nominale** e l'esito non è riproducibile: ne garantiscono la tracciabilità **modello+versione, prompt e `output_hash`** (generazione a `temperature 0.2`, `top_p 0.95`); la fonte deve esistere in `anagrafe-citazioni.md` — se non è attestata, il +CIT è **non-eseguibile** (niente riferimenti inventati) |
 
-**Perché la distinzione conta.** Nelle operazioni **sottrattive** l'AI non aggiunge testo: l'output è funzione deterministica dell'input, quindi `seed`/`temperature` in `logs/runs.tsv` valgono come *template* di tracciabilità (gli hash certificano prompt→output). Nell'operazione **additiva** l'AI *genera* testo, ma il motore adottato **non espone un parametro `seed`**: il `seed` in `logs/runs.tsv` è quindi **nominale** e l'esito non è riproducibile: lo rendono tracciabile **modello+versione**, il prompt e l'`output_hash` dell'esito validato, senza promettere un determinismo che il motore non dà.
+**Perché la distinzione conta.** Nelle operazioni **sottrattive** l'AI non aggiunge testo: l'output è funzione deterministica dell'input, quindi `seed`/`temperature` in `logs/runs.tsv` valgono come *template* di tracciabilità; l'`output_hash` si ricalcola dai file con `tools/verify_output_hash.py`, mentre il `prompt_hash` identifica il prompt istanziato sul locus, che non è conservato. Nell'operazione **additiva** l'AI *genera* testo, ma il motore adottato **non espone un parametro `seed`**: il `seed` in `logs/runs.tsv` è quindi **nominale** e l'esito non è riproducibile: lo rendono tracciabile **modello+versione**, il prompt e l'`output_hash` dell'esito validato, senza promettere un determinismo che il motore non dà.
 
 **PROMPT (sottrattiva, es. -CIT)**:
 ```
@@ -242,8 +242,9 @@ Questo protocollo attua la dichiarazione d'uso dell'IA del repository — [**AI-
       <sch:assert test="every $t in tokenize(normalize-space(@ana),' ') satisfies starts-with($t,'#')"
         >E2: ogni token di @ana deve iniziare con '#'.</sch:assert>
       <sch:assert test="every $t in tokenize(normalize-space(@ana),' ') satisfies
-        (//tei:category[@xml:id=substring($t,2)] or //*[@xml:id=substring($t,2)])"
-        >E2: token @ana non dichiarato (né category in tassonomia né xml:id locale).</sch:assert>
+        (//tei:category[@xml:id=substring($t,2)] or
+         (self::tei:span and //(tei:interp|tei:interpGrp)[@xml:id=substring($t,2)]))"
+        >E2: token @ana non dichiarato (category della tassonomia; sugli span anche interp/interpGrp locali).</sch:assert>
     </sch:rule>
   </sch:pattern>
 
@@ -510,7 +511,7 @@ Generate a **counterfactual** variant of a locus to measure its effect (ΔI, coh
 
 | operation | code | family | determinism |
 | :--- | :--- | :--- | :--- |
-| citation removal | **-CIT** | **subtractive** | deterministic: removes a portion **already present** in the text; no generation, no risk of an invented reading |
+| citation removal | **-CIT** | **subtractive** | deterministic: removes the legitimising citation and its attributive formula, **already present** in the text (e.g. `seg-b2-c8p9-luce-tenebre`); no generation, no risk of an invented reading |
 | pre-revision restoration | **+TEXTsub** | **subtractive** | deterministic, two subtypes: *ripristino-cassatura* (restores a reading **already present** in `<rdg wit="#txt-b0">`, an authorial cancellation) · *rimozione-aggiunta* (removes a late marginal/interlinear guard, `#ink_3-dark` authorial or `#ink_4-external` external hand) |
 | citation integration | **+CIT** | **additive** | **generative** (the only text-producing operation): spells out a citation *alluded to and attested* (max 35 words) → the adopted engine **exposes no `seed` parameter**, so the recorded seed is **nominal** and the result is not reproducible: **model+version, prompt and `output_hash`** make it traceable (generation at `temperature 0.2`, `top_p 0.95`); the source must exist in `anagrafe-citazioni.md` — if it is not attested, the +CIT is **non-executable** (no invented references) |
 
@@ -628,8 +629,9 @@ This runbook implements the repository's AI-use disclosure — [**AI-USE.md**](h
       <sch:assert test="every $t in tokenize(normalize-space(@ana),' ') satisfies starts-with($t,'#')"
         >E2: every @ana token must start with '#'.</sch:assert>
       <sch:assert test="every $t in tokenize(normalize-space(@ana),' ') satisfies
-        (//tei:category[@xml:id=substring($t,2)] or //*[@xml:id=substring($t,2)])"
-        >E2: undeclared @ana token (neither a taxonomy category nor a local xml:id).</sch:assert>
+        (//tei:category[@xml:id=substring($t,2)] or
+         (self::tei:span and //(tei:interp|tei:interpGrp)[@xml:id=substring($t,2)]))"
+        >E2: undeclared @ana token (a taxonomy category; on span also a local interp/interpGrp).</sch:assert>
     </sch:rule>
   </sch:pattern>
 

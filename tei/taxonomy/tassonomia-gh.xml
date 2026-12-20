@@ -25,9 +25,10 @@
             <editionStmt>
                 <edition n="working">Versione di lavoro: modello tassonomico in fase di verifica
                     incrociata con il corpus annotato (castello-anima-teiText.xml). Le categorie sono
-                    state validate per coerenza interna e per aderenza teorica; l’allineamento
-                    lessicale con i valori @ana realmente usati nel testo codificato è ancora in
-                    corso e non completato.</edition>
+                    state validate per coerenza interna e per aderenza teorica; ogni valore @ana del
+                    testo codificato risolve a una categoria di questa tassonomia; sugli span degli strati
+                    standoff può puntare anche ai vocabolari locali di figure e aree. Lo verifica in CI la
+                    guardia E2.</edition>
             </editionStmt>
             <publicationStmt>
                 <publisher>Progetto TEI + IA controllata</publisher>
