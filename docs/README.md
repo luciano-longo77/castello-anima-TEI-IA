@@ -23,6 +23,7 @@ Il modello è **interpretativo**: normalizzazione grafica **silenziosa e dichiar
 | Se vuoi… | Vai a |
 |---|---|
 | avere il **quadro d'insieme** (il progetto in una pagina) | [`guida-introduttiva.md`](guida-introduttiva.md) |
+| vedere **come sono collegate le cartelle** del repository (diagrammi) | [`architettura.md`](architettura.md) |
 | capire **come si trascrive** (cosa si normalizza in silenzio, cosa resta) | [`criteri-trascrizione.md`](criteri-trascrizione.md) |
 | capire **come si codifica** il `<text>` (segmentazione, `@ana`, apparato, `standOff`) | [`teiText-guida-codifica.md`](teiText-guida-codifica.md) |
 | capire **cosa significa** una categoria `@ana` (gli 8 assi e i loro `xml:id`) | [`data-dictionary.md`](data-dictionary.md) *(derivato)* |
@@ -38,6 +39,7 @@ Il modello è **interpretativo**: normalizzazione grafica **silenziosa e dichiar
 
 | File | Cosa contiene | Origine |
 |---|---|---|
+| [`architettura.md`](architettura.md) | **Architettura del repository** in diagrammi Mermaid: fonti, controlli della CI, derivati e sperimentazione con l'IA, con i rinvii ai documenti di riferimento. | a mano |
 | [`guida-introduttiva.md`](guida-introduttiva.md) | **Panoramica narrativa** del progetto in una pagina (modello → pipeline → misure → perché); non normativa, rimanda ai doc-autorità. | a mano |
 | [`criteri-trascrizione.md`](criteri-trascrizione.md) | Criteri di trascrizione e **normalizzazione grafica silenziosa**; cosa si normalizza e cosa (patina linguistica) si conserva. | a mano |
 | [`teiText-guida-codifica.md`](teiText-guida-codifica.md) | Guida ragionata alla codifica del `<text>`: `seg`, `@ana` a 8 assi, apparato sostanziale, indice, `standOff`. | a mano |

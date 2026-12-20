@@ -47,6 +47,8 @@ con successiva **valutazione degli effetti** su chiarezza argomentativa, coesion
 
 ## Struttura del repository
 
+Come sono collegate le cartelle (fonti, controlli, derivati, sperimentazione con l'IA) è mostrato con diagrammi nella pagina [Architettura del repository](docs/architettura.md).
+
 ### `/tei`
 
 Modellazione secondo TEI P5 con:
