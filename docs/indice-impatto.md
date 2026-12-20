@@ -26,7 +26,7 @@ Vocabolario: `tassonomia-gh.xml`, asse `impact`. Procedura di assegnazione passo
 - [Comportamento dell'indice](#comportamento-dellindice)
 - [Codifica TEI](#codifica-tei)
 - [Automazione - `impact_index.py`](#automazione--impact_indexpy)
-- [Pipeline e workflow controfattuale](#pipeline-e-workflow-controfattuale)
+- [Pipeline e workflow sperimentale](#pipeline-e-workflow-sperimentale)
 - [Robustezza e riproducibilità](#robustezza-e-riproducibilità)
 
 ---
@@ -57,7 +57,7 @@ INDICE D'IMPATTO  ← (questo documento)   a valle, su unità già codificate
         ↓
 validazione a 3 livelli             ← RelaxNG · Schematron · sperimentale (TEI+IA)
         ↓
-IA controllata (expert-in-the-loop) ← eventi controfattuali, mai retroattivi sul testo
+IA controllata (expert-in-the-loop) ← eventi sperimentali, mai retroattivi sul testo
         ↓
 misura ΔI su D1/D2/D3
 ```
@@ -224,10 +224,10 @@ seg-b3-c1p2-purificazione;critica;alta
 
 Le stesse due bande producono **output identico**: la riproducibilità è garantita per costruzione.
 
-## Pipeline e workflow controfattuale
+## Pipeline e workflow sperimentale
 
 L'indice statico è la premessa di una **prova sperimentale**. La pipeline IA non tocca il
-testo stabilito: genera **eventi controfattuali** su unità già codificate e ne misura
+testo stabilito: genera **eventi sperimentali** su unità già codificate e ne misura
 l'effetto, in un regime *expert-in-the-loop*.
 
 ### I tre scenari
@@ -242,7 +242,7 @@ registrata nell'apparato esterno (`variants/castello-anima-variants.xml`) e nel 
 | `#workflow-aggiunta` | **+CIT** | integrazione *in extenso* di una citazione solo richiamata |
 | `#workflow-validazione` | — | verifica della tenuta dei criteri annotativi sotto perturbazione |
 
-Gli eventi controfattuali convalidati sono archiviati in uno **strato subordinato** dello
+Gli eventi sperimentali convalidati sono archiviati in uno **strato subordinato** dello
 `standOff` come *eventi simulati*, **senza alcuna retroazione** sul testo stabilito: la
 perturbazione entra solo come termine di confronto ermeneutico a valle.
 
@@ -256,7 +256,7 @@ Per ogni scenario si ricalcola l'indice sul nodo perturbato e se ne prende lo sc
 
 ΔI è un **sensore di instabilità**: se il valore statico dice *quanto un nodo pesa*, la sua
 oscillazione dice *quanto il discorso dipende da esso*. È qui — e non nel valore statico di A
-— che il test controfattuale interviene: A è un *input* dell'indice, mentre ciò che la
+— che il test sperimentale interviene: A è un *input* dell'indice, mentre ciò che la
 perturbazione verifica è ΔI. La variazione si proietta su tre dimensioni osservabili:
 
 - **D1 — chiarezza argomentativa** (riduzione delle ambiguità nei nodi sensibili);
@@ -297,10 +297,10 @@ L'indice d'impatto è uno **strumento euristico formalizzato**, non una misura a
 
 **3. Precisione apparente.** `I` è serializzato a tre decimali pur nascendo da poche scelte di banda discrete. *Mitigazione:* i decimali servono alla **riproducibilità byte-identica** del calcolo (verificata dallo Schematron a tolleranza 0.001), non a una pretesa di precisione di misura; l'output operativo è la **banda** (low/medium/high/critical), ed è su quella che poggiano lettura e grafici.
 
-**4. Calibrazione e dimensione del campione.** Le soglie di banda sono tagliate sulla distribuzione di un campione ristretto (le 29 glosse della matrice del §6 di `docs/base-dati_campionamento.md`, alcune a confidenza `low`); il pilota controfattuale conta **15 loci**. *Mitigazione:* è uno **studio pilota/esplorativo**, dichiaratamente **non inferenziale-statistico**. Il campione è **ragionato** (*purposive*): selezionato sui nodi ad alta esposizione dottrinale per gli esperimenti −CIT/+TEXTsub/+CIT, non per rappresentatività dell'intera opera. Non si rivendica alcuna generalizzazione statistica oltre il corpus annotato.
+**4. Calibrazione e dimensione del campione.** Le soglie di banda sono tagliate sulla distribuzione di un campione ristretto (le 29 glosse della matrice del §6 di `docs/base-dati_campionamento.md`, alcune a confidenza `low`); il pilota sperimentale conta **15 loci**. *Mitigazione:* è uno **studio pilota/esplorativo**, dichiaratamente **non inferenziale-statistico**. Il campione è **ragionato** (*purposive*): selezionato sui nodi ad alta esposizione dottrinale per gli esperimenti −CIT/+TEXTsub/+CIT, non per rappresentatività dell'intera opera. Non si rivendica alcuna generalizzazione statistica oltre il corpus annotato.
 
 **5. Dimensioni interpretative a valutatore singolo.** `D1` (chiarezza) e `D3` (stabilità) sono assegnate dal **solo editore**. *Mitigazione:* il limite è dichiarato; `D2` fornisce un'àncora **oggettiva** (deterministica).
 
 **6. Riproducibilità vs tracciabilità.** Le operazioni sottrattive (−CIT, +TEXTsub) operano su testo già presente e sono **deterministiche**; l'unica operazione **generativa** (+CIT) usa un motore che non espone un `seed`, quindi **non è riproducibile** in senso stretto. *Mitigazione:* per il +CIT si garantisce **tracciabilità** (modello+versione, prompt, `output_hash` dell'esito validato), non riproducibilità: ogni esito è *verificabile a posteriori*, pur non essendo *rigenerabile* identico.
 
-**Perimetro di validità.** Entro questi confini il metodo è uno strumento **formale, trasparente e auditabile** per trattare citazioni, glosse e rimandi come entità comparabili e per saggiarne la funzione con esperimenti ripetibili e revisionati (*expert-in-the-loop*). La sua forza non è la generalizzazione statistica, ma la **falsificabilità della pipeline**: ogni passo — annotazione, indice, controfattuale, misura — è ispezionabile, contestabile e rifattibile. I limiti qui dichiarati non indeboliscono i risultati: ne **definiscono l'ambito di validità**.
+**Perimetro di validità.** Entro questi confini il metodo è uno strumento **formale, trasparente e auditabile** per trattare citazioni, glosse e rimandi come entità comparabili e per saggiarne la funzione con esperimenti ripetibili e revisionati (*expert-in-the-loop*). La sua forza non è la generalizzazione statistica, ma la **falsificabilità della pipeline**: ogni passo — annotazione, indice, variante sperimentale, misura — è ispezionabile, contestabile e rifattibile. I limiti qui dichiarati non indeboliscono i risultati: ne **definiscono l'ambito di validità**.

@@ -202,8 +202,8 @@ def test_revisiondesc_ana(repo):
 
 
 def test_revisiondesc_conteggio(repo):
-    mutate(repo, HGUIDA, "**103 `<change>`**", "**104 `<change>`**")
-    fails_with(RD, repo, "[5]", "104")
+    mutate(repo, HGUIDA, "**106 `<change>`**", "**107 `<change>`**")
+    fails_with(RD, repo, "[5]", "107")
 
 
 def test_xml_model_inesistente(repo):

@@ -3,7 +3,7 @@
 """
 Guardia cross-file dell'apparato esterno (variants ↔ teiText ↔ runs.tsv).
 
-L'apparato `variants/castello-anima-variants.xml` e' uno standoff: aggancia i controfattuali
+L'apparato `variants/castello-anima-variants.xml` e' uno standoff: aggancia le varianti sperimentali
 IA al testo per @loc, un <TEI> autonomo (nessun xi:include). E' formalmente valido per RelaxNG
 anche se @loc punta a un <seg> INESISTENTE, o se un log non ha la sua variante: lo schema TEI
 generale non puo' garantire l'aggancio semantico. Questa guardia lo verifica.

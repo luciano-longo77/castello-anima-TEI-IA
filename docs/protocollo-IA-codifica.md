@@ -119,8 +119,8 @@ Output: il frammento XML + la riga da aggiungere all'anagrafe (rif. + carte).
 ```
 **VERIFICA**: `citazioni_guard.py` + `cit_glossa_guard.py`.
 
-### Task F — Varianti controfattuali IA (Fase 2)
-Genera una variante **controfattuale** di un locus per misurarne l'effetto (ΔI, coesione, chiarezza, stabilità). Tre operazioni, in **due famiglie** con regole di determinismo diverse:
+### Task F — Varianti sperimentali IA (Fase 2)
+Genera una variante **sperimentale** di un locus per misurarne l'effetto (ΔI, coesione, chiarezza, stabilità). Tre operazioni, in **due famiglie** con regole di determinismo diverse:
 
 | operazione | codice | famiglia | determinismo |
 | :--- | :--- | :--- | :--- |

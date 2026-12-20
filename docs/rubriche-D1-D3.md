@@ -9,14 +9,14 @@
 
 ## A cosa servono
 
-Le varianti controfattuali della Fase 2 (`variants/castello-anima-variants.xml`) si misurano su
+Le varianti sperimentali della Fase 2 (`variants/castello-anima-variants.xml`) si misurano su
 **tre dimensioni**: **D2** *coesione* (strutturale, deterministica — già in `logs/D2-pilot.tsv`), **D1**
 *chiarezza argomentativa* e **D3** *stabilità dottrinale percepita*. D1 e D3 sono **interpretative**:
 richiedono un giudizio. Perché quel giudizio sia **verificabile e riproducibile** — non un'impressione —
 serve una **rubrica ancorata**, esattamente come le ancore N/A dell'indice d'impatto.
 
 Ogni rubrica si applica a **entrambe** le letture del locus: il `<lem>` (**testo costituito**) e il
-`<rdg>` (**controfattuale**). Il risultato d'interesse è il **Δ** = punteggio(rdg) − punteggio(lem):
+`<rdg>` (**variante sperimentale**). Il risultato d'interesse è il **Δ** = punteggio(rdg) − punteggio(lem):
 *di quanto* la perturbazione sposta chiarezza e stabilità.
 
 ## Procedura (expert-in-the-loop)
@@ -24,7 +24,7 @@ Ogni rubrica si applica a **entrambe** le letture del locus: il `<lem>` (**testo
 I punteggi **D1** e **D3** sono **assegnati dall'editore**, autorità sul giudizio interpretativo (come sul
 re-banding di ΔI), con una **motivazione** di una riga nella colonna `note` di `logs/D1-D3.tsv`
 (`rater=#editor`). Nessun punteggio è «automatico»: la valutazione è umana e documentata. Nella pipeline
-l'IA **esegue** le operazioni controfattuali (−CIT, +TEXTsub, +CIT), ma **non** assegna i punteggi di
+l'IA **esegue** le operazioni sperimentali (−CIT, +TEXTsub, +CIT), ma **non** assegna i punteggi di
 chiarezza e stabilità.
 
 ## D1 — Chiarezza argomentativa
@@ -53,7 +53,7 @@ data la presenza o meno di guardie, precisazioni e legittimazioni. Scala a quatt
 
 > **D3 ≠ indice d'impatto.** L'`#impact-*` (e la sua N) qualifica il **segmento nel testo costituito**;
 > D3 qualifica la **singola lettura** (lem *oppure* rdg). Una perturbazione può lasciare invariato l'impatto
-> del segmento e però far crollare la stabilità della *lettura* controfattuale: è proprio ciò che D3 cattura.
+> del segmento e però far crollare la stabilità della *lettura* della variante sperimentale: è proprio ciò che D3 cattura.
 
 ## Come si legge il Δ (ipotesi per operazione)
 
@@ -76,8 +76,8 @@ Una riga per variante, schema:
 | campo | significato |
 | :--- | :--- |
 | `locus_id` · `operation` | il locus e l'operazione |
-| `D1_lem` · `D1_rdg` · `dD1` | chiarezza del costituito, del controfattuale, e la differenza |
-| `D3_lem` · `D3_rdg` · `dD3` | stabilità del costituito, del controfattuale, e la differenza |
+| `D1_lem` · `D1_rdg` · `dD1` | chiarezza del costituito, della variante sperimentale, e la differenza |
+| `D3_lem` · `D3_rdg` · `dD3` | stabilità del costituito, della variante sperimentale, e la differenza |
 | `rater` | chi assegna il punteggio definitivo (`#editor`) |
 | `note` | motivazione; ed eventuale punteggio IA proposto se diverge |
 

@@ -4,7 +4,7 @@
    <teiHeader>
       <fileDesc>
          <titleStmt>
-            <title>Il Castello dell'anima — apparato controfattuale IA (standoff esterno)</title>
+            <title>Il Castello dell'anima — apparato sperimentale IA (standoff esterno)</title>
             <author>Teresa di San Geronimo (Anna La Longa, 1670–post 1703)</author>
             <respStmt>
                <resp>edizione critica e codifica TEI</resp>
@@ -18,11 +18,11 @@
             </availability>
          </publicationStmt>
          <sourceDesc>
-            <p>Apparato <hi rend="italic">esterno</hi> delle varianti sperimentali controfattuali,
+            <p>Apparato <hi rend="italic">esterno</hi> delle varianti sperimentali,
                generate dalla pipeline IA controllata (expert-in-the-loop) e validate dall'editore.
                Le lezioni costituite risiedono nel testo dell'edizione
                (<ref target="../tei/text/castello-anima-teiText.xml">castello-anima-teiText.xml</ref>);
-               qui se ne registrano i soli controfattuali, ancorati per <att>loc</att> agli
+               qui se ne registrano le sole varianti sperimentali, ancorate per <att>loc</att> agli
                <gi>seg</gi> del testo, così da <hi rend="bold">non mescolare</hi> l'apparato genetico
                d'autrice con lo strato sperimentale IA. Metadati e tassonomie complete nel
                <ref target="../tei/header/castello-anima-teiHeader.xml">teiHeader</ref> dell'edizione;
@@ -37,7 +37,7 @@
    <text>
       <body>
          <div type="apparatus" subtype="counterfactual-ai">
-            <head>Varianti controfattuali della pipeline IA controllata (Fase 2)</head>
+            <head>Varianti sperimentali della pipeline IA controllata (Fase 2)</head>
             <listApp type="counterfactual-ai">
                <app loc="seg-b2-c8p9-luce-tenebre" type="workflow-rimozione">
                   <lem wit="#txt-c">, ch'è quel che dice il mio padre beato <rs type="fonte-mistica" ref="#p-john">Giovanni della Croce</rs>, cioè <cit><quote xml:lang="it">intendire, non intendendo</quote><bibl>Giovanni della Croce</bibl></cit></lem>

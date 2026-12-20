@@ -50,7 +50,7 @@ Per capire *dov'è* e *com'è codificato* un passo, si usa la guida del testo ([
  │     ├── <langUsage> · <textClass>
  │     └── <particDesc>              ← <listPerson> / <listOrg>: agenti e riferimenti
  ├── <xenoData> ×2                  ← ★ protocollo IA (JSON) + puntatore METS
- └── <revisionDesc>                 ← ★ 103 <change>: il diario editoriale datato
+ └── <revisionDesc>                 ← ★ 106 <change>: il diario editoriale datato
 ```
 
 I tre nodi contrassegnati con ★ — `classDecl`, `xenoData`, `revisionDesc` — sono quelli che il `teiText` richiama continuamente: le categorie di `@ana`, il protocollo di simulazione IA e la cronologia delle fasi/operazioni.
@@ -139,7 +139,7 @@ Nel `particDesc` sono dichiarati gli agenti (bersaglio di `@resp` nel testo/appa
 | `#QA` | person | Quality Assurance: controllo strutturale e tassonomico TEI |
 | `#s-teresa` | person | l'autrice autografa (interventi d'autrice) |
 | `#esterno` | person | mano esterna non identificata (note marginali, Libro III) |
-| `#AI_controllata` | org | pipeline IA controllata: generazione eventi controfattuali sotto vincolo |
+| `#AI_controllata` | org | pipeline IA controllata: generazione eventi sperimentali sotto vincolo |
 
 **Riferimenti** — chi/che cosa il testo *evoca*: `#Anna-La-Longa` (identità civile dell'autrice), `#dio` (referente divino), `#p-avila`, `#p-john`, `#p-molinos`, `#CelestinoSanNicolo` (guide dottrinali/spirituali), e le istituzioni `#Carmelo`, `#Inquisizione`, `#BCP` (Biblioteca Comunale di Palermo, luogo di conservazione).
 
@@ -157,13 +157,13 @@ Il secondo `<xenoData type="mets">` contiene il puntatore METS (`mets.xml`). Il 
 
 ## 8. Il diario editoriale (revisionDesc)
 
-Il `revisionDesc` raccoglie **103 `<change>`** datati e attribuiti. Ogni voce ha:
+Il `revisionDesc` raccoglie **106 `<change>`** datati e attribuiti. Ogni voce ha:
 
 - `@when` — la data;
 - `@who` — l'agente (`#editor`, `#QA`, `#AI_controllata`);
 - `@ana` — la classificazione, presa **esclusivamente** dalle tassonomie di processo del `classDecl`: **`#fase-…`** (42 fasi di lavoro, es. `#fase-annotazione-campione`, `#fase-quality-assurance`) oppure **`#workflow-…`** (le 4 operazioni: `#workflow-rimozione`, `#workflow-recupero-cancellature`, `#workflow-aggiunta`, `#workflow-validazione`).
 
-È qui — e solo qui — che vivono `fase` e `workflow`: sul `<seg>` del testo non compaiono mai. Le operazioni controfattuali `#workflow-*` tracciate qui trovano riscontro nell'apparato esterno ([`../../variants/README.md`](../../variants/README.md)) e nei log ([`../../logs/runs.tsv`](../../logs/runs.tsv)).
+È qui — e solo qui — che vivono `fase` e `workflow`: sul `<seg>` del testo non compaiono mai. Le operazioni sperimentali `#workflow-*` tracciate qui trovano riscontro nell'apparato esterno ([`../../variants/README.md`](../../variants/README.md)) e nei log ([`../../logs/runs.tsv`](../../logs/runs.tsv)).
 
 ## 9. Come cercare velocemente
 

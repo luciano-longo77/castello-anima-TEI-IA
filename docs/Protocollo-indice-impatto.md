@@ -77,7 +77,7 @@ semiaperte: nessuna sovrapposizione ai bordi):
 
 **A** misura quanto l'intervento restringe le letture possibili: quanto dell'ambiguità di partenza
 viene chiusa grazie all'occorrenza. **A** è un **input** dell'indice; il suo effetto sulla tenuta
-del discorso è poi messo alla prova, a valle, dal **test controfattuale (ΔI)**, che è cosa
+del discorso è poi messo alla prova, a valle, dal **test sperimentale (ΔI)**, che è cosa
 distinta dal valore di **A**.
 
 **Modulatori**: presenza di lessico polisemico ad alto rischio nel passo, grado di esplicitezza

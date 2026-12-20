@@ -1,7 +1,7 @@
 # Backlog +TEXTsub — censimento delle aggiunte a margine / interlinea d'autrice
 
 Candidati per l'operazione **+TEXTsub in forma (b)** — *rimozione di un'aggiunta*,
-cioè recupero dello stato **pre-aggiunta** (la variante controfattuale toglie la guardia/glossa). Speculare alla forma (a) *ripristino di cassatura*. Selezione: aggiunte `@place=margin*`/`supralinear`
+cioè recupero dello stato **pre-aggiunta** (la variante sperimentale toglie la guardia/glossa). Speculare alla forma (a) *ripristino di cassatura*. Selezione: aggiunte `@place=margin*`/`supralinear`
 con testo sostanziale (≥ 8 caratteri). Ordinate per banda d'impatto, poi per lunghezza.
 
 Colonne: impatto · rischio · place · mano/`@resp` · locus · testo dell'aggiunta (troncato).

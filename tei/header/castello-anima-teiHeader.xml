@@ -789,7 +789,7 @@
                     (supplied/gap) e lo strato prudenziale tardivo a inchiostro scuro è reso con
                     aggiunte (add) attribuite alla mano #ink_3-dark. L'encoding incorpora inoltre
                     una pipeline IA controllata (expert-in-the-loop), impiegata esclusivamente per
-                    la generazione di eventi controfattuali (rimozione, ripristino dello stato
+                    la generazione di eventi sperimentali (rimozione, ripristino dello stato
                     anteriore a revisioni d'autrice o di mano esterna (cassature o aggiunte),
                     integrazione di citazioni), sottoposti a controllo filologico expert-in-the-loop
                     e utili alla misurazione dell'effetto della perturbazione su (1) chiarezza
@@ -863,7 +863,7 @@
 
                 <p n="7" ana="#AI_controllata"> Il protocollo TEI-IA opera su dispositivi testuali
                     (glosse, autocorrezioni, richiami alla tradizione mistica) precedentemente
-                    codificati e interpretati in TEI, generando eventi controfattuali secondo tre
+                    codificati e interpretati in TEI, generando eventi sperimentali secondo tre
                     procedure controllate: (i) rimozione del dispositivo dal testo (-CIT), per
                     osservare cosa cambia in sua assenza; (ii) ripristino dello stato anteriore a
                     una revisione — recupero di parole o passaggi cassati o rimozione di un'aggiunta
@@ -875,7 +875,7 @@
                     registrati all'interno di <code>fileDesc</code> mediante seed deterministico per
                     garantire replicabilità e audit trail. </p>
 
-                <p n="8" ana="#AI_controllata"> Gli eventi controfattuali sono sottoposti a verifica
+                <p n="8" ana="#AI_controllata"> Gli eventi sperimentali sono sottoposti a verifica
                     expert-in-the-loop e successivamente reimportati nel TEI come letture
                     alternative tramite <code>app</code>/<code>lem</code>/<code>rdg</code>, così da
                     consentire misurazioni comparative su: (D1) chiarezza argomentativa (incremento
@@ -884,7 +884,7 @@
 
                 <p n="9"> Il progetto implementa un workflow completo: definizione tassonomica →
                     annotazione semantica → estrazione computazionale → generazione eventi
-                    controfattuali → validazione specialistica → reintroduzione in TEI → analisi
+                    sperimentali → validazione specialistica → reintroduzione in TEI → analisi
                     comparativa (pattern analysis, query strutturate, heatmap, distribuzioni
                     funzionali). Il modello risultante è interoperabile, FAIR‑compliant e
                     replicabile su altri corpora mistici post-tridentini prodotti in condizioni di
@@ -932,7 +932,7 @@
                     quelli utili agli esperimenti computazionali controllati (<code>-CIT</code>,
                     <code>+TEXTsub</code>, <code>+CIT</code>). Il criterio completo, con la
                     motivazione di ciascun capitolo, è documentato in 
-                    <ref target="docs/base-dati_campionamento.md">docs/base-dati_campionamento.md</ref>.
+                    <ref target="https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/docs/base-dati_campionamento.md">docs/base-dati_campionamento.md</ref>.
                 </p>
                 <p n="2"> Il piano di campionamento a regime comprende <num value="29">29</num> loci
                     di selezione (corrispondenti a <num value="36">36</num> capitoli, poiché I.1–2,
@@ -981,7 +981,7 @@
                     (substitution, addition, deletion, transposition, variant) e, sui
                         <code>rdg</code>, con <att>type</att> (authorial, external) e
                         <att>cause</att> (correction, clarification, orthodoxy, attenuation,
-                    precision, amplification). Le varianti IA controfattuali non sono inline:
+                    precision, amplification). Le varianti IA sperimentali non sono inline:
                     risiedono nell'apparato standoff <hi rend="italic">esterno</hi>
                         (<code>variants/castello-anima-variants.xml</code>), con <att>type</att>
                     workflow-* su <code>app</code> e <att>resp</att> #AI_controllata sui
@@ -1736,7 +1736,7 @@
                         <catDesc>Convalida degli esempi di seg e val della struttura TEI.</catDesc>
                     </category>
                     <category xml:id="fase-documentazione-processo">
-                        <catDesc>Integrazione riferimenti a versioning, eventi controfattuali IA,
+                        <catDesc>Integrazione riferimenti a versioning, eventi sperimentali IA,
                             reversibilità e principi FAIR.</catDesc>
                     </category>
                     <category xml:id="fase-quality-assurance">
@@ -1759,16 +1759,16 @@
                 <!-- Tassonomia degli eventi IA-LLM -->
                 <taxonomy xml:id="workflow">
                     <category xml:id="workflow-rimozione">
-                        <catDesc>Scenario controfattuale: rimozione di glossa o citazione
+                        <catDesc>Scenario sperimentale: rimozione di glossa o citazione
                             (-CIT).</catDesc>
                     </category>
                     <category xml:id="workflow-recupero-cancellature">
-                        <catDesc>Scenario controfattuale: ripristino dello stato anteriore a una
+                        <catDesc>Scenario sperimentale: ripristino dello stato anteriore a una
                             revisione d'autrice o di mano esterna (cassatura recuperata o aggiunta
                             rimossa) (+TEXTsub).</catDesc>
                     </category>
                     <category xml:id="workflow-aggiunta">
-                        <catDesc>Scenario controfattuale: integrazione per esteso di una citazione
+                        <catDesc>Scenario sperimentale: integrazione per esteso di una citazione
                             (+CIT).</catDesc>
                     </category>
                     <category xml:id="workflow-validazione">
@@ -2070,12 +2070,31 @@
             "referential chains delta pre/post", "doctrinal_stability":
             ["alta","media","bassa","critica"] }, "audit_trail": { "required_fields": [ "locus_id",
             "operation", "seed", "model", "prompt_hash", "output_hash", "reviewer", "esito", "notes"
-            ], "governance": "expert-in-the-loop" }, "last_update": "2026-09-09" } </xenoData>
+            ], "governance": "expert-in-the-loop" }, "last_update": "2026-12-20" } </xenoData>
         <xenoData type="mets">
             <mets:metsPtr xmlns:mets="http://www.loc.gov/METS/"
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-20" who="#editor" ana="#fase-armonizzazione-terminologica">
+                Terminologia: le varianti e le operazioni della Fase 2 sono dette «sperimentali» in
+                luogo di «controfattuali» nelle descrizioni del teiHeader (projectDesc, encodingDesc,
+                catDesc della tassonomia workflow), nell'apparato delle varianti e nella
+                documentazione; restano invariate le voci del revisionDesc, i log e le note di
+                esecuzione, e il termine «controfattuale» dove designa la stima logica di N. Creato
+                tei/header/mets.xml, il file METS a cui rinviano idno e xenoData, valido rispetto
+                allo schema METS; aggiornato last_update nello xenoData; il rinvio a
+                docs/base-dati_campionamento.md nel teiHeader punta ora all'indirizzo completo su
+                GitHub; corretto il refuso «dimandi» del README. </change>
+            <change when="2026-12-19" who="#editor" ana="#fase-quality-assurance"> Varianti: le
+                dieci operazioni sottrattive e deterministiche dichiarano model=n/a; filtri sui
+                percorsi nei workflow di validazione; tools/impact_index.py aggiornato e nuovo
+                tools/revisionDesc_guard.py (strumento autonomo, non guardia di CI) con prove
+                negative in tests/; riordinata la voce del 2026-07-31 secondo l'ordine cronologico
+                del registro. </change>
+            <change when="2026-12-09" who="#editor" ana="#fase-quality-assurance"> Aggiunta la
+                guardia rubriche_bands_guard.py (bande D1/D3) al workflow Validate Text, in
+                .github/workflows/scripts/. </change>
             <change when="2026-12-07" who="#editor" ana="#fase-quality-assurance"> ODD del
                 modello del testo: aggiunto tei/text/schema/teiText-odd.odd (13 moduli TEI; 20
                 vocabolari chiusi + @cert) e la RelaxNG da esso derivata

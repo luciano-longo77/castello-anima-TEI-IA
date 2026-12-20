@@ -24,8 +24,8 @@
 L'edizione digitale del *Castello dell'anima* è **TEI-driven** e **AI-assisted**. Il testo di
 lettura è una trascrizione interpretativa a **normalizzazione grafica silenziosa**, con apparato
 **solo sostanziale** e annotazione interpretativa multilivello. Su questa base, una **pipeline IA
-controllata** (l'IA *propone*, l'editore *decide*) mette alla prova il testo con esperimenti
-**controfattuali** misurabili. Due principi tengono insieme tutto: **ogni intervento è
+controllata** (l'IA *propone*, l'editore *decide*) mette alla prova il testo con varianti
+**sperimentali** misurabili. Due principi tengono insieme tutto: **ogni intervento è
 tracciabile** e **il testo di lettura non viene mai toccato** dagli esperimenti.
 
 ## 2. Il modello (come è annotato il testo)
@@ -43,10 +43,10 @@ tematiche). Le citazioni latine sono marcate come `<cit>` e censite a parte.
 - il *cosa si normalizza in silenzio e cosa resta* → [`criteri-trascrizione.md`](criteri-trascrizione.md)
 - le *citazioni* e le loro carte → [`anagrafe-citazioni.md`](anagrafe-citazioni.md)
 
-## 3. La pipeline controfattuale (come lavora l'IA)
+## 3. La pipeline sperimentale (come lavora l'IA)
 
 Per misurare quanto un elemento *regge* il testo, la pipeline ne genera una **variante
-controfattuale** e ne osserva l'effetto. Le operazioni consolidate sono tre:
+sperimentale** e ne osserva l'effetto. Le operazioni consolidate sono tre:
 
 - **−CIT** — toglie una citazione/glossa di legittimazione (sottrattiva);
 - **+TEXTsub** — ripristino dello stato anteriore a una revisione, in due sottotipi (*ripristino-cassatura* e *rimozione-aggiunta*) (sottrattiva);
@@ -83,7 +83,7 @@ e *falsificabile* (chiunque può rieseguire e verificare). La verifica autoritat
 (RelaxNG, Schematron, otto guardie, NFC) e l'apparato esterno tiene il testo di lettura **fuori dal
 raggio** dell'esperimento.
 
-> **Limiti.** L'indice e le misure sono strumenti **euristici e comparativi**, non misure assolute: le bande N/A/F sono giudizi editoriali (la CI ne valida la forma, non la correttezza interpretativa), le soglie sono calibrate su un campione ristretto e il pilota controfattuale conta **15 loci**. È uno **studio esplorativo, non inferenziale-statistico**: il campione è ragionato (nodi ad alta esposizione), non rappresentativo dell'intera opera. `D1`/`D3` poggiano su un rater singolo; l'operazione generativa `+CIT` è **tracciabile**, non riproducibile. La forza del metodo è la **trasparenza e falsificabilità** dell'intera pipeline, ispezionabile passo per passo.
+> **Limiti.** L'indice e le misure sono strumenti **euristici e comparativi**, non misure assolute: le bande N/A/F sono giudizi editoriali (la CI ne valida la forma, non la correttezza interpretativa), le soglie sono calibrate su un campione ristretto e il pilota sperimentale conta **15 loci**. È uno **studio esplorativo, non inferenziale-statistico**: il campione è ragionato (nodi ad alta esposizione), non rappresentativo dell'intera opera. `D1`/`D3` poggiano su un rater singolo; l'operazione generativa `+CIT` è **tracciabile**, non riproducibile. La forza del metodo è la **trasparenza e falsificabilità** dell'intera pipeline, ispezionabile passo per passo.
 ---
 
 *Documento di orientamento, versionato col repository. Per la navigazione file-per-file →

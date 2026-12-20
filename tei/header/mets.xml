@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Descrizione METS minima dei file principali del repository castello-anima-TEI-IA.
+     I percorsi sono relativi a questa cartella (tei/header/). -->
+<mets xmlns="http://www.loc.gov/METS/" xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.loc.gov/METS/ https://www.loc.gov/standards/mets/mets.xsd"
+      OBJID="castello-anima-TEI-IA" LABEL="Il Castello dell'anima: modello TEI-IA"
+      TYPE="edizione digitale">
+  <metsHdr CREATEDATE="2026-12-20T00:00:00">
+    <agent ROLE="CREATOR" TYPE="INDIVIDUAL">
+      <name>Luciano Longo</name>
+    </agent>
+  </metsHdr>
+  <fileSec>
+    <fileGrp USE="TEI">
+      <file ID="f-header" MIMETYPE="application/tei+xml">
+        <FLocat LOCTYPE="URL" xlink:href="castello-anima-teiHeader.xml"/>
+      </file>
+      <file ID="f-text" MIMETYPE="application/tei+xml">
+        <FLocat LOCTYPE="URL" xlink:href="../text/castello-anima-teiText.xml"/>
+      </file>
+      <file ID="f-variants" MIMETYPE="application/tei+xml">
+        <FLocat LOCTYPE="URL" xlink:href="../../variants/castello-anima-variants.xml"/>
+      </file>
+    </fileGrp>
+    <fileGrp USE="vocabolario">
+      <file ID="f-vocab" MIMETYPE="text/turtle">
+        <FLocat LOCTYPE="URL" xlink:href="../../vocab/castello-anima-vocab.ttl"/>
+      </file>
+    </fileGrp>
+    <fileGrp USE="schema">
+      <file ID="f-odd-text" MIMETYPE="application/tei+xml">
+        <FLocat LOCTYPE="URL" xlink:href="../text/schema/teiText-odd.odd"/>
+      </file>
+      <file ID="f-rng-text" MIMETYPE="application/xml">
+        <FLocat LOCTYPE="URL" xlink:href="../text/schema/castello-anima-teiText.rng"/>
+      </file>
+    </fileGrp>
+  </fileSec>
+  <structMap TYPE="logica">
+    <div TYPE="edizione" LABEL="Il Castello dell'anima (ms. Palermo, Biblioteca Comunale, 2 Qq E 29)">
+      <div TYPE="intestazione"><fptr FILEID="f-header"/></div>
+      <div TYPE="testo"><fptr FILEID="f-text"/></div>
+      <div TYPE="apparato sperimentale"><fptr FILEID="f-variants"/></div>
+      <div TYPE="vocabolario"><fptr FILEID="f-vocab"/></div>
+      <div TYPE="schema"><fptr FILEID="f-odd-text"/><fptr FILEID="f-rng-text"/></div>
+    </div>
+  </structMap>
+</mets>

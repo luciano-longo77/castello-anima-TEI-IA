@@ -1,6 +1,6 @@
 name: Validate Variants
 
-# Valida l'apparato standoff ESTERNO delle varianti controfattuali IA (Fase 2).
+# Valida l'apparato standoff ESTERNO delle varianti sperimentali IA (Fase 2).
 # variants/castello-anima-variants.xml e' un <TEI> autonomo (nessun xi:include):
 # well-formed + NFC + RelaxNG (TEI All vendorizzato). Non tocca il teiText, che ha la sua CI.
 # In piu' (guardia cross-file): verifica che l'apparato sia SEMANTICAMENTE agganciato al corpus

@@ -10,7 +10,7 @@
 
 # Strumenti a supporto dell'edizione del *Castello dell'anima* 
 Uno script a riga di comando e tre strumenti visuali autonomi (pagine HTML, si aprono nel browser con doppio clic, **nessuna dipendenza esterna**).
-La cartella ospita inoltre gli strumenti della **fase sperimentale** (misure controfattuali) e i **generatori** invocati dalla CI, documentati nella sezione [*Altri strumenti*](#altri-strumenti-pipeline-fase-2-e-generatori) più sotto.
+La cartella ospita inoltre gli strumenti della **fase sperimentale** (misure sperimentali) e i **generatori** invocati dalla CI, documentati nella sezione [*Altri strumenti*](#altri-strumenti-pipeline-fase-2-e-generatori) più sotto.
 Gli strumenti sono **aiuti** all'annotazione: la verifica autoritativa resta la **CI** (guardie E1/E2, co-occorrenza,
 RelaxNG, Schematron, NFC).
 
@@ -116,9 +116,9 @@ seg-b3-c1p8-desiderio;critica;alta
 
 ## Altri strumenti (pipeline Fase 2 e generatori)
 
-Oltre agli aiuti all'indice d'impatto, la cartella contiene gli strumenti della **fase sperimentale** (misure controfattuali) e i **generatori** di artefatti derivati invocati dalla CI.
+Oltre agli aiuti all'indice d'impatto, la cartella contiene gli strumenti della **fase sperimentale** (misure sperimentali) e i **generatori** di artefatti derivati invocati dalla CI.
 
-**Misure della pipeline controfattuale (Fase 2)**
+**Misure della pipeline sperimentale (Fase 2)**
 
 | File | Ruolo |
 |---|---|
