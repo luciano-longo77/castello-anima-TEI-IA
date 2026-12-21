@@ -110,8 +110,8 @@ Sei workflow di GitHub Actions, attivi a ogni push/PR (e avviabili a mano):
 - **Validate Taxonomy** — sulla tassonomia: buona formazione, RelaxNG + Schematron dedicati, validazione degli esempi, e guardia **E1** (le tassonomie interpretative in `tassonomia-gh.xml` coincidono con la copia nel `classDecl` della testata).
 - **Validate Variants** — sull'apparato standoff **esterno** degli esiti sperimentali IA (`variants/*.xml`): buona formazione, guardia **NFC**, RelaxNG (TEI All) e guardia **cross-file** (ogni variante aggancia un `seg` del testo e la sua riga di `logs/runs.tsv`). Tiene valido l'apparato sperimentale senza toccare il teiText (che ha la sua *Validate Text*).
 - **Vocab SKOS** — sul vocabolario: rigenera il `.ttl` dalla tassonomia e verifica **sync** (il file committato è byte-identico alla rigenerazione) e **round-trip** (ogni token `@ana` e ogni banda del teiText risolve a un `skos:Concept`).
-- **Genera data-dictionary** — esegue `tools/gen_data_dictionary.py` e ricommitta `docs/data-dictionary.md` se cambiato.
-- **Genera interventi-editoriali** — esegue `tools/estrattore_interventi.py` e ricommitta `docs/interventi-editoriali.md` se cambiato.
+- **Genera data-dictionary** — esegue `tools/gen_data_dictionary.py` e fallisce se `docs/data-dictionary.md` versionato non corrisponde alla rigenerazione (sola lettura: il file si rigenera in locale e si committa nella pull request).
+- **Genera interventi-editoriali** — esegue `tools/estrattore_interventi.py` e fallisce se `docs/interventi-editoriali.md` versionato non corrisponde alla rigenerazione (sola lettura, come sopra).
 
 Le **guardie Python** sono **18**: i 15 script di `.github/workflows/scripts/` (13 eseguiti da *Validate Text*, uno da *Validate Variants*, uno da *Vocab SKOS*) e i 3 controlli scritti dentro `main.yml` da *Validate Taxonomy* (validazione della tassonomia, validazione degli esempi, guardia **E1**). Ogni script è contato una volta, anche quando più workflow lo eseguono. Il numero è dichiarato solo qui: gli altri documenti rinviano a questo paragrafo, e `tools/conteggi_guard.py` lo verifica sui file.
 

@@ -1,9 +1,9 @@
 name: Genera data-dictionary
 
-# Rigenera docs/data-dictionary.md da tei/taxonomy/tassonomia-gh.xml.
-# Si attiva da solo quando cambia la tassonomia (o lo script/generatore), e
-# a mano dal pulsante "Run workflow". Se il dizionario risulta cambiato, lo
-# committa automaticamente sul branch.
+# Rigenera docs/data-dictionary.md da tei/taxonomy/tassonomia-gh.xml e fallisce se il risultato
+# differisce dal file versionato. Il workflow è di sola lettura (contents: read):
+# non committa e non fa push. Il documento si rigenera in locale e si committa
+# con la pull request che modificalla tassonomia, il generatore o questo workflow.
 
 on:
   push:
@@ -12,10 +12,16 @@ on:
       - "tei/taxonomy/tassonomia-gh.xml"
       - "tools/gen_data_dictionary.py"
       - ".github/workflows/gen-data-dictionary.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tei/taxonomy/tassonomia-gh.xml"
+      - "tools/gen_data_dictionary.py"
+      - ".github/workflows/gen-data-dictionary.yml"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   generate:
@@ -28,16 +34,12 @@ jobs:
       - run: pip install -r requirements-ci.txt
       - name: Rigenera il data-dictionary dalla tassonomia
         run: python3 tools/gen_data_dictionary.py
-      - name: Committa se il dizionario è cambiato
+      - name: Verifica che il file versionato sia aggiornato
         run: |
           if git diff --quiet -- docs/data-dictionary.md; then
-            echo "data-dictionary.md già allineato alla tassonomia: nessuna modifica."
+            echo "data-dictionary.md allineato alla tassonomia."
           else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add docs/data-dictionary.md
-            git commit -m "docs: rigenera data-dictionary dalla tassonomia"
-            git pull --rebase --autostash
-            git push
-            echo "data-dictionary.md rigenerato e committato."
+            git diff --stat -- docs/data-dictionary.md
+            echo "::error file=docs/data-dictionary.md::data-dictionary.md non corrisponde alla tassonomia. Rigeneralo in locale con 'python3 tools/gen_data_dictionary.py' e committalo nella pull request."
+            exit 1
           fi

@@ -20,8 +20,8 @@ semantiche (Schematron), infine le **guardie** Python che impongono le invariant
 | `main.yml` | **Validate Taxonomy** | modifiche a `tei/taxonomy/**`, `tei/header/**` | la tassonomia è valida e la sua copia nell'header non diverge |
 | `validate-variants.yml` | **Validate Variants** | modifiche a `variants/*.xml`, `schema/tei_all.rng`, al workflow | l'apparato standoff esterno delle varianti IA è ben formato, NFC e valido TEI |
 | `vocab-skos.yml` | **Vocab SKOS** | modifiche alla tassonomia, al generatore SKOS o al vocabolario | il `.ttl` è sincronizzato con la tassonomia e ogni `@ana`/banda risolve a un `skos:Concept` |
-| `gen-data-dictionary.yml` | **Genera data-dictionary** | modifiche a `tei/taxonomy/tassonomia-gh.xml`, al generatore o al workflow; oppure a mano | rigenera e ricommitta `docs/data-dictionary.md` dalla tassonomia |
-| `gen-interventi-editoriali.yml` | **Genera interventi-editoriali** | modifiche a `tei/text/castello-anima-teiText.xml`, all'estrattore o al workflow; oppure a mano | rigenera e ricommitta `docs/interventi-editoriali.md` dal teiText |
+| `gen-data-dictionary.yml` | **Genera data-dictionary** | modifiche a `tei/taxonomy/tassonomia-gh.xml`, al generatore o al workflow; a ogni `push`/`pull_request`; oppure a mano | rigenera `docs/data-dictionary.md` dalla tassonomia e fallisce se differisce dal file versionato |
+| `gen-interventi-editoriali.yml` | **Genera interventi-editoriali** | modifiche a `tei/text/castello-anima-teiText.xml`, all'estrattore o al workflow; a ogni `push`/`pull_request`; oppure a mano | rigenera `docs/interventi-editoriali.md` dal teiText e fallisce se differisce dal file versionato |
 
 Tutti e sei accettano l'avvio manuale dalla scheda **Actions** (`workflow_dispatch`).
 
@@ -55,10 +55,10 @@ Sull'apparato standoff **esterno** delle varianti sperimentali IA (`variants/*.x
 Sul vocabolario SKOS: rigenera il `.ttl` dalla tassonomia con `tools/gen_skos.py` e verifica **sync** (il file committato è byte-identico alla rigenerazione) e **round-trip** (ogni token `@ana` e ogni banda del teiText risolve a un `skos:Concept`), tramite la guardia `.github/workflows/scripts/skos_guard.py`.
 
 ### `gen-data-dictionary.yml` — Genera data-dictionary
-Esegue `tools/gen_data_dictionary.py` e, se `docs/data-dictionary.md` è cambiato, lo **committa da solo** (con `git pull --rebase` prima del push per evitare collisioni). Richiede *Read and write permissions* per le Actions.
+Esegue `tools/gen_data_dictionary.py` e confronta il risultato con `docs/data-dictionary.md` versionato: se differiscono, **fallisce** e chiede di rigenerare il file in locale (`python3 tools/gen_data_dictionary.py`) e di committarlo nella pull request. È di sola lettura (`permissions: contents: read`): non committa e non fa push, perché le modifiche entrano solo con una pull request.
 
 ### `gen-interventi-editoriali.yml` — Genera interventi-editoriali
-Esegue `tools/estrattore_interventi.py` e, se `docs/interventi-editoriali.md` è cambiato, lo **committa da solo** (stesso schema del data-dictionary). Rigenera il rendiconto degli interventi editoriali (apparato sostanziale/genetico e integrazioni) direttamente dal teiText. Richiede *Read and write permissions* per le Actions.
+Esegue `tools/estrattore_interventi.py`, che rigenera dal teiText il rendiconto degli interventi editoriali (apparato sostanziale/genetico e integrazioni), e lo confronta con `docs/interventi-editoriali.md` versionato: se differiscono, **fallisce** e chiede di rigenerare il file in locale (`python3 tools/estrattore_interventi.py`) e di committarlo nella pull request. Di sola lettura come il data-dictionary (`contents: read`): non committa e non fa push.
 
 ## Le guardie (`scripts/`)
 

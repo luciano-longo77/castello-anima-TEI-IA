@@ -2076,6 +2076,19 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-21" who="#editor" ana="#fase-quality-assurance"> Workflow
+                gen-data-dictionary.yml e gen-interventi-editoriali.yml resi di sola lettura
+                (contents: read): rigenerano docs/data-dictionary.md e docs/interventi-editoriali.md,
+                girano anche sulle pull request e falliscono se il risultato differisce dal file
+                versionato, con un messaggio che chiede di rigenerarlo in locale e committarlo. Non
+                committano e non fanno push. README della CI e README principale aggiornati.
+            </change>
+            <change when="2026-12-21" who="#editor" ana="#fase-quality-assurance"> Fig. 1, tooltip
+                del nodo #risk-ambiguita: i marcatori seriali passano da 142 / 73 a 144 / 54, con il
+                criterio di tools/conteggi_guard.py dichiarato: testo di lettura senza rdg e del;
+                cioè in tutte le grafie; s'intende solo nella forma s'intende, affermativa o negata
+                (9 «non s'intende»), escluse le altre forme del verbo.
+            </change>
             <change when="2026-12-21" who="#editor" ana="#fase-quality-assurance"> Riscontro
                 sull'autografo (Libro III, cap. VII §7, c. 173v, seg-b3-c7p7-sicurta-sposo): Gal 2,20 è
                 citato a memoria e l'autografo legge «Nico ego sed non ego, nimis vero in me

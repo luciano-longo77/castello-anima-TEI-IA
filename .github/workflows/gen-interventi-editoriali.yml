@@ -1,9 +1,9 @@
 name: Genera interventi-editoriali
 
-# Rigenera docs/interventi-editoriali.md da tei/text/castello-anima-teiText.xml.
-# Si attiva da solo quando cambia il teiText (o lo script/generatore), e a mano
-# dal pulsante "Run workflow". Se il rendiconto risulta cambiato, lo committa
-# automaticamente sul branch.
+# Rigenera docs/interventi-editoriali.md da tei/text/castello-anima-teiText.xml e fallisce se il risultato
+# differisce dal file versionato. Il workflow è di sola lettura (contents: read):
+# non committa e non fa push. Il documento si rigenera in locale e si committa
+# con la pull request che modifical teiText, l'estrattore o questo workflow.
 
 on:
   push:
@@ -12,10 +12,16 @@ on:
       - "tei/text/castello-anima-teiText.xml"
       - "tools/estrattore_interventi.py"
       - ".github/workflows/gen-interventi-editoriali.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "tei/text/castello-anima-teiText.xml"
+      - "tools/estrattore_interventi.py"
+      - ".github/workflows/gen-interventi-editoriali.yml"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   generate:
@@ -28,16 +34,12 @@ jobs:
       - run: pip install -r requirements-ci.txt
       - name: Rigenera il rendiconto degli interventi editoriali
         run: python3 tools/estrattore_interventi.py
-      - name: Committa se il rendiconto è cambiato
+      - name: Verifica che il file versionato sia aggiornato
         run: |
           if git diff --quiet -- docs/interventi-editoriali.md; then
-            echo "interventi-editoriali.md già allineato al teiText: nessuna modifica."
+            echo "interventi-editoriali.md allineato al teiText."
           else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add docs/interventi-editoriali.md
-            git commit -m "docs: rigenera rendiconto interventi editoriali dal teiText"
-            git pull --rebase --autostash
-            git push
-            echo "interventi-editoriali.md rigenerato e committato."
+            git diff --stat -- docs/interventi-editoriali.md
+            echo "::error file=docs/interventi-editoriali.md::interventi-editoriali.md non corrisponde al teiText. Rigeneralo in locale con 'python3 tools/estrattore_interventi.py' e committalo nella pull request."
+            exit 1
           fi
