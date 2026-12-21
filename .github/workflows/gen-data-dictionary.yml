@@ -3,7 +3,7 @@ name: Genera data-dictionary
 # Rigenera docs/data-dictionary.md da tei/taxonomy/tassonomia-gh.xml e fallisce se il risultato
 # differisce dal file versionato. Il workflow è di sola lettura (contents: read):
 # non committa e non fa push. Il documento si rigenera in locale e si committa
-# con la pull request che modificalla tassonomia, il generatore o questo workflow.
+# con la pull request che modifica la tassonomia, il generatore o questo workflow.
 
 on:
   push:
