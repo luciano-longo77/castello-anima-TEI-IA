@@ -43,3 +43,12 @@ def test_fallisce_se_variants_e_runs_divergono(tmp_path):
     p.write_text(s.replace("output_hash=933432a8eb51", "output_hash=933432a8eb52", 1), encoding="utf-8", newline="")
     code, out = run(repo)
     assert code == 1 and "in runs.tsv" in out, out[-2000:]
+
+
+def test_testo_esclude_note_editoriali():
+    import importlib.util
+    from lxml import etree
+    spec = importlib.util.spec_from_file_location("voh", TOOL)
+    voh = importlib.util.module_from_spec(spec); spec.loader.exec_module(voh)
+    seg = etree.fromstring('<seg xmlns="http://www.tei-c.org/ns/1.0">a <cit>b</cit><note type="editorial">X</note>. c<!-- k --> d</seg>')
+    assert voh.testo(seg) == "a b. c d"

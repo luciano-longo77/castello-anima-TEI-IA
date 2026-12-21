@@ -272,7 +272,7 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 
 **III.34** — trasformazione totale / matrimonio spirituale. Citazioni utili per i grafi:
 
-- *Ego sed non ego, vivit vero in me Christus* (Gal 2,20; c. 173v) → formula di trasformazione.
+- *Ego sed non ego, vivit vero in me Christus* (autografo, c. 173v: «Nico ego sed non ego, nimis vero in me Christus») (Gal 2,20; c. 173v) → formula di trasformazione.
 - *Amor meus crucifissus est, et ego cum illo* (S. Ignazio, *Ad Romanos* 7) → intertesto patristico; **attestata a III.24** (c. 219v), non a III.34.
 - *Cupio dissolvi, et esse cum Christo* (Phil 1,23; cc. 196r, 198v, 222r, 232v, 233r, 260r, 260v) → desiderio di unione perfetta.
 
@@ -307,7 +307,7 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 #### 3.4.3 Epistole paoline
 - *Cupio dissolvi et esse cum Christo* — Phil 1,23 (cc. 196r, 198v, 222r, 232v, 233r, 260r, 260v)
 - *Christus factus est pro nobis obediens* — Phil 2,8 (c. 14r)
-- *Ego sed non ego, vivit vero in me Christus* — Gal 2,20 (c. 173v)
+- *Ego sed non ego, vivit vero in me Christus* (autografo, c. 173v: «Nico ego sed non ego, nimis vero in me Christus») — Gal 2,20 (c. 173v)
 - *Soli Deo sit honor et gloria* (Regi autem saeculorum…) — 1 Tim 1,17 (cc. 253r, 263r)
 - *Dominus autem dirigat corda* — 2 Ts 3,5 (cc. 255v, 256r)
 
@@ -491,7 +491,7 @@ Il testo fa ampio uso della formula *non parlo senza l'esperienza* in contesti c
 | Prov 8,31 | *Deliciae meae esse cum filiis hominum* | 239r | Quiete infusa |
 | Phil 1,23 | *Cupio dissolvi et esse cum Christo* | 196r, 198v, 222r, 232v, 233r, 260r, 260v | Unione perfetta |
 | Phil 2,8 | *Christus factus est pro nobis obediens* | 14r | Pivot cristologico (I.6) |
-| Gal 2,20 | *Ego sed non ego, vivit vero in me Christus* | 173v | Trasformazione |
+| Gal 2,20 | *Ego sed non ego, vivit vero in me Christus* (autografo, c. 173v: «Nico ego sed non ego, nimis vero in me Christus») | 173v | Trasformazione |
 | 1 Tim 1,17 | *Soli Deo sit honor et gloria* (Regi autem saeculorum…) | 253r, 263r | Sigillo conclusivo |
 | 2 Ts 3,5 | *Dominus autem dirigat corda* | 255v, 256r | Anti-quietista; discernimento |
 | Ps 135,4 | *Qui facit mirabilia magna solus* | 164v, 173r, 175v | Lode / legittimazione |

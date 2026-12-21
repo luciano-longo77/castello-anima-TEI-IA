@@ -2076,6 +2076,18 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-21" who="#editor" ana="#fase-quality-assurance"> Riscontro
+                sull'autografo (Libro III, cap. VII §7, c. 173v, seg-b3-c7p7-sicurta-sposo): Gal 2,20 è
+                citato a memoria e l'autografo legge «Nico ego sed non ego, nimis vero in me
+                Christus». Tolto l'rs type="divinita" da «San Paolo Nico»: «San Paolo» resta testo
+                semplice e «Nico» entra nella quote. La lezione d'autrice nimis, variante
+                sostanziale, non si normalizza; una note type="editorial" dopo la cit riporta la
+                lezione della Vulgata, «Vivo autem, iam non ego: vivit vero in me Christus». Nel file
+                delle varianti i cinque app +CIT che inseriscono Gal 2,20 (c8p24, c5p16, c7p4, c7p10,
+                c4p6) hanno lo stesso output_hash 84646dca22a9: il rdg copia la forma allora codificata
+                a c7p7 e ne riporta l'errore. I rdg restano come sono, perché sono l'output registrato
+                dell'esperimento; la nota è in variants/README.md.
+            </change>
             <change when="2026-12-20" who="#editor" ana="#fase-quality-assurance"> Pagina
                 docs/architettura.md con i diagrammi dell'architettura del repository: la mappa
                 delle cartelle, le quattro parti, fonti e controlli, derivati, sperimentazione con

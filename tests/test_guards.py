@@ -241,8 +241,8 @@ def test_conteggi_guardia_in_piu(repo):
 
 
 def test_revisiondesc_conteggio(repo):
-    mutate(repo, HGUIDA, "**112 `<change>`**", "**113 `<change>`**")
-    fails_with(RD, repo, "[5]", "113")
+    mutate(repo, HGUIDA, "**113 `<change>`**", "**114 `<change>`**")
+    fails_with(RD, repo, "[5]", "114")
 
 
 def test_xml_model_inesistente(repo):

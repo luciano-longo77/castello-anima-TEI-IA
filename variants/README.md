@@ -54,3 +54,16 @@ Ogni variante approvata è:
 Così la variante non è un file scollegato: **entra nella tradizione critica** del testo come
 apparato (un `<rdg>` in `<app>`, come una variante d'autore), ma **standoff** — ancorata al
 `<seg>` per `@loc` — ed è **rigenerabile** dal seed (per le sottrattive) o **certificata** dall'`output_hash` (per il +CIT generativo, che non ha un seed effettivo).
+
+## Nota del 21/12/2026: i +CIT di Gal 2,20
+Cinque `app` +CIT inseriscono Gal 2,20 (`seg-b3-c8p24-divenuta-altrodio`,
+`seg-b3-c5p16-altro-dio-participatione`, `seg-b3-c7p4-precisazione-participatione`,
+`seg-b3-c7p10-precisazione-divinizzazione-gratia`, `seg-b3-c4p6-nuova-vita`) e registrano tutte lo
+stesso `output_hash` (`84646dca22a9`): il `rdg` è la copia della forma allora codificata a c7p7
+(`seg-b3-c7p7-sicurta-sposo`), non cinque generazioni distinte. Quella forma conteneva un errore di
+codifica, corretto nel teiText il 21/12/2026 su riscontro dell'autografo (c. 173v). Il `rdg` legge
+«san Paolo Nico» + `<quote>`«Ego sed non ego, vivit vero in me Christus»; l'autografo legge «Nico
+ego sed non ego, nimis vero in me Christus», con «Nico» dentro la citazione e la lezione d'autrice
+*nimis*, perché Teresa cita a memoria (Vulgata: «Vivo autem, iam non ego: vivit vero in me
+Christus»). I cinque `rdg` **non si correggono**: sono l'output registrato dell'esperimento, e
+`output_hash` è calcolato su di essi.

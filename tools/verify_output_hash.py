@@ -59,10 +59,13 @@ def forme(s):
 
 
 def testo(el):
-    """Testo di un elemento senza tag e senza commenti."""
+    """Testo di un elemento senza tag, senza commenti e senza note editoriali (la lezione della fonte non e' testo d'autrice)."""
     out = []
     def walk(e):
         if not isinstance(e.tag, str):          # commento o istruzione: solo la coda
+            if e.tail: out.append(e.tail)
+            return
+        if e.tag == "{%s}note" % TEI and e.get("type") == "editorial":   # solo la coda
             if e.tail: out.append(e.tail)
             return
         if e.text: out.append(e.text)
