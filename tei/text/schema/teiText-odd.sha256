@@ -1,0 +1,13 @@
+# Sincronia ODD -> RNG (verificata in CI da .github/workflows/scripts/odd_rng_sync_guard.py)
+#
+# La RNG `castello-anima-teiText.rng` e' GENERATA dall'ODD `teiText-odd.odd` con i
+# fogli di stile TEI. Non si edita a mano: si rigenera dall'ODD.
+#   TEI Edition: P5 Version 4.12.0  (ODD source 2026-12-05T17:21:49Z)
+#
+# Quando l'ODD cambia:
+#   1. rigenera castello-anima-teiText.rng dall'ODD con i fogli di stile TEI (P5 4.12.0);
+#   2. aggiorna l'impronta qui sotto con:  sha256sum teiText-odd.odd
+# Finche' l'impronta non coincide con l'ODD attuale, la guardia (e la CI) falliscono.
+#
+# Formato: una riga `sha256sum` (impronta + due spazi + nome file relativo a questa cartella).
+49d7b204a10276321319354cb95136666742ffc137d551db777cd9c34829b9d9  teiText-odd.odd

@@ -2076,6 +2076,17 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-22" who="#editor" ana="#fase-quality-assurance"> Chiusura del
+                rilievo di audit sulla sincronia ODD-&gt;RNG: nuova guardia di CI
+                .github/workflows/scripts/odd_rng_sync_guard.py e file di impronta
+                tei/text/schema/teiText-odd.sha256. La guardia fallisce se l'ODD cambia senza
+                rigenerare castello-anima-teiText.rng e aggiornare l'impronta SHA-256, e verifica
+                che ogni valList chiusa e ogni moduleRef dell'ODD trovino corrispondenza nella RNG
+                (TEI P5 4.12.0); aggiunta ai filtri e agli step di validate-text.yml, con prove
+                negative in tests/. Conteggio delle guardie aggiornato a 19 (16 script in
+                .github/workflows/scripts/ + 3 controlli inline in main.yml) in README e in
+                tools/conteggi_guard.py.
+            </change>
             <change when="2026-12-21" who="#editor" ana="#fase-quality-assurance"> Workflow
                 gen-data-dictionary.yml e gen-interventi-editoriali.yml resi di sola lettura
                 (contents: read): rigenerano docs/data-dictionary.md e docs/interventi-editoriali.md,

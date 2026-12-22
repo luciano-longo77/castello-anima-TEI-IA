@@ -26,7 +26,7 @@ sensitivity.py), da lanciare a mano o in un check di release. NON e' una «nona
 guardia» di validate-text.yml. Se un giorno lo si vuole in CI, va aggiunto come
 STEP di un workflow gia' esistente (categoria a se', come NFC / RelaxNG /
 Schematron) - MAI come nuovo workflow o nuova guardia, per non intaccare il
-conteggio «18 guardie / 6 workflow» dichiarato nel README e nel paper, che questa
+conteggio «19 guardie / 6 workflow» dichiarato nel README e nel paper, che questa
 stessa guardia verifica (script in .github/workflows/scripts/ + controlli in main.yml).
 
 Fallisce (exit 1) elencando ogni numero divergente (atteso vs osservato).
@@ -53,9 +53,9 @@ EXPECTED = {
     "span_rhetorical":    409,   # figure retoriche (standOff rhetorical-figures)
     "span_semantic":     1011,   # fuochi semantici (standOff semantic-focus)
 }
-# guardie Python (README principale, §/.github/workflows): 15 script + 3 controlli inline
+# guardie Python (README principale, §/.github/workflows): 16 script + 3 controlli inline
 # in main.yml (validate_taxonomy, validate_esempi, e1_guard); 6 file di workflow.
-EXPECTED_GUARDS = {"script": 15, "inline_main": 3, "totale": 18, "workflow": 6}
+EXPECTED_GUARDS = {"script": 16, "inline_main": 3, "totale": 19, "workflow": 6}
 
 # catene per libro (Libro I / II / III), desunte dal prefisso seg-b<L> dei membri
 EXPECTED_CHAINS_BY_BOOK = {"1": 40, "2": 46, "3": 113}

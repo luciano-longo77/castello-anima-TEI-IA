@@ -42,6 +42,7 @@ Sul file `tei/text/castello-anima-teiText.xml`, in sequenza (prima dei controlli
 13. **Guardia valori d'attributo** — gli attributi a vocabolario chiuso usano solo i valori della tabella §2.1 della guida.
 14. **Guardia fig/area** — ogni `#fig-*` e `#area-*` risolve all'`interp` del proprio strato standoff.
 15. **Schematron** (`schema/impactindex.sch`) — R1 vocabolario bande, R2 ancore + formula, R3 classe ↔ I.
+16. **Guardia sincronia ODD↔RNG** (`odd_rng_sync_guard.py`) — l'impronta SHA-256 di `tei/text/schema/teiText-odd.odd` coincide con quella dichiarata in `teiText-odd.sha256`, e ogni `valList` chiusa e ogni `moduleRef` dell'ODD trovano corrispondenza in `castello-anima-teiText.rng`. Impedisce che l'ODD e la RNG derivata divergano senza rigenerazione (la RNG non si rigenera in CI: manca il toolchain TEI).
 
 ### `main.yml` — Validate Taxonomy
 Due job:

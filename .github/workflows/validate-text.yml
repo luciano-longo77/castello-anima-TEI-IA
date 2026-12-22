@@ -16,6 +16,9 @@ on:
       - "requirements-ci.txt"
       - ".github/workflows/validate-text.yml"
       - ".github/workflows/scripts/**"
+      - "tei/text/schema/teiText-odd.odd"
+      - "tei/text/schema/castello-anima-teiText.rng"
+      - "tei/text/schema/teiText-odd.sha256"
   pull_request:
     branches: [main]
     paths:
@@ -31,6 +34,9 @@ on:
       - "requirements-ci.txt"
       - ".github/workflows/validate-text.yml"
       - ".github/workflows/scripts/**"
+      - "tei/text/schema/teiText-odd.odd"
+      - "tei/text/schema/castello-anima-teiText.rng"
+      - "tei/text/schema/teiText-odd.sha256"
   workflow_dispatch:
 
 env:
@@ -85,6 +91,8 @@ jobs:
         run: jing "$RNG" resolved.xml
       - name: Validazione RelaxNG derivata dall'ODD del modello
         run: jing tei/text/schema/castello-anima-teiText.rng resolved.xml
+      - name: Guardia sincronia ODD<->RNG (impronta SHA-256 + corrispondenza strutturale)
+        run: python3 .github/workflows/scripts/odd_rng_sync_guard.py
       - name: Guardia E2 (@ana -> tassonomia)
         run: python3 .github/workflows/scripts/e2_guard.py "$TEXT" "$TAX"
       - name: Guardia co-occorrenza (@ana)

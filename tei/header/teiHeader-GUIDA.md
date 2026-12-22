@@ -50,7 +50,7 @@ Per capire *dov'è* e *com'è codificato* un passo, si usa la guida del testo ([
  │     ├── <langUsage> · <textClass>
  │     └── <particDesc>              ← <listPerson> / <listOrg>: agenti e riferimenti
  ├── <xenoData> ×2                  ← ★ protocollo IA (JSON) + puntatore METS
- └── <revisionDesc>                 ← ★ 115 <change>: il diario editoriale datato
+ └── <revisionDesc>                 ← ★ 116 <change>: il diario editoriale datato
 ```
 
 I tre nodi contrassegnati con ★ — `classDecl`, `xenoData`, `revisionDesc` — sono quelli che il `teiText` richiama continuamente: le categorie di `@ana`, il protocollo di simulazione IA e la cronologia delle fasi/operazioni.
@@ -157,7 +157,7 @@ Il secondo `<xenoData type="mets">` contiene il puntatore METS (`mets.xml`). Il 
 
 ## 8. Il diario editoriale (revisionDesc)
 
-Il `revisionDesc` raccoglie **115 `<change>`** datati e attribuiti. Ogni voce ha:
+Il `revisionDesc` raccoglie **116 `<change>`** datati e attribuiti. Ogni voce ha:
 
 - `@when` — la data;
 - `@who` — l'agente (`#editor`, `#QA`, `#AI_controllata`);

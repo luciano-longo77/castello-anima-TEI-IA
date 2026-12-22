@@ -16,6 +16,7 @@ RUBRICHE = "docs/rubriche-D1-D3.md"
 TSV = "logs/D1-D3.tsv"
 VARIANTS = "variants/castello-anima-variants.xml"
 HGUIDA = "tei/header/teiHeader-GUIDA.md"
+ODD = "tei/text/schema/teiText-odd.odd"
 
 GUARDS = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / SCRIPTS).glob("*_guard.py")) + [
     "tools/conteggi_guard.py", "tools/revisionDesc_guard.py"]
@@ -73,6 +74,7 @@ NEGATIVE = {
     f"{SCRIPTS}/note_type_guard.py": (TEXT, '<note type="material" resp="#editor">',
                                       '<note type="materiale" resp="#editor">'),
     f"{SCRIPTS}/odd_consistency_guard.py": (GUIDA, "`expunged` · `crossed` |", "`expunged` |"),
+    f"{SCRIPTS}/odd_rng_sync_guard.py": (ODD, '<moduleRef key="corpus"/>', '<moduleRef key="corpus"></moduleRef>'),
     f"{SCRIPTS}/regole_fissate_guard.py": (TEXT, '<retrace hand="#ink_1" cert="medium">',
                                            '<retrace hand="#ink_3-dark" cert="medium">'),
     f"{SCRIPTS}/rubriche_bands_guard.py": (TSV, "media\tmedia\t+0.00", "media\tmedia\t+0.25"),
@@ -237,14 +239,29 @@ def test_conteggi_guardia_in_piu(repo):
     for y in (ROOT / ".github/workflows").glob("*.yml"):
         shutil.copy(y, repo / ".github/workflows" / y.name)
     (repo / SCRIPTS / "nuova_guard.py").write_text("", encoding="utf-8")
-    fails_with(CONT, repo, "guardie script: atteso 15, osservato 16", "guardie totale: atteso 18, osservato 19")
+    fails_with(CONT, repo, "guardie script: atteso 16, osservato 17", "guardie totale: atteso 19, osservato 20")
 
 
 def test_revisiondesc_conteggio(repo):
-    mutate(repo, HGUIDA, "**115 `<change>`**", "**116 `<change>`**")
-    fails_with(RD, repo, "[5]", "116")
+    mutate(repo, HGUIDA, "**116 `<change>`**", "**117 `<change>`**")
+    fails_with(RD, repo, "[5]", "117")
 
 
 def test_xml_model_inesistente(repo):
     mutate(repo, VARIANTS, 'href="../schema/tei_all.rng"', 'href="../schema/assente.rng"')
     fails_with(RD, repo, "[6]", "assente.rng")
+
+
+ODD_RNG = f"{SCRIPTS}/odd_rng_sync_guard.py"
+
+
+def test_odd_rng_sync_impronta(repo):
+    # l'ODD cambia (byte diversi) ma l'impronta no -> la guardia deve fermare e chiedere di rigenerare
+    mutate(repo, ODD, '<moduleRef key="corpus"/>', '<moduleRef key="corpus"></moduleRef>')
+    fails_with(ODD_RNG, repo, "l'ODD e' cambiato", "rigenera")
+
+
+def test_odd_rng_sync_valore_assente_in_rng(repo):
+    # una valList chiusa dell'ODD senza riscontro nella RNG derivata -> drift strutturale
+    mutate(repo, "tei/text/schema/castello-anima-teiText.rng", "<value>glossa</value>", "")
+    fails_with(ODD_RNG, repo, "valList chiuse", "glossa")

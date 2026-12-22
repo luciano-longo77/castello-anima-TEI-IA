@@ -113,7 +113,7 @@ Sei workflow di GitHub Actions, attivi a ogni push/PR (e avviabili a mano):
 - **Genera data-dictionary** — esegue `tools/gen_data_dictionary.py` e fallisce se `docs/data-dictionary.md` versionato non corrisponde alla rigenerazione (sola lettura: il file si rigenera in locale e si committa nella pull request).
 - **Genera interventi-editoriali** — esegue `tools/estrattore_interventi.py` e fallisce se `docs/interventi-editoriali.md` versionato non corrisponde alla rigenerazione (sola lettura, come sopra).
 
-Le **guardie Python** sono **18**: i 15 script di `.github/workflows/scripts/` (13 eseguiti da *Validate Text*, uno da *Validate Variants*, uno da *Vocab SKOS*) e i 3 controlli scritti dentro `main.yml` da *Validate Taxonomy* (validazione della tassonomia, validazione degli esempi, guardia **E1**). Ogni script è contato una volta, anche quando più workflow lo eseguono. Il numero è dichiarato solo qui: gli altri documenti rinviano a questo paragrafo, e `tools/conteggi_guard.py` lo verifica sui file.
+Le **guardie Python** sono **19**: i 16 script di `.github/workflows/scripts/` (14 eseguiti da *Validate Text*, uno da *Validate Variants*, uno da *Vocab SKOS*) e i 3 controlli scritti dentro `main.yml` da *Validate Taxonomy* (validazione della tassonomia, validazione degli esempi, guardia **E1**). Ogni script è contato una volta, anche quando più workflow lo eseguono. Il numero è dichiarato solo qui: gli altri documenti rinviano a questo paragrafo, e `tools/conteggi_guard.py` lo verifica sui file.
 
 ➡️ [Leggi il README della CI](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/.github/workflows/README.md)
 
