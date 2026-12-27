@@ -2076,6 +2076,13 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-27" who="#editor" ana="#fase-quality-assurance"> logs/README.md,
+                campo model di runs.tsv: corretta l'affermazione secondo cui le operazioni
+                sottrattive (-CIT, +TEXTsub) non usano un modello. Il modello le esegue con
+                un'istruzione fissa e l'esito è deterministico (protocollo IA, Task F); per
+                convenzione il campo riporta n/a, mentre per +CIT riporta modello e versione. Il
+                registro runs.tsv resta invariato.
+            </change>
             <change when="2026-12-22" who="#editor" ana="#fase-quality-assurance"> Chiusura del
                 rilievo di audit sulla sincronia ODD-&gt;RNG: nuova guardia di CI
                 .github/workflows/scripts/odd_rng_sync_guard.py e file di impronta
