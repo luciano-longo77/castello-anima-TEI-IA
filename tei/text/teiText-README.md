@@ -14,7 +14,7 @@
 - [1. Definizione e perimetro del file](#1-definizione-e-perimetro-del-file)
 - [2. Architettura del testo](#2-architettura-del-testo)
 - [3. I piani della codifica](#3-i-piani-della-codifica)
-- [4. I quattro strati `standOff`](#4-i-quattro-strati-standoff)
+- [4. I quattro strati `<standOff>`](#4-i-quattro-strati-standoff)
 - [5. Convenzioni degli `xml:id`](#5-convenzioni-degli-xmlid)
 - [6. Validazione e qualità del dato](#6-validazione-e-qualità-del-dato)
 - [7. Citazione](#7-citazione)
@@ -47,13 +47,13 @@ Il testo è dato nella forma **interpretativa** costituita, a **normalizzazione 
 | piano | elementi | note |
 |---|---|---|
 | **Normalizzazione grafica** | *(nessun elemento inline)* | applicata **silenziosamente** e dichiarata una volta per tutte; nel testo di lettura non compaiono `choice`/`orig`/`reg`, `sic`/`corr`, `abbr`/`expan` (**0 `choice`**) |
-| **Apparato sostanziale** | `<app>`/`<lem>`/`<rdg>` | **149 `app`**; `lem` = ultima volontà (`@wit="#txt-c"`), `rdg` = stato genetico (`@wit="#txt-b0"`). Le varianti d'autrice — aggiunte, cassature, sostituzioni — vivono **solo dentro l'apparato**: 96 `del` · 70 `add` · 16 `subst` entro `app`/`rdg` (più 1 `add` marginale di mano esterna, `#ink_4-external`) |
+| **Apparato sostanziale** | `<app>`/`<lem>`/`<rdg>` | **149 `app`**; `lem` = ultima volontà (`@wit="#txt-c"`), `rdg` = stato genetico (`@wit="#txt-b0"`). Le varianti d'autrice — aggiunte, cassature, sostituzioni — vivono **solo dentro l'apparato**: 96 `del` · 70 `add` (48 nel `lem`, 22 nel `rdg`) · 16 `subst` entro `app` (più 1 `add` marginale di mano esterna, `#ink_4-external`) |
 | **Ritracciature** | `<retrace>` | **51 `retrace` tutti `#ink_1`** (ritracciatura bruna T0→T1); lo strato scuro tardivo prudenziale è `<add hand="#ink_3-dark">` (T3) |
 | **Integrazioni editoriali** | `<gap>` `<unclear>` `<supplied>` | 67 `gap` · 6 `unclear` · **200 `supplied`** (`@reason` prevalente `hole`, poi `damage`/`stain`/`omitted`/`editorial`/`illegible`/`heading-omitted`; `@resp="#editor"`, `@cert`) — le parentesi quadre `[ ]` della Nota al testo |
 | **Interpretativo** | `@ana` sul `<seg>` (8 assi) | governato dal `classDecl`; **1 valore per asse**, con eccezioni: `func` 1..n · `mystic_state` 0..1 · `relation` 0..n; `#phase-critical` è un modificatore della fase, non un asse. Cardinalità imposte da `cooccurrence_guard.py` |
 | **Intertesto** | `<cit>`/`<quote xml:lang="la">`/`<bibl>` | **37** citazioni (di cui **32** latine), registrate anche in [`docs/anagrafe-citazioni.md`](../../docs/anagrafe-citazioni.md) |
 
-## 4. I quattro strati `standOff`
+## 4. I quattro strati `<standOff>`
 
 Fratelli di `<text>`, ancorati al testo per `@corresp`/`@from`/`@target`:
 
@@ -69,7 +69,7 @@ Gli `interpGrp` dei vocabolari `fig-*`/`area-*` sono dichiarati **una volta** ne
 - **Libro / capitolo**: `Libro-I` · `I-cap1`, `I-cap2`, … ; `Libro-III` · `III-cap1`, `III-cap2`, …
 - **Segmento**: **`seg-b<L>-cNpP-label`** (`b<L>` = numero del libro, es. `b1`, `b3`; es. `seg-b1-c2p6-nemico-demonio`, `seg-b3-c8p2-roma`); proemio `seg-b<L>-pro-pP-label`; titolo `seg-b<L>-tit-…`.
 - **Feature structure d'impatto**: `idx-<segid>` (es. `idx-seg-b3-c8p2-roma`).
-- **Vocabolari `standOff`**: `fig-*`, `area-*`.
+- **Vocabolari `<standOff>`**: `fig-*`, `area-*`.
 
 Le convenzioni sono **imposte in CI** dalla guardia `regole_fissate_guard.py`.
 

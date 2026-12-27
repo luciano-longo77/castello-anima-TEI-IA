@@ -17,11 +17,11 @@ Le righe **✅** sono già codificate nel pilota (`castello-anima-variants.xml`)
 | high | impeccabilita | margin | #ink_4-external (#esterno) | `seg-b2-c21p10-quattro-passioni` ✅ | Mi dichiarò però che resta nell'anima passiva capacetà ad essere contrariata dalle passion… |
 | high | impeccabilita | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c6p4-fomite-peccato` ✅ | ciò perché l'annichilazione che fece in Dio, ma non perché in lei non resti il fomito del … |
 | high | quietismo | margin-left | #ink_1 (#s-teresa) | `seg-b3-c7p17-glossa-fortezza-timore` | cioè per la fortezza che intende in sé di Dio, che quanto sta lacciuto suo deve temere |
-| high | quietismo | margin-right | #ink_3-dark (?) | `seg-b3-c8p27-continua-oratione` | sì bene i sensi non donano in desordene, anzi son corretti del centro dell'oratione |
+| high | quietismo | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c8p27-continua-oratione` | sì bene i sensi non donano in desordene, anzi son corretti del centro dell'oratione |
 | high | quietismo | margin | #ink_3-dark (#s-teresa) | `seg-b3-c10p6-precisazione-volonta` | cioè non ha sensi, e passioni tanto vive che impediscano il suo vuolere |
 | high | impeccabilita | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c6p8-innocenza-guardia` | però sappiasi che siemo in via, tememo, poiché siano a tempi le potemo |
 | high | quietismo | margin-left | #ink_1 (#s-teresa) | `seg-b3-c7p17-glossa-desiderio-temporaneo` | cioè per qualche tempo dura il desider niente |
-| medium | ambiguita | margin | #ink_3-dark (?) | `seg-b3-c8p4-riequilibrio-vita` | sì bene lo crederabbe che crederabbe che che sempre vi remane qualche colore sofficiente n… |
+| medium | ambiguita | margin | #ink_3-dark (#s-teresa) | `seg-b3-c8p4-riequilibrio-vita` | sì bene lo crederabbe che crederabbe che che sempre vi remane qualche colore sofficiente n… |
 | medium | dottrinale | supralinear | #ink_1 (#s-teresa) | `seg-b1-c5p23-conformita-volere` | da esser |
 | low | ambiguita | margin-right | #ink_1 (#s-teresa) | `seg-b3-c40p3-sonno-corpo` | S'intende però che il spirituali rsi corpo ed ere con l'hore grandissimi del corpo med no … |
 | low | ambiguita | margin-left | #ink_1 (#s-teresa) | `seg-b3-c5p9-non-desiderar-morte` | Ciò s'intende per non tempo dirà questo stato d'indiffirenza, che doppo verrà tempo bramer… |

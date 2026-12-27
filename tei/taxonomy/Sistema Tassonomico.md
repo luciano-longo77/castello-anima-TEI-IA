@@ -402,7 +402,7 @@ vi rimanda:
 |---|---|
 | [`docs/Documento metodologico.md`](docs/Documento%20metodologico.md) | La nota metodologica estesa del sistema tassonomico. |
 | [`docs/rng-taxonomy-diagram.md`](docs/rng-taxonomy-diagram.md) | Diagramma della struttura RelaxNG della tassonomia. |
-| [`docs/Interpretive_Taxonomy_v1-4.html`](docs/Interpretive_Taxonomy_v1-4.html) | Presentazione navigabile della tassonomia interpretativa (versione di lavoro). |
+| [`docs/Interpretive_Taxonomy_v1-4.html`](docs/Interpretive_Taxonomy_v1-4.html) | Presentazione navigabile della tassonomia interpretativa. |
 | [`esempio/README-Esempio di annotazione tassonomica.md`](esempio/README-Esempio%20di%20annotazione%20tassonomica.md) | Guida all'esempio di annotazione: come leggere `taxonomy-text-model.xml`. |
 | [`esempio/taxonomy-text-model.xml`](esempio/taxonomy-text-model.xml) | L'esempio di annotazione, validato in CI da *Validate Taxonomy*. |
 | [`esempio/viewer-text-ex.html`](esempio/viewer-text-ex.html) | Visualizzatore dell'esempio annotato, apribile nel browser. |

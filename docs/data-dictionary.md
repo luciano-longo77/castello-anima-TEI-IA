@@ -51,7 +51,7 @@
 
 ## Bande di calcolo dell'indice: `N_band` / `A_band` / `F`
 
-*Le bande **non** compaiono in `@ana`: sono i valori `<symbol>`/`<numeric>` dei campi della feature structure `<fs>` nello `standOff type="impact-index"`. L'annotatore sceglie la **banda**; il decimale è l'**ancora fissa** con cui lo script calcola l'indice. Formula: **`I = (4·Fnorm + 2·N + A) / 7`** (pesi AHP F:N:A = 4:2:1); la classe `#impact-*` in `@ana` coincide con la banda di `I`.*
+*Le bande **non** compaiono in `@ana`: sono i valori `<symbol>`/`<numeric>` dei campi della feature structure `<fs>` nello `<standOff type="impact-index">`. L'annotatore sceglie la **banda**; il decimale è l'**ancora fissa** con cui lo script calcola l'indice. Formula: **`I = (4·Fnorm + 2·N + A) / 7`** (pesi AHP F:N:A = 4:2:1); la classe `#impact-*` in `@ana` coincide con la banda di `I`.*
 
 ### `N` — necessità interpretativa (quattro bande)
 

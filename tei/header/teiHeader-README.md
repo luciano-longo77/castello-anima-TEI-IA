@@ -21,7 +21,7 @@
    - D. [Trascrizione Interpretativa e Integrazioni](#d-trascrizione-interpretativa-e-integrazioni)
    - E. [Genetica d'Autrice (nell'apparato)](#e-genetica-dautrice-nellapparato)
    - F. [Apparato Critico](#f-apparato-critico)
-   - G. [Annotazione Interpretativa e Standoff](#g-annotazione-interpretativa-e-standoff)
+   - G. [Annotazione Interpretativa e `<standOff>`](#g-annotazione-interpretativa-e-standoff)
    - H. [Indice d'Impatto (Feature Structures)](#h-indice-dimpatto-feature-structures)
    - I. [Collegamenti e Citazioni](#i-collegamenti-e-citazioni)
    - J. [Entità Nominate, Termini e Note](#j-entità-nominate-termini-e-note)
@@ -127,7 +127,7 @@ Il tagset disciplina **70 elementi TEI**, dichiarati nel `tagsDecl` in un unico 
 | `titlePage`, `titlePart` | Frontespizio e sue porzioni (titolo, formula, responsabilità). |
 | `p`, `seg` | Unità minima del discorso e unità di struttura/interpretative. |
 | `pb`, `lb` | Foliazione originale (recto/verso) e interruzioni di riga. |
-| `fw`, `anchor` | Elementi di cornice (richiami, segnature) e punti d'ancoraggio per lo standoff. |
+| `fw`, `anchor` | Elementi di cornice (richiami, segnature) e punti d'ancoraggio per lo `<standOff>`. |
 
 ### D. Trascrizione Interpretativa e Integrazioni
 
@@ -143,11 +143,11 @@ Il tagset disciplina **70 elementi TEI**, dichiarati nel `tagsDecl` in un unico 
 
 ### E. Genetica d'Autrice (nell'apparato)
 
-> Le varianti **sostanziali** d'autrice — aggiunte, cassature, sostituzioni — si registrano **solo dentro `<app>`/`<rdg>`** (apparato sostanziale, F); le correzioni puramente grafiche non si marcano (silenziose). Restano inline le sole ritracciature/ripristini.
+> Le varianti **sostanziali** d'autrice — aggiunte, cassature, sostituzioni — si registrano **dentro `<app>`** (apparato sostanziale, F); le correzioni puramente grafiche non si marcano (silenziose). Restano inline le sole ritracciature/ripristini.
 
 | Elemento | Uso Ecdotico / Computazionale |
 | :--- | :--- |
-| `add`, `del`, `subst` | Aggiunte, cancellature e sostituzioni autoriali — **dentro `<rdg>`** dell'apparato. |
+| `add`, `del`, `subst` | Aggiunte, cancellature e sostituzioni autoriali — dentro l'apparato: `del` e `subst` nel `<rdg>`, l'`add` accolta nel testo nel `<lem>`. |
 | `restore` | Ripristino di una porzione cancellata e poi confermata. |
 | `retrace` | Ripasso/rinforzo del tratto da parte della stessa mano (strato prudenziale tardivo `#ink_3-dark`). |
 | `metamark` | Segni operativi d'autore (richiami, segni di spostamento). |
@@ -157,7 +157,7 @@ Il tagset disciplina **70 elementi TEI**, dichiarati nel `tagsDecl` in un unico 
 | :--- | :--- |
 | `app`, `lem`, `rdg` | Apparato *in situ*: lezione base e varianti d'autore (`Tb0`, `Tb1`, `T1`…). |
 
-### G. Annotazione Interpretativa e Standoff
+### G. Annotazione Interpretativa e `<standOff>`
 | Elemento | Uso Ecdotico / Computazionale |
 | :--- | :--- |
 | `spanGrp`, `span` | Gruppi e singole annotazioni analitiche su nuclei concettuali. |
@@ -193,7 +193,7 @@ L'edizione integra un **protocollo IA per la generazione di eventi sperimentali*
 ### Codici delle Operazioni Sperimentali
 | Codice | Operazione |
 | :--- | :--- |
-| `-CIT` | Soppressione di una glossa o citazione dal testo |
+| `-CIT` | Rimozione di una citazione, con la sua formula attributiva |
 | `+TEXTsub` | Ripristino dello stato anteriore a una revisione d'autrice o di mano esterna (cassatura recuperata o aggiunta rimossa) |
 | `+CIT` | Integrazione per esteso di una citazione richiamata |
 

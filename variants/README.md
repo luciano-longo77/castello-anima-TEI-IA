@@ -13,7 +13,7 @@
 **Legame con il repository e col progetto.** Le varianti non sono un esercizio isolato: acquistano senso solo in rapporto al testo che perturbano e alle misure che ne discendono. Il loro punto d'aggancio è il [`teiText`](../tei/text/castello-anima-teiText.xml) — ciascuna variante sperimentale rinvia, per `@loc`, a un preciso `<seg>` del testo costituito, e lo fa in una sola direzione, dall'apparato al testo e mai viceversa, perché il testo di lettura non deve mai risentire dell'esperimento. È questo ancoraggio a rendere ogni variante *verificabile*: non un'affermazione generica sull'autrice, ma un intervento su un luogo identificabile. Dal luogo così isolato discendono le misure: togliere o alterare un dispositivo produce uno scarto quantificabile — d'impatto (ΔI), di coesione (D2), di chiarezza (D1), di stabilità dottrinale (D3) — che il progetto raccoglie in [`../logs/`](../logs/) e, per la parte deterministica, sa rigenerare con gli script di [`../tools/`](../tools/). Le regole che tengono onesto l'intero processo — che cosa l'IA può proporre e che cosa no, come si registra ogni run — sono fissate nel [protocollo](../docs/protocollo-IA-codifica.md); i risultati, infine, costituiscono la base empirica del **paper**. `variants/` e [`../logs/`](../logs/) sono così le due metà di uno stesso dittico — qui il *materiale* dell'esperimento, lì la sua *misura* — separate nei file ma inseparabili nel metodo.
 
 ## Cosa contiene
-- [`castello-anima-variants.xml`](castello-anima-variants.xml) — apparato **standoff esterno**
+- [`castello-anima-variants.xml`](castello-anima-variants.xml) — apparato **esterno**
   (un `<TEI>` autonomo con `<listApp type="counterfactual-ai">`): raccoglie tutte le
   varianti, ciascuna ancorata per `@loc` al `<seg>` del testo. Il teiText di produzione
   resta **intatto** (link unidirezionale: dall'apparato al testo, mai il contrario).
@@ -24,9 +24,11 @@ Per ogni **locus × operazione** una variante generata sotto controllo:
 
 | operazione | codice | tipo | cosa fa |
 | :--- | :--- | :--- | :--- |
-| rimozione citazione | **-CIT** | sottrattiva | toglie la citazione/`<cit>` di legittimazione dal segmento |
+| rimozione citazione | **-CIT** | sottrattiva | toglie dal segmento la citazione (`<cit>`) di legittimazione, con la sua formula attributiva |
 | ripristino pre-revisione | **+TEXTsub** | sottrattiva | riporta il testo allo stato **pre-revisione**, in due sottotipi: **`ripristino-cassatura`** (recupera una lezione cassata d'autrice, dal `<rdg wit="#txt-b0">`) e **`rimozione-aggiunta`** (toglie una glossa/guardia **aggiunta** a margine o interlinea — strato tardivo T3 `#ink_3-dark` d'autrice o mano esterna `#ink_4-external`), per misurare da cosa la guardia proteggeva |
 | integrazione citazione | **+CIT** | additiva | restituisce una citazione *richiamata ma non esplicitata* (max 35 parole) |
+
+**Eccezione.** Nella prova -CIT di III.34 §13 (`seg-b3-c34p13-tentatione-agostino`) la rimozione ha tolto la sentenza attribuita ad Agostino e conservato la formula attributiva («dice il mio Padre Santo Agostino»).
 
 ## Governance (expert-in-the-loop)
 Nessuna variante è validata senza il **vaglio dell'editore** (protocollo
@@ -48,12 +50,12 @@ Ogni variante approvata è:
    risolve gli `@ana` del testo solo contro `tassonomia-gh.xml`; tenere le varianti in un file
    esterno lascia inoltre il teiText fuori dal loro raggio, senza rischi per le guardie;
 2. accompagnata da **una riga** in [`../logs/runs.tsv`](../logs/runs.tsv) (schema in
-   `teiHeader` → `xenoData/audit_trail`): `locus_id · operation · seed · prompt_hash ·
+   `teiHeader` → `xenoData/audit_trail`): `locus_id · operation · seed · model · prompt_hash ·
    output_hash · reviewer · esito · notes`.
 
 Così la variante non è un file scollegato: **entra nella tradizione critica** del testo come
-apparato (un `<rdg>` in `<app>`, come una variante d'autore), ma **standoff** — ancorata al
-`<seg>` per `@loc` — ed è **rigenerabile** dal seed (per le sottrattive) o **certificata** dall'`output_hash` (per il +CIT generativo, che non ha un seed effettivo).
+apparato (un `<rdg>` in `<app>`, come una variante d'autore), ma **esterna** al testo — ancorata al
+`<seg>` per `@loc` — ed è **rigenerabile** dalla lezione costituita (per le sottrattive) o **certificata** dall'`output_hash` (per il +CIT generativo, che non ha un seed effettivo).
 
 ## Nota del 21/12/2026: i +CIT di Gal 2,20
 Cinque `app` +CIT inseriscono Gal 2,20 (`seg-b3-c8p24-divenuta-altrodio`,

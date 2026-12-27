@@ -864,16 +864,17 @@
                 <p n="7" ana="#AI_controllata"> Il protocollo TEI-IA opera su dispositivi testuali
                     (glosse, autocorrezioni, richiami alla tradizione mistica) precedentemente
                     codificati e interpretati in TEI, generando eventi sperimentali secondo tre
-                    procedure controllate: (i) rimozione del dispositivo dal testo (-CIT), per
-                    osservare cosa cambia in sua assenza; (ii) ripristino dello stato anteriore a
+                    procedure controllate: (i) rimozione di una citazione, con la sua formula
+                    attributiva (-CIT), per osservare cosa cambia in sua assenza; (ii) ripristino dello stato anteriore a
                     una revisione — recupero di parole o passaggi cassati o rimozione di un'aggiunta
                     successiva, d'autrice o di mano esterna (+TEXTsub), quando il manoscritto lo
                     consente; (iii) integrazione per esteso di una citazione che l'autrice richiama
                     senza riportarne le parole (+CIT). Ogni evento è prodotto sotto vincoli di
                     preservazione del markup TEI, coerenza linguistica (italiano tardo-seicentesco),
                     assenza di anacronismi e rispetto della struttura del testo. Gli eventi sono
-                    registrati all'interno di <code>fileDesc</code> mediante seed deterministico per
-                    garantire replicabilità e audit trail. </p>
+                    registrati nell'apparato esterno delle varianti e in <code>logs/runs.tsv</code>:
+                    l'esito delle operazioni sottrattive è deterministico, quello di +CIT è
+                    tracciabile ma non riproducibile. </p>
 
                 <p n="8" ana="#AI_controllata"> Gli eventi sperimentali sono sottoposti a verifica
                     expert-in-the-loop e successivamente reimportati nel TEI come letture
@@ -1759,8 +1760,8 @@
                 <!-- Tassonomia degli eventi IA-LLM -->
                 <taxonomy xml:id="workflow">
                     <category xml:id="workflow-rimozione">
-                        <catDesc>Scenario sperimentale: rimozione di glossa o citazione
-                            (-CIT).</catDesc>
+                        <catDesc>Scenario sperimentale: rimozione di una citazione, con la
+                            sua formula attributiva (-CIT).</catDesc>
                     </category>
                     <category xml:id="workflow-recupero-cancellature">
                         <catDesc>Scenario sperimentale: ripristino dello stato anteriore a una
@@ -2076,6 +2077,23 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-27" who="#editor" ana="#fase-quality-assurance"> Chiusura del
+                backlog di verifica. Terminologia: nella prosa dei .md correnti si usa standOff come
+                nome dell'elemento; il file delle varianti, che non ne contiene, è detto apparato
+                esterno. Tassonomia dichiarata stabile, edition 1.0, a categorie invariate. -CIT
+                definita ovunque come rimozione di una citazione con la sua formula attributiva; le
+                guardie si tolgono con +TEXTsub; la prova di seg-b3-c34p13-tentatione-agostino, che
+                conserva la formula, è dichiarata eccezione in variants/README.md. Impronte: output_hash è SHA-256 troncato a 12
+                caratteri; di prompt_hash l'algoritmo non è registrato e il codice non è
+                ricalcolabile; istruzioni al modello versionate con il protocollo. Guida di codifica,
+                protocollo IA e README allineati alla codifica reale di add: nel lem se accolta nel
+                testo, nel rdg se parte di una correzione. README della CI: descrizione della guardia
+                E2 per elemento e riga di odd_rng_sync_guard.py. La prova sul conteggio delle voci in
+                tests/ non dipende più dal numero. teiText: aggiunto resp="#s-teresa" alle glosse di
+                seg-b3-c8p4-riequilibrio-vita e seg-b3-c8p27-continua-oratione, stessa mano
+                (#ink_3-dark) di seg-b3-c3p14-mirabilia; nella seconda corretti i due commenti
+                che ipotizzavano la mano del padre spirituale. Varianti e runs.tsv invariati.
+            </change>
             <change when="2026-12-27" who="#editor" ana="#fase-quality-assurance"> logs/README.md,
                 campo model di runs.tsv: corretta l'affermazione secondo cui le operazioni
                 sottrattive (-CIT, +TEXTsub) non usano un modello. Il modello le esegue con

@@ -170,7 +170,7 @@ prodotto dal calcolo, mai immesso dall'annotatore. Si usa `<fs>`, non `<val>`.
           #relation-mistica-passiva-quiete #impact-high"
      hand="#ink_1" cert="medium"> (...) incomincia l'anima a perdire qualunque desiderio (...)</seg>
 
-<!-- in standoff, stesso documento del testo: il fascio computabile -->
+<!-- in standOff, stesso documento del testo: il fascio computabile -->
 <standOff type="impact-index">
   <fs xml:id="idx-seg-b3-c1p8-desiderio" corresp="#seg-b3-c1p8-desiderio" cert="medium">
     <f name="N_band"><symbol value="critica"/></f>   <!-- banda scelta dall'annotatore -->
@@ -237,13 +237,13 @@ registrata nell'apparato esterno (`variants/castello-anima-variants.xml`) e nel 
 
 | Token workflow | Sigla | Operazione |
 |----------------|:-----:|------------|
-| `#workflow-rimozione` | **-CIT** | rimozione di una glossa o citazione dal testo |
+| `#workflow-rimozione` | **-CIT** | rimozione di una citazione, con la sua formula attributiva |
 | `#workflow-recupero-cancellature` | **+TEXTsub** | ripristino dello stato anteriore a una revisione (cassatura recuperata o aggiunta rimossa), quando il manoscritto lo consente |
 | `#workflow-aggiunta` | **+CIT** | integrazione *in extenso* di una citazione solo richiamata |
 | `#workflow-validazione` | — | verifica della tenuta dei criteri annotativi sotto perturbazione |
 
-Gli eventi sperimentali convalidati sono archiviati in uno **strato subordinato** dello
-`standOff` come *eventi simulati*, **senza alcuna retroazione** sul testo stabilito: la
+Gli eventi sperimentali convalidati sono archiviati nell'**apparato esterno**
+delle varianti come *eventi simulati*, **senza alcuna retroazione** sul testo stabilito: la
 perturbazione entra solo come termine di confronto ermeneutico a valle.
 
 ### La misura: ΔI

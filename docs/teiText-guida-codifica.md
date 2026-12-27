@@ -51,7 +51,7 @@ L'unità portante dell'annotazione è **`<seg>`**, non `<ab>` né `<p>`: è l'un
 </seg>
 ```
 
-Dove serve un ancoraggio *senza* spezzare il flusso (per lo standoff), si usa `<anchor xml:id="…"/>`.
+Dove serve un ancoraggio *senza* spezzare il flusso (per lo `<standOff>`), si usa `<anchor xml:id="…"/>`.
 
 ## 2. Trascrizione interpretativa e integrazioni
 
@@ -67,7 +67,7 @@ Il **latino citazionale** non si marca come lingua straniera ma come citazione: 
 
 ## 3. La genetica d'autrice (nell'apparato)
 
-Il *lavoro dell'autrice sul foglio* — le varianti **sostanziali**: ripensamenti, aggiunte, cassature, sostituzioni teologicamente o filologicamente rilevanti — si registra **dentro l'apparato** (`app`/`rdg`, §4), non inline nel testo di lettura. Gli elementi `<add>` (aggiunta, con `@place` topografico e `@type` = natura dell'atto), `<del>` (cassatura, con `@rend` = *come* è cassata) e `<subst>` (quando cassatura e aggiunta sono **un solo atto sostitutivo**; lo Schematron esige che `subst` contenga almeno un `add` e un `del`) compaiono quindi **entro i `<rdg>`**.
+Il *lavoro dell'autrice sul foglio* — le varianti **sostanziali**: ripensamenti, aggiunte, cassature, sostituzioni teologicamente o filologicamente rilevanti — si registra **dentro l'apparato** (`app`/`rdg`, §4), non inline nel testo di lettura. Gli elementi `<add>` (aggiunta, con `@hand`, di norma `@place` topografico e, in 26 casi su 71, `@type` = natura dell'atto), `<del>` (cassatura, con `@rend` = *come* è cassata) e `<subst>` (quando cassatura e aggiunta sono **un solo atto sostitutivo**; lo Schematron esige che `subst` contenga almeno un `add` e un `del`) compaiono quindi **entro l'`<app>`**: `<subst>` e, salvo due casi, `<del>` stanno nel `<rdg>`; l'`<add>` accolta nel testo costituito sta nel `<lem>`, con un `<rdg>` vuoto per lo stato anteriore, mentre l'`<add>` che fa parte di una correzione sta nel `<rdg>`.
 
 ```xml
 <rdg wit="#txt-b0" varSeq="1">
@@ -101,7 +101,7 @@ Scelta ecdotica di fondo: **`lem` = ultima volontà autoriale**, cioè l'edizion
 
 `lem` e `rdg` possono essere **vuoti**: una lezione presente in una fase ma assente nel testo critico (o viceversa) si rende con l'elemento vuoto, non omettendolo.
 
-Gli **eventi IA sperimentali** (il protocollo -CIT / +TEXTsub / +CIT) sono anch'essi `rdg`, mai `lem`: l'IA non fissa mai il testo. **Non entrano nel teiText**: per non mescolare l'apparato genetico d'autrice con lo strato sperimentale, sono registrati nell'apparato standoff **esterno** [`../variants/castello-anima-variants.xml`](../variants/castello-anima-variants.xml), come `<app loc="seg-…">` (ancoraggio *location-referenced*, `xml:id` nudo del `<seg>`) con `<lem wit="#txt-c">` e un `<rdg resp="#AI_controllata">`. L'operazione sta su **`@type`** (`workflow-rimozione` / `workflow-recupero-cancellature` / `workflow-aggiunta`), **non** su `@ana`: la tassonomia `workflow` è nell'header (riservata al `revisionDesc`) e la guardia **E2** risolve gli `@ana` del testo solo contro `tassonomia-gh.xml`. Il loro scarto d'impatto (ΔI) si misura sulle dimensioni D1 chiarezza · D2 coesione · D3 stabilità dottrinale.
+Gli **eventi IA sperimentali** (il protocollo -CIT / +TEXTsub / +CIT) sono anch'essi `rdg`, mai `lem`: l'IA non fissa mai il testo. **Non entrano nel teiText**: per non mescolare l'apparato genetico d'autrice con lo strato sperimentale, sono registrati nell'apparato **esterno** [`../variants/castello-anima-variants.xml`](../variants/castello-anima-variants.xml), come `<app loc="seg-…">` (ancoraggio *location-referenced*, `xml:id` nudo del `<seg>`) con `<lem wit="#txt-c">` e un `<rdg resp="#AI_controllata">`. L'operazione sta su **`@type`** (`workflow-rimozione` / `workflow-recupero-cancellature` / `workflow-aggiunta`), **non** su `@ana`: la tassonomia `workflow` è nell'header (riservata al `revisionDesc`) e la guardia **E2** risolve gli `@ana` del testo solo contro `tassonomia-gh.xml`. Il loro scarto d'impatto (ΔI) si misura sulle dimensioni D1 chiarezza · D2 coesione · D3 stabilità dottrinale.
 
 ```xml
 <!-- in variants/castello-anima-variants.xml, NON nel teiText -->
@@ -115,9 +115,9 @@ Gli **eventi IA sperimentali** (il protocollo -CIT / +TEXTsub / +CIT) sono anch'
 
 L'annotazione interpretativa si àncora al testo tramite **`@ana` sul `seg`**, con puntatori alle categorie del `classDecl` (le 8 tassonomie): `@ana`, non un `@type` libero, perché deve restare *governata* dal vocabolario normativo. Regola: un valore per asse — eccezioni: `func` 1..n, `relation` 0..n, `mystic_state` 0..1, e `#phase-critical` trasversale; nel dubbio si sale alla categoria superiore (*astensione semantica*).
 
-Le **figure retoriche** si annotano in **standoff** con `<span>`/`<spanGrp>`: il tratto di testo che realizza la figura si àncora per riferimento e si classifica con `@ana` su un vocabolario retorico locale (`#fig-metafora`, `#fig-similitudine`…), tenuto nel file del testo come `interpGrp`. Così l'annotazione retorica non spezza il flusso testuale e resta governata da un vocabolario, senza gravare sulla tassonomia normativa. Le relazioni esplicite fra loci (rischio↔operazione, intertesto) sono `<link>`/`<linkGrp>`; il referente generico è `<rs>`; il termine tecnico-mistico è `<term>`; la glossa autoriale è resa da `<add>` (vedi sotto).
+Le **figure retoriche** si annotano nello **`<standOff>`** con `<span>`/`<spanGrp>`: il tratto di testo che realizza la figura si àncora per riferimento e si classifica con `@ana` su un vocabolario retorico locale (`#fig-metafora`, `#fig-similitudine`…), tenuto nel file del testo come `interpGrp`. Così l'annotazione retorica non spezza il flusso testuale e resta governata da un vocabolario, senza gravare sulla tassonomia normativa. Le relazioni esplicite fra loci (rischio↔operazione, intertesto) sono `<link>`/`<linkGrp>`; il referente generico è `<rs>`; il termine tecnico-mistico è `<term>`; la glossa autoriale è resa da `<add>` (vedi sotto).
 
-La glossa autoriale si codifica come **aggiunta materiale `<add>`** — con la collocazione grafica in `@place` (margin, interlinear…) e la mano in `@hand` — collocata **dentro il `<seg>`** che glossa; la sua funzione prudenziale (asse `operation`) è dichiarata dall'`@ana` del `<seg>`. In quattro casi l'`<add>` è chiusa anche da una **`<note type="glossa">` vuota**, il cui `@ana` dichiara la funzione della sola glossa. Il contenimento nel segmento sostituisce il puntatore; `@corresp` resta riservato al solo legame `<fs>`-indice → `seg`.
+La glossa autoriale si codifica come **aggiunta materiale `<add>`** — con la collocazione grafica in `@place` (`margin`, `margin-left`, `margin-right`, `margin-bottom`, `bottom`, `inline`, `supralinear`, `infralinear`), la mano in `@hand` e la responsabilità in `@resp` — accolta nel `<lem>` di un `<app>` e collocata **dentro il `<seg>`** che glossa (resta fuori da ogni `<seg>` la sola aggiunta «per quanto può stare in via», nella rubrica di III.39, c. 259r). L'unica `<add>` fuori da `<app>` è l'aggiunta di mano esterna di `seg-b2-c21p10-quattro-passioni` (`@hand="#ink_4-external"`, `@resp="#esterno"`), figlia diretta del `<seg>`. La funzione prudenziale della glossa (asse `operation`) è dichiarata dall'`@ana` del `<seg>`. In quattro casi l'`<add>` è chiusa anche da una **`<note type="glossa">` vuota**, il cui `@ana` dichiara la funzione della sola glossa. Il contenimento nel segmento sostituisce il puntatore; `@corresp` resta riservato al solo legame `<fs>`-indice → `seg`.
 
 L'**indice d'impatto** tiene distinta la *categoria discreta* dal *calcolo*. La categoria (`#impact-*`) sta in `@ana` sul `seg`; il fascio numerico sta in un `<fs>` (feature structure) in uno strato `<standOff type="impact-index">`, fratello di `<text>` nello stesso documento, collegato via `@corresp`. Si usa `fs`, **non `<val>`** (non ammesso in `seg`). La formula AHP — `I = (4·Fnorm + 2·N + 1·A)/7` con `F` dal rango dell'asse `operation` — è dichiarata **una volta** in `editorialDecl`; il valore `I` è prodotto dallo script, mai digitato a mano.
 
@@ -135,7 +135,7 @@ L'**indice d'impatto** tiene distinta la *categoria discreta* dal *calcolo*. La 
 </standOff>
 ```
 
-Le **catene semantiche** raccolgono in **standoff** i legami tematici e relazionali fra `<seg>`: nello `<standOff type="semantic-chains">` ogni `<linkGrp type="…" subtype="…">` contiene un `<link target="#seg-… #seg-…">` che unisce i segmenti che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). A differenza dell'indice d'impatto (una `<fs>` per seg) e del focus (una o più aree per seg), le catene sono **facoltative** e collegano *insiemi* di segmenti. Coprono **tutti e tre i libri**: 199 `<linkGrp>` in totale (Libro I 40, Libro II 46, Libro III 113).
+Le **catene semantiche** raccolgono nello **`<standOff>`** i legami tematici e relazionali fra `<seg>`: nello `<standOff type="semantic-chains">` ogni `<linkGrp type="…" subtype="…">` contiene un `<link target="#seg-… #seg-…">` che unisce i segmenti che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). A differenza dell'indice d'impatto (una `<fs>` per seg) e del focus (una o più aree per seg), le catene sono **facoltative** e collegano *insiemi* di segmenti. Coprono **tutti e tre i libri**: 199 `<linkGrp>` in totale (Libro I 40, Libro II 46, Libro III 113).
 
 ## 6. Citazioni ed entità
 
@@ -170,7 +170,7 @@ Questi attributi ammettono **solo** i valori elencati.
 | `fw/@place` | `bottom-right` · `top` · `top-centre` · `bottom` · `margin-left` |
 | `@cert` (globale) | `low` · `medium` · `high` |
 
-> Gli elementi `add`/`del`/`subst` compaiono **solo dentro `app`/`rdg`** (§3–4). Gli elementi diplomatici di normalizzazione (`choice`, `orig`/`reg`, `sic`/`corr`, `abbr`/`expan`) **non sono usati** nel modello interpretativo: la normalizzazione è silenziosa e dichiarata (§2).
+> Gli elementi `add`/`del`/`subst` compaiono **solo dentro `app`**, nel `lem` o nel `rdg` (§3–4), salvo l'`add` di mano esterna di `seg-b2-c21p10-quattro-passioni` (§5). Gli elementi diplomatici di normalizzazione (`choice`, `orig`/`reg`, `sic`/`corr`, `abbr`/`expan`) **non sono usati** nel modello interpretativo: la normalizzazione è silenziosa e dichiarata (§2).
 
 ### Vocabolari aperti
 
@@ -186,7 +186,7 @@ Gli attributi seguenti **non** hanno un elenco chiuso di valori: sono aperti per
 | `seg/@subtype` | etichetta descrittiva libera del gesto del segmento (centinaia di valori) | nessuna: campo descrittivo |
 | `term/@type` · `rs/@type` | lessico interpretativo **in estensione** (mistico, ascetico, divinità, soggetto-mistico…): cresce col corpus | aperto per scelta |
 
-I vocabolari delle *feature structure* dell'indice d'impatto (`f/@name`, `symbol/@value`) sono invece **chiusi** e imposti dallo **Schematron** (`impactindex.sch`); i `@type` strutturali degli strati standoff e delle catene (`standOff`, `spanGrp`, `interpGrp`, `link`, `linkGrp`) sono governati da RNG e dalle guardie delle catene. Non sono «aperti»: sono chiusi altrove.
+I vocabolari delle *feature structure* dell'indice d'impatto (`f/@name`, `symbol/@value`) sono invece **chiusi** e imposti dallo **Schematron** (`impactindex.sch`); i `@type` strutturali degli strati `<standOff>` e delle catene (`standOff`, `spanGrp`, `interpGrp`, `link`, `linkGrp`) sono governati da RNG e dalle guardie delle catene. Non sono «aperti»: sono chiusi altrove.
 
 
 ## 2.2 Regole trasversali
@@ -207,7 +207,7 @@ Il testo usa questi elementi (che il `tagsDecl` dell'header dichiara), raggruppa
 - **Integrazioni / incertezze:** `unclear` `gap` `supplied` `foreign`
 - **Genetica (dentro l'apparato):** `add` `del` `subst` `restore` `retrace` `metamark`
 - **Apparato sostanziale:** `app` `lem` `rdg`
-- **Interpretazione / standoff:** `seg` `span` `spanGrp` `interp` `interpGrp` `link` `linkGrp` `rs` `hi` `term` `note` `soCalled`
+- **Interpretazione / `<standOff>`:** `seg` `span` `spanGrp` `interp` `interpGrp` `link` `linkGrp` `rs` `hi` `term` `note` `soCalled`
 - **Indice d'impatto:** `standOff` `fs` `f` `numeric` `symbol`
 - **Citazioni ed entità:** `cit` `quote` `bibl` `ref` `ptr` `persName` `placeName` `orgName` `date`
 

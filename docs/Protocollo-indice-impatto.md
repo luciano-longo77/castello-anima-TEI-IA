@@ -43,7 +43,7 @@ esattamente l'errore che affliggeva la versione precedente (137 valori su 182 no
 ## Passo 0 - Perimetro: a che cosa si applica
 
 L'indice si applica **solo** a un'unità già codificata come dispositivo di mediazione, una
-glossa (`<note type="glossa">`), una citazione (`<cit>`), un segmento prudenziale (`<seg>`),
+glossa (`<add>`), una citazione (`<cit>`), un segmento prudenziale (`<seg>`),
 un'autocorrezione, dotata del suo `@xml:id`. Non si applica al testo nudo. Se l'occorrenza
 non è ancora segmentata come funzionale, l'indice non entra: **prima si codifica, poi si
 valuta.**
@@ -159,7 +159,7 @@ nell'`editorialDecl`, non ripetuta a ogni occorrenza.
      hand="#ink_1" cert="medium"> (...) incomincia l'anima a perdire qualunque desiderio, e non dico
      del mondo (...) intendo dunque dire che non desidera più gusti di spirito (...)</seg>
 
-<!-- in standoff (stesso documento): il fascio computabile -->
+<!-- in standOff (stesso documento): il fascio computabile -->
 <standOff type="impact-index">
   <fs xml:id="idx-seg-b3-c1p8-desiderio" corresp="#seg-b3-c1p8-desiderio" cert="medium">
     <f name="N_band"><symbol value="critica"/></f>
@@ -199,7 +199,7 @@ spirito come prima* (`seg-b3-c1p8-desiderio` nel teiText).
 | cert | **medium**. |
 | Calcolo (script) | Fnorm = 2/3 = 0.667; I = (4·0.667 + 2·0.90 + 1·0.85) / 7 = **0.760**. |
 | Classe (script) | **impact-high** (0.66 ≤ I < 0.82). |
-| Codifica | `<seg>` con `@ana="… #impact-high"` + `<fs>` in standoff (vedi Passo 7). |
+| Codifica | `<seg>` con `@ana="… #impact-high"` + `<fs>` in `<standOff>` (vedi Passo 7). |
 
 ## Parametri fissati e residui
 

@@ -23,11 +23,11 @@
                 </respStmt>
             </titleStmt>
             <editionStmt>
-                <edition n="working">Versione di lavoro: modello tassonomico in fase di verifica
-                    incrociata con il corpus annotato (castello-anima-teiText.xml). Le categorie sono
+                <edition n="1.0">Edizione 1.0, stabile: modello tassonomico applicato al corpus
+                    annotato (castello-anima-teiText.xml). Le categorie sono
                     state validate per coerenza interna e per aderenza teorica; ogni valore @ana del
                     testo codificato risolve a una categoria di questa tassonomia; sugli span degli strati
-                    standoff può puntare anche ai vocabolari locali di figure e aree. Lo verifica in CI la
+                    standOff può puntare anche ai vocabolari locali di figure e aree. Lo verifica in CI la
                     guardia E2.</edition>
             </editionStmt>
             <publicationStmt>

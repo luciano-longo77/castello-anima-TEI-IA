@@ -21,8 +21,8 @@ Campi obbligatori — coincidono con `teiHeader` → `xenoData` → `audit_trail
 | `operation` | `-CIT` · `+TEXTsub` · `+CIT` |
 | `seed` | seed della generazione: **deterministico** per le sottrattive (-CIT/+TEXTsub); **nominale** per il +CIT (il motore non espone un `seed`) |
 | `model` | modello IA **+ versione** dell'operazione **generativa** (`+CIT`), che con prompt e `output_hash` ne garantisce la tracciabilità (l'esito non è riproducibile): `claude-opus-4-8`. `n/a`, per convenzione, per le operazioni **sottrattive** (-CIT/+TEXTsub): il modello le esegue con un'istruzione fissa e l'esito è **deterministico** |
-| `prompt_hash` | hash del prompt usato |
-| `output_hash` | hash dell'output generato |
+| `prompt_hash` | codice di 12 caratteri esadecimali del prompt istanziato sul locus; algoritmo non registrato, non ricalcolabile dai file (vedi sotto) |
+| `output_hash` | SHA-256 dell'esito, troncato ai primi 12 caratteri esadecimali |
 | `reviewer` | chi ha validato (editore) |
 | `esito` | `approvata` · `respinta` · `non-eseguibile` (`da-rivedere` = stato **transitorio** di lavorazione, non un esito finale) |
 | `notes` | note filologiche/di validazione |
@@ -35,10 +35,18 @@ l'unica operazione **generativa** e il motore adottato **non espone un parametro
 in `runs.tsv` è quindi **nominale** e l'esito **non è riproducibile**: ne garantiscono la **tracciabilità**
 **modello+versione, prompt e `output_hash`**. `output_hash` certifica quale testo è stato
 effettivamente validato ed eventualmente codificato come `<rdg resp="#AI_controllata">` in un `<app type="workflow-*">` nell'apparato
-standoff **esterno** [`../variants/castello-anima-variants.xml`](../variants/castello-anima-variants.xml)
+**esterno** [`../variants/castello-anima-variants.xml`](../variants/castello-anima-variants.xml)
 (ancorato per `@loc` al `<seg>`), senza toccare il teiText di produzione.
 
-**Come si calcola e si verifica `output_hash`.** È lo SHA-256 dell'esito, troncato ai primi 12 caratteri esadecimali. Per il +CIT l'esito è il contenuto del `<rdg>` così com'è scritto nell'apparato, markup interno compreso; per le operazioni sottrattive è il testo del segmento risultante, cioè il testo del `<seg>` in cui il testo del `<lem>` è sostituito da quello del `<rdg>`. `tools/verify_output_hash.py` ricalcola i codici dai file e li confronta con `runs.tsv`: 14 su 16 tornano; per `seg-b2-c8p9-luce-tenebre` e `seg-b1-c6p5-obedienza-penitenza` la base non si ricostruisce dai file, e la garanzia resta la rigenerazione deterministica dell'operazione. I codici registrati non si riscrivono: sono storia delle esecuzioni. Il `prompt_hash` è il codice del prompt istanziato sul locus (il modello pubblicato nel protocollo, con `<SEG_ID>` e `<RIF>` sostituiti); quei prompt non sono conservati, quindi il `prompt_hash` non si ricalcola dai file: la traccia verificabile del prompt è il modello pubblicato.
+**Come si calcola e si verifica `output_hash`.** È lo SHA-256 dell'esito, troncato ai primi 12 caratteri esadecimali. Per il +CIT l'esito è il contenuto del `<rdg>` così com'è scritto nell'apparato, markup interno compreso; per le operazioni sottrattive è il testo del segmento risultante, cioè il testo del `<seg>` in cui il testo del `<lem>` è sostituito da quello del `<rdg>`. `tools/verify_output_hash.py` ricalcola i codici dai file e li confronta con `runs.tsv`: 14 su 16 tornano; per `seg-b2-c8p9-luce-tenebre` e `seg-b1-c6p5-obedienza-penitenza` la base non si ricostruisce dai file, e la garanzia resta la rigenerazione deterministica dell'operazione. I codici registrati non si riscrivono: sono storia delle esecuzioni. Per rilanciare la verifica dalla radice del repository (serve `lxml`; sola lettura, exit 1 se un codice non torna):
+
+```bash
+python3 tools/verify_output_hash.py    # default: variants/castello-anima-variants.xml, teiText, logs/runs.tsv
+```
+
+**Che cosa si può dire di `prompt_hash`.** È un codice di 12 caratteri esadecimali, diverso per ogni riga, che identifica il prompt istanziato sul locus. I prompt istanziati non sono conservati e l'algoritmo non è registrato né in `runs.tsv` né in uno script: il codice non si ricalcola dai file.
+
+**Versioni delle istruzioni al modello.** I modelli di prompt di -CIT e +CIT sono pubblicati nel [protocollo](../docs/protocollo-IA-codifica.md) (Task F) e versionati con git insieme al documento; per +TEXTsub il protocollo descrive l'operazione, senza un modello di prompt. `runs.tsv` non registra quale versione del protocollo era in uso in ciascuna esecuzione: la traccia verificabile delle istruzioni è la storia git del protocollo.
 
 ## Le misure del pilota (file derivati)
 Oltre a `runs.tsv`, la cartella raccoglie le **misure** calcolate sui loci del **pilota**

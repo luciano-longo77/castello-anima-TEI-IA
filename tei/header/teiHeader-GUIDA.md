@@ -50,7 +50,7 @@ Per capire *dov'è* e *com'è codificato* un passo, si usa la guida del testo ([
  │     ├── <langUsage> · <textClass>
  │     └── <particDesc>              ← <listPerson> / <listOrg>: agenti e riferimenti
  ├── <xenoData> ×2                  ← ★ protocollo IA (JSON) + puntatore METS
- └── <revisionDesc>                 ← ★ 117 <change>: il diario editoriale datato
+ └── <revisionDesc>                 ← ★ 118 <change>: il diario editoriale datato
 ```
 
 I tre nodi contrassegnati con ★ — `classDecl`, `xenoData`, `revisionDesc` — sono quelli che il `teiText` richiama continuamente: le categorie di `@ana`, il protocollo di simulazione IA e la cronologia delle fasi/operazioni.
@@ -76,7 +76,7 @@ Vai nel primo `<xenoData>` (blocco JSON, [§7](#7-protocollo-ia-e-audit-trail-xe
 Vai nel `revisionDesc` ([§8](#8-il-diario-editoriale-revisiondesc)): ogni `<change when="…" who="#…" ana="#fase-…|#workflow-…">` è un passo datato, attribuito e classificato.
 
 ### 🔹 Per le bande dell'indice d'impatto
-I vocabolari `impact-band-N` e `impact-band-A` sono nel `classDecl`, ma **non** si applicano via `@ana`: alimentano i `symbol` delle `fs` nello `standOff impact-index` del `teiText`. Formula e soglie stanno in [`../../docs/indice-impatto.md`](../../docs/indice-impatto.md).
+I vocabolari `impact-band-N` e `impact-band-A` sono nel `classDecl`, ma **non** si applicano via `@ana`: alimentano i `symbol` delle `fs` nello `<standOff type="impact-index">` del `teiText`. Formula e soglie stanno in [`../../docs/indice-impatto.md`](../../docs/indice-impatto.md).
 
 ## 4. Il sistema tassonomico (classDecl)
 
@@ -148,7 +148,7 @@ Nel `particDesc` sono dichiarati gli agenti (bersaglio di `@resp` nel testo/appa
 Il primo `<xenoData>` è un blocco **JSON** che formalizza il protocollo di simulazione:
 
 - **model** — `primary: Claude Opus 4.8`, `fallback: Gemini` (coerente con [`../../AI-USE.md`](../../AI-USE.md)), con i vincoli di stile secentesco e integrità TEI;
-- **operations** — `−CIT` (rimozione), `+TEXTsub` (ripristino pre-revisione), `+CIT` (integrazione citazione, `max_words: 35`, l'unica **generativa**);
+- **operations** — `−CIT` (rimozione di una citazione), `+TEXTsub` (ripristino pre-revisione), `+CIT` (integrazione citazione, `max_words: 35`, l'unica **generativa**);
 - **parameters** — `temperature 0.2`, `top_p 0.95`;
 - **audit_trail.required_fields** — `locus_id · operation · seed · model · prompt_hash · output_hash · reviewer · esito · notes`: **le stesse 9 colonne, nello stesso ordine**, di [`../../logs/runs.tsv`](../../logs/runs.tsv);
 - **governance** — `expert-in-the-loop`.
@@ -157,7 +157,7 @@ Il secondo `<xenoData type="mets">` contiene il puntatore METS (`mets.xml`). Il 
 
 ## 8. Il diario editoriale (revisionDesc)
 
-Il `revisionDesc` raccoglie **117 `<change>`** datati e attribuiti. Ogni voce ha:
+Il `revisionDesc` raccoglie **118 `<change>`** datati e attribuiti. Ogni voce ha:
 
 - `@when` — la data;
 - `@who` — l'agente (`#editor`, `#QA`, `#AI_controllata`);

@@ -38,7 +38,7 @@ d'impatto** — una misura numerica della sua forza regolativa, a bande — e l'
 tematiche). Le citazioni latine sono marcate come `<cit>` e censite a parte.
 
 - il *cosa significa* di ogni asse e categoria → [`data-dictionary.md`](data-dictionary.md) *(derivato dalla tassonomia)*
-- il *come si codifica* (segmentazione, `@ana`, apparato, `standOff`) → [`teiText-guida-codifica.md`](teiText-guida-codifica.md) *(autorità del modello)*
+- il *come si codifica* (segmentazione, `@ana`, apparato, `<standOff>`) → [`teiText-guida-codifica.md`](teiText-guida-codifica.md) *(autorità del modello)*
 - il *come si calcola* l'indice d'impatto (formula, bande, ancore) → [`indice-impatto.md`](indice-impatto.md) → [`Protocollo-indice-impatto.md`](Protocollo-indice-impatto.md)
 - il *cosa si normalizza in silenzio e cosa resta* → [`criteri-trascrizione.md`](criteri-trascrizione.md)
 - le *citazioni* e le loro carte → [`anagrafe-citazioni.md`](anagrafe-citazioni.md)
@@ -48,11 +48,11 @@ tematiche). Le citazioni latine sono marcate come `<cit>` e censite a parte.
 Per misurare quanto un elemento *regge* il testo, la pipeline ne genera una **variante
 sperimentale** e ne osserva l'effetto. Le operazioni consolidate sono tre:
 
-- **−CIT** — toglie una citazione/glossa di legittimazione (sottrattiva);
+- **−CIT** — toglie una citazione di legittimazione, con la sua formula attributiva (sottrattiva);
 - **+TEXTsub** — ripristino dello stato anteriore a una revisione, in due sottotipi (*ripristino-cassatura* e *rimozione-aggiunta*) (sottrattiva);
 - **+CIT** — esplicita una citazione **allusa e attestata** (additiva: l'**unica** operazione generativa).
 
-Ogni variante è **validata dall'editore** e registrata in un **apparato standoff esterno**,
+Ogni variante è **validata dall'editore** e registrata in un **apparato esterno**,
 ancorato al `<seg>` ma tenuto **fuori dal testo di lettura**. Le sottrattive sono deterministiche;
 il +CIT è generativo, con una tracciabilità dichiarata onestamente (compreso il trattamento del
 `seed`) — regole e prompt nel runbook.

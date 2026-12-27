@@ -28,7 +28,7 @@ Esempio (dal file, il segmento `seg-158r-declaratio`):
 
 Un segmento porta sempre più riferimenti insieme, uno per ciascun asse interpretativo pertinente — funzione retorica (`func`, qui `rischio-declaratio`), operazione prudenziale (`operation`), rischio dottrinale (`risk`), livello di esposizione (`exposition`), fase discorsiva (`phase`), stato mistico (`mystic_state`), impatto interpretativo (`impact`) — non un solo tag generico.
 
-**Nota sull'asse `impact`.** La classe `#impact-*` non è una scelta libera dell'annotatore: è l'**esito della discretizzazione dell'indice composito N–A–F** (vedi [`Sistema Tassonomico.md`](../Sistema%20Tassonomico.md) §5). Il *calcolo* corrispondente — bande, valori‑ancora, N/A/F/I — non vive in `@ana`, ma in una feature structure `<fs>` dentro `<standOff type="impact-index">` nel `teiText` completo. Questo esempio illustra il **solo livello `@ana`** e perciò non include lo `standOff`.
+**Nota sull'asse `impact`.** La classe `#impact-*` non è una scelta libera dell'annotatore: è l'**esito della discretizzazione dell'indice composito N–A–F** (vedi [`Sistema Tassonomico.md`](../Sistema%20Tassonomico.md) §5). Il *calcolo* corrispondente — bande, valori‑ancora, N/A/F/I — non vive in `@ana`, ma in una feature structure `<fs>` dentro `<standOff type="impact-index">` nel `teiText` completo. Questo esempio illustra il **solo livello `@ana`** e perciò non include lo `<standOff>`.
 
 ## Validazione
 

@@ -53,19 +53,19 @@ Sono codificati il **Libro I** (proemio + I.1, I.2, I.4, I.5, I.6, I.11), il **L
 Cerca `xml:id="I-capN"` / `xml:id="III-capN"` (es. `I-cap2`, `III-cap8`) oppure `type="chapter" n="N"` dentro il `div` del libro.
 
 ### 🔹 Per leggere l'apparato sostanziale
-- Variante **sostanziale** d'autrice (aggiunte/cassature/sostituzioni): `<app><lem wit="#txt-c">…</lem><rdg wit="#txt-b0" varSeq="1"><subst><del>…</del><add>…</add></subst></rdg></app>` — `lem` è l'**ultima volontà**; `<subst>`/`<del>`/`<add>` con `@hand`/`@place` stanno **dentro il `<rdg>`**. *(Le correzioni puramente grafiche non si marcano: normalizzazione silenziosa.)*
+- Variante **sostanziale** d'autrice (aggiunte/cassature/sostituzioni): `<app><lem wit="#txt-c">…</lem><rdg wit="#txt-b0" varSeq="1"><subst><del>…</del><add>…</add></subst></rdg></app>` — `lem` è l'**ultima volontà**; `<subst>`/`<del>` con `@hand`/`@place` stanno **dentro il `<rdg>`**; l'`<add>` accolta nel testo sta nel `<lem>`, con `<rdg>` vuoto. *(Le correzioni puramente grafiche non si marcano: normalizzazione silenziosa.)*
 - Ritracciatura del tratto bruno T0→T1: `<retrace hand="#ink_1">`.
 - Aggiunta prudenziale tardiva (inchiostro scuro T3): `<add hand="#ink_3-dark">`.
 - Lacuna materiale / restituzione: `<gap reason="hole"/>` o `<supplied reason="hole" resp="#editor" cert="…">` (le parentesi quadre `[ ]`).
 
 ### 🔹 Per passare da un `<seg>` al suo indice d'impatto
-Il `<seg xml:id="seg-b3-c8p2-roma">` è collegato alla `<fs xml:id="idx-seg-b3-c8p2-roma" corresp="#seg-b3-c8p2-roma">` nello `standOff type="impact-index"`: stesso identificatore, prefisso `idx-`.
+Il `<seg xml:id="seg-b3-c8p2-roma">` è collegato alla `<fs xml:id="idx-seg-b3-c8p2-roma" corresp="#seg-b3-c8p2-roma">` nello `<standOff type="impact-index">`: stesso identificatore, prefisso `idx-`.
 
 ### 🔹 Per vedere le figure retoriche o l'area di un segmento
-Negli `standOff` `rhetorical-figures` e `semantic-focus` cerca lo `<span from="#seg-…">`.
+Negli `<standOff>` `rhetorical-figures` e `semantic-focus` cerca lo `<span from="#seg-…">`.
 
 ### 🔹 Per seguire una catena tematica
-Nello `standOff` `semantic-chains` cerca `<link target="#seg-…">`: ogni `<linkGrp>` raggruppa i `<seg>` che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). Le catene coprono **tutti e tre i libri** — 199 `<linkGrp>` (Libro I 40, Libro II 46, Libro III 113).
+Nello `<standOff>` `semantic-chains` cerca `<link target="#seg-…">`: ogni `<linkGrp>` raggruppa i `<seg>` che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). Le catene coprono **tutti e tre i libri** — 199 `<linkGrp>` (Libro I 40, Libro II 46, Libro III 113).
 
 ### 🔹 Per trovare una citazione
 Le citazioni sono `<cit><quote xml:lang="la">…</quote><bibl>…</bibl></cit>` dentro il `<seg>`. L'elenco completo con le carte è in [`../../docs/anagrafe-citazioni.md`](../../docs/anagrafe-citazioni.md).
@@ -81,11 +81,11 @@ Le citazioni sono `<cit><quote xml:lang="la">…</quote><bibl>…</bibl></cit>` 
 </seg>
 ```
 *(esempio reale, `@ana` completo: gli 8 assi nell'ordine canonico func · operation · risk · exposition · phase · mystic_state · relation · impact, più il modificatore `#phase-critical` e `#relation-*`.)*
-- `@xml:id` = ancora per apparato, indice d'impatto, `standOff` (formato `seg-b<L>-cNpP-label`, `b<L>` = numero del libro).
+- `@xml:id` = ancora per apparato, indice d'impatto, `<standOff>` (formato `seg-b<L>-cNpP-label`, `b<L>` = numero del libro).
 - `@ana` = l'interpretazione **a 8 assi** (`#phase-critical` è un modificatore, non un asse; `relation` è ripetibile). Le categorie vengono dal `classDecl`.
 - `@hand` = la mano fisica.
 
-Il calcolo dell'impatto **non** sta nel `seg` (che porta solo la classe `#impact-*`), ma nella `fs` gemella dello `standOff`.
+Il calcolo dell'impatto **non** sta nel `seg` (che porta solo la classe `#impact-*`), ma nella `fs` gemella dello `<standOff>`.
 
 ## 5. Come cercare velocemente
 
@@ -93,9 +93,9 @@ Il calcolo dell'impatto **non** sta nel `seg` (che porta solo la classe `#impact
 |---|---|
 | un capitolo | `xml:id="I-capN"` / `xml:id="III-capN"` |
 | un segmento e il suo senso | `xml:id="seg-b<L>-cNpP-…"` → leggi il suo `@ana` |
-| il calcolo d'impatto di un seg | `corresp="#seg-b<L>-cNpP-…"` nello `standOff impact-index` |
-| le catene tematiche di un seg | `target="#seg-b<L>-cNpP-…"` nello `standOff semantic-chains` |
-| le varianti sostanziali d'autrice | `<app>` (con `<subst>`/`<del>`/`<add>` dentro `<rdg>`) |
+| il calcolo d'impatto di un seg | `corresp="#seg-b<L>-cNpP-…"` nello `<standOff type="impact-index">` |
+| le catene tematiche di un seg | `target="#seg-b<L>-cNpP-…"` nello `<standOff type="semantic-chains">` |
+| le varianti sostanziali d'autrice | `<app>` (con `<subst>`/`<del>` nel `<rdg>` e l'`<add>` accolta nel `<lem>`) |
 | le ritracciature | `<retrace>` (sempre `hand="#ink_1"`) |
 | le restituzioni editoriali | `<supplied>` |
 | una citazione | `<cit>` / `<bibl>` |
@@ -107,8 +107,8 @@ Il calcolo dell'impatto **non** sta nel `seg` (che porta solo la classe `#impact
 1. Vai a `xml:id="III-cap1"`.
 2. Cerca il `<seg>` col testo → `seg-b3-c1p8-desiderio`.
 3. Leggi il suo `@ana` (funzione, rischio, operazione, fase, stato, impatto).
-4. Per il calcolo dell'impatto, cerca `idx-seg-b3-c1p8-desiderio` nello `standOff impact-index`.
-5. Per vedere in quali catene tematiche entra, cerca il suo id nei `target` dello `standOff semantic-chains` (qui la catena `desiderio-cessazione`).
+4. Per il calcolo dell'impatto, cerca `idx-seg-b3-c1p8-desiderio` nello `<standOff type="impact-index">`.
+5. Per vedere in quali catene tematiche entra, cerca il suo id nei `target` dello `<standOff type="semantic-chains">` (qui la catena `desiderio-cessazione`).
 6. Per il senso delle categorie, apri il `teiHeader` (`classDecl`) o [`docs/data-dictionary.md`](../../docs/data-dictionary.md).
 
 ## 7. Riferimenti utili

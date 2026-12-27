@@ -37,7 +37,7 @@ Questo repository documenta un progetto che integra **codifica TEI** e **Intelli
 
 - **(O4)** Implementare una **pipeline AI controllata** che consente:
 
-  * **rimozione** di un dispositivo testuale dal testo **(`-CIT`)**,
+  * **rimozione** di una citazione, con la sua formula attributiva **(`-CIT`)**,
   * **ripristino** dello stato anteriore a una revisione d'autrice o di mano esterna — cassatura recuperata o aggiunta rimossa — **(`+TEXTsub`)**,
   * **integrazione** per esteso di una citazione richiamata ma non riportata **(`+CIT`)**,
 
@@ -94,7 +94,7 @@ Strumenti d'ausilio all'annotazione: l'**Assistente @ana**, il **Calcolatore** e
 
 ### `/variants`
 
-L'**apparato standoff esterno** degli esiti sperimentali della pipeline IA (Fase 2): un `<TEI>` autonomo (`castello-anima-variants.xml`) con `<listApp type="counterfactual-ai">`, in cui ogni esito è un `<app loc="seg-…" type="workflow-*">` ancorato per `@loc` al `<seg>` del testo, con `<lem wit="#txt-c">` (lezione costituita) e `<rdg resp="#AI_controllata">` (il solo sperimentale). È tenuto **separato** dal teiText per non mescolare l'apparato genetico d'autrice con lo strato sperimentale IA; lo valida la CI **Validate Variants**. Include anche il backlog delle aggiunte marginali (`backlog-textsub-additions.md`).
+L'**apparato esterno** degli esiti sperimentali della pipeline IA (Fase 2): un `<TEI>` autonomo (`castello-anima-variants.xml`) con `<listApp type="counterfactual-ai">`, in cui ogni esito è un `<app loc="seg-…" type="workflow-*">` ancorato per `@loc` al `<seg>` del testo, con `<lem wit="#txt-c">` (lezione costituita) e `<rdg resp="#AI_controllata">` (il solo sperimentale). È tenuto **separato** dal teiText per non mescolare l'apparato genetico d'autrice con lo strato sperimentale IA; lo valida la CI **Validate Variants**. Include anche il backlog delle aggiunte marginali (`backlog-textsub-additions.md`).
 ➡️ [Leggi il README di `variants/`](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/variants/README.md).
 
 ### `/logs`
@@ -108,7 +108,7 @@ Sei workflow di GitHub Actions, attivi a ogni push/PR (e avviabili a mano):
 
 - **Validate Text** — sul teiText: buona formazione, risoluzione `xi:include`, RelaxNG (TEI All, versione fissata), guardia **NFC**, guardia **E2** (ogni token `@ana` risolve a una categoria della tassonomia; sugli `<span>` anche al vocabolario locale di figure e aree), **co-occorrenza** degli assi, **cit/glossa**, **citazioni**, **commenti**, **interventi editoriali**, **regole-fissate** (retrace/naming/`@ana`-su-seg/sobrietà), **whitespace** (anti-corruzione: whitespace intra-parola in `subst`/`choice`), **note/@type**, **valori d'attributo**, **fig/area**, **coerenza ODD/guida/guardie**, **bande D1/D3**, RelaxNG derivata dall'**ODD del modello** e **Schematron dell'indice d'impatto** (`impactindex.sch`).
 - **Validate Taxonomy** — sulla tassonomia: buona formazione, RelaxNG + Schematron dedicati, validazione degli esempi, e guardia **E1** (le tassonomie interpretative in `tassonomia-gh.xml` coincidono con la copia nel `classDecl` della testata).
-- **Validate Variants** — sull'apparato standoff **esterno** degli esiti sperimentali IA (`variants/*.xml`): buona formazione, guardia **NFC**, RelaxNG (TEI All) e guardia **cross-file** (ogni variante aggancia un `seg` del testo e la sua riga di `logs/runs.tsv`). Tiene valido l'apparato sperimentale senza toccare il teiText (che ha la sua *Validate Text*).
+- **Validate Variants** — sull'apparato **esterno** degli esiti sperimentali IA (`variants/*.xml`): buona formazione, guardia **NFC**, RelaxNG (TEI All) e guardia **cross-file** (ogni variante aggancia un `seg` del testo e la sua riga di `logs/runs.tsv`). Tiene valido l'apparato sperimentale senza toccare il teiText (che ha la sua *Validate Text*).
 - **Vocab SKOS** — sul vocabolario: rigenera il `.ttl` dalla tassonomia e verifica **sync** (il file committato è byte-identico alla rigenerazione) e **round-trip** (ogni token `@ana` e ogni banda del teiText risolve a un `skos:Concept`).
 - **Genera data-dictionary** — esegue `tools/gen_data_dictionary.py` e fallisce se `docs/data-dictionary.md` versionato non corrisponde alla rigenerazione (sola lettura: il file si rigenera in locale e si committa nella pull request).
 - **Genera interventi-editoriali** — esegue `tools/estrattore_interventi.py` e fallisce se `docs/interventi-editoriali.md` versionato non corrisponde alla rigenerazione (sola lettura, come sopra).
@@ -138,7 +138,7 @@ Annotate come glosse esplicative, attenuative o dichiarative, collocate nei punt
 
 Porzioni di testo rilevanti, classificate tramite `@ana` secondo la funzione che svolgono nel discorso.
 
-### Strati standoff e catene semantiche
+### Strati `<standOff>` e catene semantiche
 
 Oltre all'indice d'impatto, l'annotazione interpretativa vive in strati `<standOff>` fratelli di `<text>`: **figure retoriche** (`#fig-*`), **aree semantiche** (`#area-*`) e **catene semantiche** — `<link>`/`<linkGrp>` che collegano i `<seg>` per tema, metafora o relazione (rischio↔operazione, intertesto). Le catene coprono **tutti e tre i libri**: 199 `<linkGrp>` (Libro I 40, Libro II 46, Libro III 113).
 
@@ -163,7 +163,7 @@ N e A si assegnano per **bande** (l'annotatore sceglie la banda, non il decimale
 
 La pipeline opera su eventi sperimentali generati sotto controllo, secondo tre procedure:
 
-- **`-CIT`**: rimozione di un dispositivo testuale (glossa o citazione) per valutare l'effetto della sua assenza;
+- **`-CIT`**: rimozione di una citazione, con la sua formula attributiva, per valutare l'effetto della sua assenza;
 - **`+TEXTsub`**: ripristino dello stato anteriore a una revisione d'autrice o di mano esterna — recupero di una cassatura o rimozione di un'aggiunta successiva — quando il manoscritto lo permette;
 - **`+CIT`**: integrazione per esteso di una citazione che l'autrice richiama senza riportarne le parole.
 
