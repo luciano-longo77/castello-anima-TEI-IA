@@ -8,7 +8,7 @@
 **Editor**: Luciano Longo  
 **Licenza**: CC BY 4.0
 
-# Documentazione di corredo del file dati [`pilot-loci.tsv`](pilot-loci.tsv), tenuto come **TSV puro**
+Documentazione di corredo del file dati [`pilot-loci.tsv`](pilot-loci.tsv), tenuto come **TSV puro**
 (sola intestazione + righe, 3 colonne `locus_id · operation · note`) perché resti renderizzabile e
 ricercabile su GitHub. Qui la metodologia di selezione, che nel TSV non trova posto.
 
@@ -25,8 +25,8 @@ coerente con l'operazione (l'operazione dev'essere effettivamente eseguibile su 
 ## Nota su +TEXTsub (loci iniziali scartati)
 I 4 loci +TEXTsub inizialmente ipotizzati (`c16p37`, `c5p38`, `c7p24` e la sola *cassatura* di `c6p4`)
 sono stati **scartati**: contengono cancellature illeggibili (`<gap>`) o frammenti di poche lettere, senza
-lezione sostanziale da ripristinare. La ricognizione dell'intero testo (103 `<del>` leggibili, 72 di 1-2
-caratteri) conferma che l'autografo **non attesta auto-censura di passaggi**: le forme +TEXTsub praticabili
+lezione sostanziale da ripristinare. La ricognizione dell'intero testo (98 `<del>`, di cui 67 con testo
+leggibile, 40 di 1-2 caratteri) conferma che l'autografo **non attesta auto-censura di passaggi**: le forme +TEXTsub praticabili
 sono la (a) su una vera sostituzione di parola e la (b) sulle guardie prudenziali a margine. Censimento
 completo delle aggiunte in [`../variants/backlog-textsub-additions.md`](../variants/backlog-textsub-additions.md).
 

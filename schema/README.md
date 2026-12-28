@@ -1,6 +1,6 @@
 # `/schema` - schemi di validazione del testo
-# Intertestualità sotto sorveglianza
-## *Modello TEI-driven e AI-assisted per l'analisi di citazioni, glosse e rimandi nel Castello dell'anima*
+## Intertestualità sotto sorveglianza
+### *Modello TEI-driven e AI-assisted per l'analisi di citazioni, glosse e rimandi nel Castello dell'anima*
 [![TEI P5](https://img.shields.io/badge/TEI-P5-334155)](https://tei-c.org/) [![Castello dell'anima](https://img.shields.io/badge/Castello%20dell%27anima-7b2d3b)](https://github.com/luciano-longo77/castello-anima-TEI-IA) 
 
 --- 
@@ -39,8 +39,9 @@ Il `teiHeader` dichiara questi schemi via `<?xml-model?>` (→ `tei_all.rng` loc
 
 ## Come li usa la CI
 
-- **`Validate Text`** (`.github/workflows/validate-text.yml`): NFC → XInclude →
-  `jing schema/tei_all.rng` sul documento risolto → guardie Python → `impactindex.sch`.
+- **`Validate Text`** (`.github/workflows/validate-text.yml`): coerenza ODD/guida e bande D1/D3 → NFC →
+  XInclude → `jing` con `schema/tei_all.rng` e con la RNG derivata dall'ODD sul documento risolto →
+  altre guardie Python → `impactindex.sch`.
 - **`Validate Taxonomy`** (`.github/workflows/main.yml`): valida
   `tei/taxonomy/tassonomia-gh.xml` contro `taxonomy-rng.rng` + `taxonomy-sch.sch`.
 

@@ -58,7 +58,7 @@ Il modello è **interpretativo**: normalizzazione grafica **silenziosa e dichiar
 
 ## 3. Documenti derivati — non modificare a mano
 
-Due file di questa cartella sono **rigenerati da script**: le modifiche manuali verrebbero sovrascritte. Vanno aggiornati **solo** rigenerandoli dalla fonte (la CI lo fa in automatico ai push pertinenti).
+Due file di questa cartella sono **rigenerati da script**: le modifiche manuali verrebbero sovrascritte. Vanno aggiornati **solo** rigenerandoli dalla fonte (la CI non li aggiorna: li rigenera ai push e alle pull request pertinenti e fallisce se differiscono dal file versionato).
 
 | File derivato | Fonte | Rigenerazione |
 |---|---|---|

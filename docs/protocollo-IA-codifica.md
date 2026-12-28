@@ -85,7 +85,7 @@ Output: il solo attributo ana="…" + 1 riga di motivazione per asse non ovvio.
 **PROMPT**:
 ```
 Codifica il lavoro d'autrice SOSTANZIALE su questo passo (vedi teiText-guida-codifica.md). L'apparato genetico va SOLO dentro <app>; le correzioni puramente grafiche NON si marcano (normalizzazione silenziosa):
-- variante sostanziale d'autrice (aggiunta/cassatura/sostituzione): <app><lem wit="#txt-c">…</lem><rdg wit="#txt-b0" varSeq="n"><subst><del>…</del><add>…</add></subst></rdg></app>  (del/subst con @hand/@place stanno DENTRO il rdg; l'add accolta nel testo sta nel lem, con rdg vuoto)
+- variante sostanziale d'autrice (aggiunta/cassatura/sostituzione): <app><lem wit="#txt-c">…</lem><rdg wit="#txt-b0"><subst><del>…</del><add>…</add></subst></rdg></app>  (del/subst con @hand/@place stanno DENTRO il rdg; l'add accolta nel testo sta nel lem, con rdg vuoto)
 - ritracciatura del tratto bruno T0→T1: <retrace hand="#ink_1">…</retrace>  (mai #ink_3-dark, mai dentro <add>)
 - aggiunta prudenziale scura tardiva T3: <add hand="#ink_3-dark">…</add>
 Non promuovere una rdg a lem senza istruzione dell'editore.
@@ -175,6 +175,7 @@ jing tei/text/schema/castello-anima-teiText.rng resolved.xml   # RelaxNG derivat
 # 4. Le guardie del testo, le stesse di validate-text.yml (sul modulo, xi:include NON risolto)
 python3 .github/workflows/scripts/odd_consistency_guard.py
 python3 .github/workflows/scripts/rubriche_bands_guard.py
+python3 .github/workflows/scripts/odd_rng_sync_guard.py
 python3 .github/workflows/scripts/e2_guard.py            "$TEXT" "$TAX"
 python3 .github/workflows/scripts/cooccurrence_guard.py  "$TEXT" "$TAX"   # $TAX esplicito = stessa tassonomia di e2
 python3 .github/workflows/scripts/cit_glossa_guard.py    "$TEXT"
@@ -472,7 +473,7 @@ Output: the ana="…" attribute only + 1 line of rationale per non-obvious axis.
 **PROMPT**:
 ```
 Encode the SUBSTANTIVE authorial work on this passage (see teiText-guida-codifica.md). Genetic apparatus goes ONLY inside <app>; purely graphic corrections are NOT marked (silent normalisation):
-- substantive authorial variant (addition/deletion/substitution): <app><lem wit="#txt-c">…</lem><rdg wit="#txt-b0" varSeq="n"><subst><del>…</del><add>…</add></subst></rdg></app>  (del/subst with @hand/@place go INSIDE the rdg; an add accepted into the text goes in the lem, with an empty rdg)
+- substantive authorial variant (addition/deletion/substitution): <app><lem wit="#txt-c">…</lem><rdg wit="#txt-b0"><subst><del>…</del><add>…</add></subst></rdg></app>  (del/subst with @hand/@place go INSIDE the rdg; an add accepted into the text goes in the lem, with an empty rdg)
 - brown re-inking T0→T1: <retrace hand="#ink_1">…</retrace>  (never #ink_3-dark, never inside <add>)
 - late cautionary dark addition T3: <add hand="#ink_3-dark">…</add>
 Do not promote a rdg to lem without the editor's instruction.
@@ -562,6 +563,7 @@ jing tei/text/schema/castello-anima-teiText.rng resolved.xml   # RelaxNG derived
 # 4. The text guards, the same as validate-text.yml (on the module, xi:include NOT resolved)
 python3 .github/workflows/scripts/odd_consistency_guard.py
 python3 .github/workflows/scripts/rubriche_bands_guard.py
+python3 .github/workflows/scripts/odd_rng_sync_guard.py
 python3 .github/workflows/scripts/e2_guard.py            "$TEXT" "$TAX"
 python3 .github/workflows/scripts/cooccurrence_guard.py  "$TEXT" "$TAX"   # explicit $TAX = same taxonomy as e2
 python3 .github/workflows/scripts/cit_glossa_guard.py    "$TEXT"

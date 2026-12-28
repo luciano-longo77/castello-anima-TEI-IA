@@ -19,25 +19,25 @@
 | elemento | n | con `@hand` | con `@cert` |
 |---|---:|---:|---:|
 | `add` | 71 | 71 | 7 |
-| `del` | 96 | 96 | 0 |
+| `del` | 98 | 98 | 0 |
 | `subst` | 16 | 0 | 0 |
 | `retrace` | 51 | 51 | 33 |
 | `gap` | 67 | 0 | 0 |
 | `unclear` | 6 | 0 | 0 |
-| `supplied` | 200 | 0 | 200 |
+| `supplied` | 203 | 0 | 203 |
 
 ### 1.1 Dettaglio dei valori
 
 | attributo | valori (conteggio) |
 |---|---|
-| `del/@type` | `correction` (20) · `deletion` (62) |
-| `del/@rend` | `strikethrough` (76) |
-| `del/@place` | `inline` (74) |
+| `del/@type` | `correction` (20) · `deletion` (64) |
+| `del/@rend` | `strikethrough` (78) |
+| `del/@place` | `inline` (76) |
 | `add/@type` | `addition` (8) · `substitution` (18) |
 | `add/@place` | `bottom` (1) · `infralinear` (2) · `inline` (17) · `margin` (3) · `margin-bottom` (1) · `margin-left` (9) · `margin-right` (9) · `supralinear` (21) |
 | `gap/@reason` | `cancelled` (1) · `hole` (24) · `illegible` (42) |
 | `gap/@unit` | `char` (59) · `chars` (2) · `word` (6) |
-| `supplied/@reason` | `damage` (13) · `editorial` (5) · `heading-omitted` (1) · `hole` (161) · `illegible` (3) · `omitted` (7) · `stain` (10) |
+| `supplied/@reason` | `damage` (13) · `editorial` (5) · `heading-omitted` (1) · `hole` (164) · `illegible` (3) · `omitted` (7) · `stain` (10) |
 | `retrace/@hand` | `#ink_1` (51) |
 | `retrace/@cert` | `medium` (33) |
 
@@ -178,383 +178,388 @@
 | 125 | `del` | 170v | seg-b3-c6p17-fede-prattica-guardia | deletion | #ink_1 |  |  |
 | 126 | `del` | 170v | seg-b3-c6p21-braggia-similitudine | deletion | #ink_1 |  |  |
 | 127 | `del` | 171v | seg-b3-c6p26-esposti-guardia | deletion | #ink_1 |  |  |
-| 128 | `del` | 172v | seg-b3-c6p33-puo-cadere-guardia | deletion | #ink_1 |  |  |
-| 129 | `del` | 173v | seg-b3-c7p9-precisazione-operare-participatione | deletion | #ink_1 |  | ed |
-| 130 | `del` | 174r | seg-b3-c7p14-precisazione-impossibilita-peccato | deletion | #ink_1 |  |  |
-| 131 | `del` | 174v | seg-b3-c7p21-similitudine-cera-sole | deletion | #ink_1 |  | per |
-| 132 | `del` | 175r | seg-b3-c7p22-fiamma-fuoco | deletion | #ink_1 |  | ap |
-| 133 | `del` | 175r | seg-b3-c7p24-conclusione-precisazione-nature | deletion | #ink_1 |  | pop |
-| 134 | `del` | 175v | - | deletion | #ink_1 |  | se |
-| 135 | `del` | 176v | seg-b3-c8p8-distrattioni | deletion | #ink_1 |  | co |
-| 136 | `del` | 176v | seg-b3-c8p10-quattroparti | correction | #ink_1 |  | e |
-| 137 | `del` | 177v | seg-b3-c8p18-bocca-sostanza | deletion | #ink_1 |  | d |
-| 138 | `del` | 177v | seg-b3-c8p19-contatto-gloria | deletion | #ink_1 |  | intende |
-| 139 | `del` | 178r | seg-b3-c8p21-esorto-hore | deletion | #ink_1 |  | t |
-| 140 | `del` | 178r | seg-b3-c8p21-sicurta-cadute | deletion | #ink_1 |  | , |
-| 141 | `del` | 179r | seg-b3-c8p25-estremi-sole | deletion | #ink_1 |  |  |
-| 142 | `del` | 179r | seg-b3-c8p25-propria-stima | deletion | #ink_1 |  | che |
-| 143 | `del` | 182v | seg-b3-c10p7-precisazione-perseveranza | deletion | #ink_1 |  |  |
+| 128 | `del` | 172v | seg-b3-c6p33-puo-cadere-guardia | deletion | #ink_1 |  | Dio |
+| 129 | `del` | 172v | seg-b3-c6p33-puo-cadere-guardia | deletion | #ink_1 |  |  |
+| 130 | `del` | 173v | seg-b3-c7p9-precisazione-operare-participatione | deletion | #ink_1 |  | ed |
+| 131 | `del` | 174r | seg-b3-c7p14-precisazione-impossibilita-peccato | deletion | #ink_1 |  |  |
+| 132 | `del` | 174v | seg-b3-c7p21-similitudine-cera-sole | deletion | #ink_1 |  | per |
+| 133 | `del` | 175r | seg-b3-c7p22-fiamma-fuoco | deletion | #ink_1 |  | ap |
+| 134 | `del` | 175r | seg-b3-c7p24-conclusione-precisazione-nature | deletion | #ink_1 |  | pop |
+| 135 | `del` | 175v | - | deletion | #ink_1 |  | se |
+| 136 | `del` | 176v | seg-b3-c8p8-distrattioni | deletion | #ink_1 |  | co |
+| 137 | `del` | 176v | seg-b3-c8p10-quattroparti | correction | #ink_1 |  | e |
+| 138 | `del` | 177v | seg-b3-c8p18-bocca-sostanza | deletion | #ink_1 |  | d |
+| 139 | `del` | 177v | seg-b3-c8p19-contatto-gloria | deletion | #ink_1 |  | intende |
+| 140 | `del` | 178r | seg-b3-c8p21-esorto-hore | deletion | #ink_1 |  | t |
+| 141 | `del` | 178r | seg-b3-c8p21-sicurta-cadute | deletion | #ink_1 |  | , |
+| 142 | `del` | 179r | seg-b3-c8p25-estremi-sole | deletion | #ink_1 |  |  |
+| 143 | `del` | 179r | seg-b3-c8p25-propria-stima | deletion | #ink_1 |  | che |
 | 144 | `del` | 182v | seg-b3-c10p7-precisazione-perseveranza | deletion | #ink_1 |  |  |
-| 145 | `del` | 183r | seg-b3-c10p8-riequilibrio-fatica | deletion | #ink_1 |  |  |
-| 146 | `del` | 193r | seg-b3-c12p2-atteggiare-acquisita | correction | #ink_1 |  | a |
-| 147 | `del` | 193r | seg-b3-c12p2-atteggiare-acquisita | correction | #ink_1 |  | e |
-| 148 | `del` | 193r | seg-b3-c12p3-ricevere-consenso | deletion | #ink_1 |  | con |
-| 149 | `del` | 193r | seg-b3-c12p4-addormentarsi-amato | deletion | #ink_1 |  |  |
-| 150 | `del` | 193v | seg-b3-c12p5-atti-continui | deletion | #ink_1 |  | per |
-| 151 | `del` | 193v | seg-b3-c12p7-otio-possesso | deletion | #ink_1 |  | f |
-| 152 | `del` | 193v | seg-b3-c12p7-otio-possesso | deletion | #ink_1 |  | sopr. |
-| 153 | `del` | 195v | seg-b3-c14p5-sapienza-agonia | deletion | #ink_1 |  | s'an |
-| 154 | `del` | 195v | seg-b3-c14p6-ombra-certezza | deletion | #ink_1 |  |  |
-| 155 | `del` | 201r | seg-b3-c16p28-niente-trasformatione | deletion | #ink_1 |  |  |
-| 156 | `del` | 202r | seg-b3-c16p37-certezza-niente | deletion | #ink_1 |  |  |
-| 157 | `del` | 207v | seg-b3-c19p4-definizione-amicitia | deletion | #ink_1 |  | super |
-| 158 | `del` | 208v | seg-b3-c19p11-riepilogo-gradi | deletion | #ink_1 |  | super |
-| 159 | `del` | 221r | seg-b3-c24p16-glossa-humanita | deletion | #ink_3-dark |  | G |
-| 160 | `del` | 246r | seg-b3-c34p1-distinzione-crocifisso | deletion | #ink_1 |  | di Dio |
-| 161 | `del` | 246r | seg-b3-c34p1-distinzione-crocifisso | deletion | #ink_1 |  | detta |
-| 162 | `del` | 248v | seg-b3-c34p17-olimpo-altezza | deletion | #ink_1 |  | t |
-| 163 | `del` | 257v | seg-b3-c38p9-brama-padre-preghiera | deletion | #ink_1 |  |  |
-| 164 | `del` | 258r | seg-b3-c38p13-persecutione-terzapersona | deletion | #ink_1 |  | tanti |
-| 165 | `del` | 258v | seg-b3-c38p18-fede-oscurata | deletion | #ink_1 |  |  |
-| 166 | `del` | 258v | seg-b3-c38p19-perdita-fede | deletion | #ink_1 |  |  |
-| 167 | `del` | 262r | - | deletion | #ink_1 |  | trigesimo |
-| 168 | `subst` | 1r | seg-b1-c1p1-miseria-creato |  |  |  |  |
-| 169 | `subst` | 14r | seg-b1-c6p5-obedienza-penitenza |  |  |  |  |
-| 170 | `subst` | 159v | seg-b3-c2p1-obbedienza-incipit |  |  |  |  |
-| 171 | `subst` | 160v | seg-b3-c2p10-linguaggio-oscuro |  |  |  |  |
-| 172 | `subst` | 161v | seg-b3-c2p16-silentio-non-parla |  |  |  |  |
-| 173 | `subst` | 161v | seg-b3-c2p19-demonio-escluso |  |  |  |  |
-| 174 | `subst` | 162r | seg-b3-c3p1-ripugnanza |  |  |  |  |
-| 175 | `subst` | 162v | seg-b3-c3p1-ripugnanza |  |  |  |  |
-| 176 | `subst` | 162v | seg-b3-c3p1-esortazione |  |  |  |  |
-| 177 | `subst` | 163v | seg-b3-c3p7-declaratio-verita |  |  |  |  |
-| 178 | `subst` | 163v | seg-b3-c3p7-declaratio-verita |  |  |  |  |
-| 179 | `subst` | 165r | seg-b3-c4p5-precisatio-sospensione |  |  |  |  |
-| 180 | `subst` | 167r | seg-b3-c5p7-amore-prossimo |  |  |  |  |
-| 181 | `subst` | 176v | seg-b3-c8p10-quattroparti |  |  |  |  |
-| 182 | `subst` | 193r | seg-b3-c12p2-atteggiare-acquisita |  |  |  |  |
-| 183 | `subst` | 193r | seg-b3-c12p2-atteggiare-acquisita |  |  |  |  |
-| 184 | `retrace` | 159v | seg-b3-c2p2-fondo-anima |  | #ink_1 | medium | tem |
-| 185 | `retrace` | 160v | seg-b3-c2p10-linguaggio-oscuro |  | #ink_1 | medium | è |
-| 186 | `retrace` | 163r | seg-b3-c3p4-fondoraccolto |  | #ink_1 | medium | tom |
-| 187 | `retrace` | 163r | seg-b3-c3p5-chiarezza |  | #ink_1 | medium | te |
-| 188 | `retrace` | 163v | seg-b3-c3p7-declaratio-verita |  | #ink_1 | medium | u |
-| 189 | `retrace` | 164r | seg-b3-c3p9-fortezza |  | #ink_1 | medium | e |
-| 190 | `retrace` | 164r | seg-b3-c3p11-comunicazione |  | #ink_1 | medium | r |
-| 191 | `retrace` | 164v | seg-b3-c3p13-santotio |  | #ink_1 | medium | m |
-| 192 | `retrace` | 164v | seg-b3-c3p13-santotio |  | #ink_1 | medium | n |
-| 193 | `retrace` | 164v | seg-b3-c3p14-mirabilia |  | #ink_1 | medium | mino |
-| 194 | `retrace` | 164v | seg-b3-c4p2-attuale-habituale |  | #ink_1 | medium | l |
-| 195 | `retrace` | 165r | seg-b3-c4p3-ineffabilita-labirinto |  | #ink_1 | medium | c |
-| 196 | `retrace` | 165r | seg-b3-c4p3-ineffabilita-labirinto |  | #ink_1 | medium | n |
-| 197 | `retrace` | 165r | seg-b3-c4p7-nuova-caccia-vecchia |  | #ink_1 | medium | s |
-| 198 | `retrace` | 166v | seg-b3-c5p6-cessano-zeli |  | #ink_1 | medium | z |
-| 199 | `retrace` | 167v | seg-b3-c5p12-affetti-persi |  | #ink_1 | medium | a |
-| 200 | `retrace` | 169r | seg-b3-c6p8-innocenza-guardia |  | #ink_1 |  | b |
-| 201 | `retrace` | 170v | seg-b3-c6p17-fede-prattica-guardia |  | #ink_1 |  | l |
-| 202 | `retrace` | 170v | seg-b3-c6p20-consumazione-dolce |  | #ink_1 |  | n |
-| 203 | `retrace` | 170v | seg-b3-c6p20-consumazione-dolce |  | #ink_1 |  | t |
-| 204 | `retrace` | 170v | seg-b3-c6p21-braggia-similitudine |  | #ink_1 |  | p |
-| 205 | `retrace` | 170v | seg-b3-c6p21-braggia-similitudine |  | #ink_1 |  | g |
-| 206 | `retrace` | 170v | seg-b3-c6p22-fiamma-estasi |  | #ink_1 |  | m |
-| 207 | `retrace` | 172v | seg-b3-c6p33-puo-cadere-guardia |  | #ink_1 |  | in |
-| 208 | `retrace` | 174r | seg-b3-c7p15-similitudine-omicida |  | #ink_1 |  | n |
-| 209 | `retrace` | 174r | seg-b3-c7p15-similitudine-omicida |  | #ink_1 |  | n |
-| 210 | `retrace` | 175v | seg-b3-c8p1-secretum |  | #ink_1 | medium | c |
-| 211 | `retrace` | 175v | seg-b3-c8p1-secretum |  | #ink_1 | medium | m |
-| 212 | `retrace` | 176r | seg-b3-c8p3-morte-vitanuova |  | #ink_1 | medium | m |
-| 213 | `retrace` | 176r | seg-b3-c8p4-riequilibrio-vita |  | #ink_1 | medium | r |
-| 214 | `retrace` | 176r | seg-b3-c8p4-riequilibrio-vita |  | #ink_1 | medium | m |
-| 215 | `retrace` | 176r | seg-b3-c8p4-riequilibrio-vita |  | #ink_1 | medium | t |
-| 216 | `retrace` | 176r | seg-b3-c8p4-riequilibrio-vita |  | #ink_1 | medium | n |
-| 217 | `retrace` | 176r | seg-b3-c8p6-sensi-sposalitio |  | #ink_1 | medium | nn |
-| 218 | `retrace` | 176v | seg-b3-c8p7-navicella |  | #ink_1 | medium | c |
-| 219 | `retrace` | 176v | seg-b3-c8p7-navicella |  | #ink_1 | medium | n |
-| 220 | `retrace` | 176v | seg-b3-c8p7-navicella |  | #ink_1 | medium | n |
-| 221 | `retrace` | 177r | seg-b3-c8p15-lambino |  | #ink_1 | medium | lambino |
-| 222 | `retrace` | 177v | seg-b3-c8p19-contatto-gloria |  | #ink_1 | medium | tinuo |
-| 223 | `retrace` | 177v | seg-b3-c8p19-contatto-gloria |  | #ink_1 | medium | co |
-| 224 | `retrace` | 177v | seg-b3-c8p20-cella-chiarezza |  | #ink_1 | medium | ricittavolo |
-| 225 | `retrace` | 177v | seg-b3-c8p20-cella-chiarezza |  | #ink_1 | medium | co |
-| 226 | `retrace` | 178r | seg-b3-c8p21-esorto-hore |  | #ink_1 | medium | scu |
-| 227 | `retrace` | 197v | seg-b3-c16p6-carne-con-carne |  | #ink_1 |  | c |
-| 228 | `retrace` | 198v | seg-b3-c16p15-molte-strade |  | #ink_1 |  | r |
-| 229 | `retrace` | 199v | seg-b3-c16p21-mutazione-desiderio |  | #ink_1 |  | m |
-| 230 | `retrace` | 199v | seg-b3-c16p21-mutazione-desiderio |  | #ink_1 |  | t |
-| 231 | `retrace` | 200v | seg-b3-c16p26-festa-sensi |  | #ink_1 |  | e |
-| 232 | `retrace` | 202r | seg-b3-c16p37-certezza-niente |  | #ink_1 |  | e |
-| 233 | `retrace` | 219v | seg-b3-c24p2-timore-naturale |  | #ink_1 |  | d |
-| 234 | `retrace` | 220v | seg-b3-c24p13-fiducia-abbandono |  | #ink_1 |  | men |
-| 235 | `gap` | 3v | seg-b1-c2p14-claustrati-secolari | cancelled |  |  |  |
-| 236 | `gap` | 6r | seg-b1-c4p4-adoperarsi-notte | illegible |  |  |  |
-| 237 | `gap` | 10v | seg-b1-c5p11-fondamento-castello | illegible |  |  |  |
-| 238 | `gap` | 11r | seg-b1-c5p16-non-dar-parere | illegible |  |  |  |
-| 239 | `gap` | 12r | seg-b1-c5p31-parola-ingioriosa | illegible |  |  |  |
-| 240 | `gap` | 12r | seg-b1-c5p31-parola-ingioriosa | illegible |  |  |  |
-| 241 | `gap` | 12r | seg-b1-c5p33-finta-humilta | illegible |  |  |  |
-| 242 | `gap` | 12v | seg-b1-c5p38-humilta-vera-quiete | illegible |  |  |  |
-| 243 | `gap` | 12v | seg-b1-c5p41-rimedi-padre | illegible |  |  |  |
-| 244 | `gap` | 13v | seg-b1-c5p61-comperatione-fine | illegible |  |  |  |
-| 245 | `gap` | 14r | seg-b1-c6p4-desiderio-sudita | illegible |  |  |  |
-| 246 | `gap` | 23r | seg-b1-c11p58-carita-cura | hole |  |  |  |
-| 247 | `gap` | 145v | seg-b2-c21p9-resta-il-male | illegible |  |  |  |
-| 248 | `gap` | 152v | seg-b2-c21p36-protesta | illegible |  |  |  |
-| 249 | `gap` | 159r | seg-b3-c1p10-unione-velata | illegible |  |  |  |
-| 250 | `gap` | 159r | - | hole |  |  |  |
-| 251 | `gap` | 159v | seg-b3-c2p3-comparatione-teresa | illegible |  |  |  |
-| 252 | `gap` | 160r | seg-b3-c2p6-differenza-raccoglimento | illegible |  |  |  |
-| 253 | `gap` | 161r | seg-b3-c2p13-castellano-secreto | illegible |  |  |  |
-| 254 | `gap` | 161r | seg-b3-c2p15-comunicazione-diretta | illegible |  |  |  |
-| 255 | `gap` | 162v | seg-b3-c3p1-santamadre | hole |  |  |  |
-| 256 | `gap` | 163r | seg-b3-c3p5-propriastima | hole |  |  |  |
-| 257 | `gap` | 163v | seg-b3-c3p7-statuette | hole |  |  |  |
-| 258 | `gap` | 163v | seg-b3-c3p7-magnificar | hole |  |  |  |
-| 259 | `gap` | 164r | seg-b3-c3p12-linguaggio | illegible |  |  |  |
-| 260 | `gap` | 164v | seg-b3-c3p14-mirabilia | hole |  |  |  |
-| 261 | `gap` | 164v | seg-b3-c3p14-mirabilia | hole |  |  |  |
-| 262 | `gap` | 167r | seg-b3-c5p9-non-desiderar-morte | hole |  |  |  |
-| 263 | `gap` | 168r | seg-b3-c6p3-morire-spogliarsi | illegible |  |  |  |
-| 264 | `gap` | 168r | seg-b3-c6p4-fomite-peccato | hole |  |  |  |
-| 265 | `gap` | 169r | seg-b3-c6p8-innocenza-guardia | illegible |  |  |  |
-| 266 | `gap` | 169r | seg-b3-c6p8-innocenza-guardia | illegible |  |  |  |
-| 267 | `gap` | 169r | seg-b3-c6p8b-mondo-beati | illegible |  |  |  |
-| 268 | `gap` | 169r | seg-b3-c6p9-discernimento-guardia | illegible |  |  |  |
-| 269 | `gap` | 169r | seg-b3-c6p9-discernimento-guardia | illegible |  |  |  |
-| 270 | `gap` | 170r | seg-b3-c6p15-adamo-guardia | hole |  |  |  |
-| 271 | `gap` | 170r | seg-b3-c6p15-adamo-guardia | illegible |  |  |  |
-| 272 | `gap` | 170v | seg-b3-c6p17-fede-prattica-guardia | illegible |  |  |  |
-| 273 | `gap` | 170v | seg-b3-c6p21-braggia-similitudine | illegible |  |  |  |
-| 274 | `gap` | 171v | seg-b3-c6p26-esposti-guardia | illegible |  |  |  |
-| 275 | `gap` | 177v | seg-b3-c8p18-bocca-sostanza | hole |  |  |  |
-| 276 | `gap` | 178r | seg-b3-c8p21-esorto-hore | illegible |  |  |  |
-| 277 | `gap` | 179r | seg-b3-c8p25-estremi-sole | illegible |  |  |  |
-| 278 | `gap` | 179r | seg-b3-c8p25-propria-stima | illegible |  |  |  |
-| 279 | `gap` | 182v | seg-b3-c10p7-precisazione-perseveranza | illegible |  |  |  |
-| 280 | `gap` | 182v | seg-b3-c10p7-precisazione-perseveranza | illegible |  |  |  |
-| 281 | `gap` | 183r | seg-b3-c10p8-riequilibrio-fatica | illegible |  |  |  |
-| 282 | `gap` | 193r | seg-b3-c12p4-addormentarsi-amato | illegible |  |  |  |
-| 283 | `gap` | 195v | seg-b3-c14p6-ombra-certezza | illegible |  |  |  |
-| 284 | `gap` | 198v | seg-b3-c16p13-esperienza-propria | hole |  |  |  |
-| 285 | `gap` | 201r | seg-b3-c16p28-niente-trasformatione | illegible |  |  |  |
-| 286 | `gap` | 202r | seg-b3-c16p37-certezza-niente | illegible |  |  |  |
-| 287 | `gap` | 202v | seg-b3-c16p39-capi-eresia | illegible |  |  |  |
-| 288 | `gap` | 221r | seg-b3-c24p16-glossa-humanita | hole |  |  |  |
-| 289 | `gap` | 246v | seg-b3-c34p3-identita-distinte | hole |  |  |  |
-| 290 | `gap` | 248v | seg-b3-c34p17-olimpo-altezza | illegible |  |  |  |
-| 291 | `gap` | 257v | seg-b3-c38p9-brama-padre-preghiera | illegible |  |  |  |
-| 292 | `gap` | 258v | seg-b3-c38p18-fede-oscurata | illegible |  |  |  |
-| 293 | `gap` | 261r | seg-b3-c39p16-annichilazione-insensibile | hole |  |  |  |
-| 294 | `gap` | 261v | seg-b3-c39p19-ricchezza-virtu | hole |  |  |  |
-| 295 | `gap` | 262v | seg-b3-c40p3-sonno-corpo | hole |  |  |  |
-| 296 | `gap` | 262v | seg-b3-c40p3-sonno-corpo | hole |  |  |  |
+| 145 | `del` | 182v | seg-b3-c10p7-precisazione-perseveranza | deletion | #ink_1 |  |  |
+| 146 | `del` | 183r | seg-b3-c10p8-riequilibrio-fatica | deletion | #ink_1 |  |  |
+| 147 | `del` | 193r | seg-b3-c12p2-atteggiare-acquisita | correction | #ink_1 |  | a |
+| 148 | `del` | 193r | seg-b3-c12p2-atteggiare-acquisita | correction | #ink_1 |  | e |
+| 149 | `del` | 193r | seg-b3-c12p3-ricevere-consenso | deletion | #ink_1 |  | con |
+| 150 | `del` | 193r | seg-b3-c12p4-addormentarsi-amato | deletion | #ink_1 |  |  |
+| 151 | `del` | 193v | seg-b3-c12p5-atti-continui | deletion | #ink_1 |  | per |
+| 152 | `del` | 193v | seg-b3-c12p7-otio-possesso | deletion | #ink_1 |  | f |
+| 153 | `del` | 193v | seg-b3-c12p7-otio-possesso | deletion | #ink_1 |  | sopr. |
+| 154 | `del` | 195v | seg-b3-c14p5-sapienza-agonia | deletion | #ink_1 |  | s'an |
+| 155 | `del` | 195v | seg-b3-c14p6-ombra-certezza | deletion | #ink_1 |  |  |
+| 156 | `del` | 201r | seg-b3-c16p28-niente-trasformatione | deletion | #ink_1 |  |  |
+| 157 | `del` | 202r | seg-b3-c16p37-certezza-niente | deletion | #ink_1 |  |  |
+| 158 | `del` | 207v | seg-b3-c19p4-definizione-amicitia | deletion | #ink_1 |  | super |
+| 159 | `del` | 208v | seg-b3-c19p11-riepilogo-gradi | deletion | #ink_1 |  | super |
+| 160 | `del` | 221r | seg-b3-c24p16-glossa-humanita | deletion | #ink_3-dark |  | G |
+| 161 | `del` | 246r | seg-b3-c34p1-distinzione-crocifisso | deletion | #ink_1 |  | di Dio |
+| 162 | `del` | 246r | seg-b3-c34p1-distinzione-crocifisso | deletion | #ink_1 |  | detta |
+| 163 | `del` | 248v | seg-b3-c34p17-olimpo-altezza | deletion | #ink_1 |  | t |
+| 164 | `del` | 257v | seg-b3-c38p9-brama-padre-preghiera | deletion | #ink_1 |  |  |
+| 165 | `del` | 258r | seg-b3-c38p13-persecutione-terzapersona | deletion | #ink_1 |  | tanti |
+| 166 | `del` | 258v | seg-b3-c38p18-fede-oscurata | deletion | #ink_1 |  |  |
+| 167 | `del` | 258v | seg-b3-c38p19-perdita-fede | deletion | #ink_1 |  |  |
+| 168 | `del` | 262r | seg-b3-c39p20-salamandra | deletion | #ink_1 |  | Dio |
+| 169 | `del` | 262r | - | deletion | #ink_1 |  | trigesimo |
+| 170 | `subst` | 1r | seg-b1-c1p1-miseria-creato |  |  |  |  |
+| 171 | `subst` | 14r | seg-b1-c6p5-obedienza-penitenza |  |  |  |  |
+| 172 | `subst` | 159v | seg-b3-c2p1-obbedienza-incipit |  |  |  |  |
+| 173 | `subst` | 160v | seg-b3-c2p10-linguaggio-oscuro |  |  |  |  |
+| 174 | `subst` | 161v | seg-b3-c2p16-silentio-non-parla |  |  |  |  |
+| 175 | `subst` | 161v | seg-b3-c2p19-demonio-escluso |  |  |  |  |
+| 176 | `subst` | 162r | seg-b3-c3p1-ripugnanza |  |  |  |  |
+| 177 | `subst` | 162v | seg-b3-c3p1-ripugnanza |  |  |  |  |
+| 178 | `subst` | 162v | seg-b3-c3p1-esortazione |  |  |  |  |
+| 179 | `subst` | 163v | seg-b3-c3p7-declaratio-verita |  |  |  |  |
+| 180 | `subst` | 163v | seg-b3-c3p7-declaratio-verita |  |  |  |  |
+| 181 | `subst` | 165r | seg-b3-c4p5-precisatio-sospensione |  |  |  |  |
+| 182 | `subst` | 167r | seg-b3-c5p7-amore-prossimo |  |  |  |  |
+| 183 | `subst` | 176v | seg-b3-c8p10-quattroparti |  |  |  |  |
+| 184 | `subst` | 193r | seg-b3-c12p2-atteggiare-acquisita |  |  |  |  |
+| 185 | `subst` | 193r | seg-b3-c12p2-atteggiare-acquisita |  |  |  |  |
+| 186 | `retrace` | 159v | seg-b3-c2p2-fondo-anima |  | #ink_1 | medium | tem |
+| 187 | `retrace` | 160v | seg-b3-c2p10-linguaggio-oscuro |  | #ink_1 | medium | è |
+| 188 | `retrace` | 163r | seg-b3-c3p4-fondoraccolto |  | #ink_1 | medium | tom |
+| 189 | `retrace` | 163r | seg-b3-c3p5-chiarezza |  | #ink_1 | medium | te |
+| 190 | `retrace` | 163v | seg-b3-c3p7-declaratio-verita |  | #ink_1 | medium | u |
+| 191 | `retrace` | 164r | seg-b3-c3p9-fortezza |  | #ink_1 | medium | e |
+| 192 | `retrace` | 164r | seg-b3-c3p11-comunicazione |  | #ink_1 | medium | r |
+| 193 | `retrace` | 164v | seg-b3-c3p13-santotio |  | #ink_1 | medium | m |
+| 194 | `retrace` | 164v | seg-b3-c3p13-santotio |  | #ink_1 | medium | n |
+| 195 | `retrace` | 164v | seg-b3-c3p14-mirabilia |  | #ink_1 | medium | mino |
+| 196 | `retrace` | 164v | seg-b3-c4p2-attuale-habituale |  | #ink_1 | medium | l |
+| 197 | `retrace` | 165r | seg-b3-c4p3-ineffabilita-labirinto |  | #ink_1 | medium | c |
+| 198 | `retrace` | 165r | seg-b3-c4p3-ineffabilita-labirinto |  | #ink_1 | medium | n |
+| 199 | `retrace` | 165r | seg-b3-c4p7-nuova-caccia-vecchia |  | #ink_1 | medium | s |
+| 200 | `retrace` | 166v | seg-b3-c5p6-cessano-zeli |  | #ink_1 | medium | z |
+| 201 | `retrace` | 167v | seg-b3-c5p12-affetti-persi |  | #ink_1 | medium | a |
+| 202 | `retrace` | 169r | seg-b3-c6p8-innocenza-guardia |  | #ink_1 |  | b |
+| 203 | `retrace` | 170v | seg-b3-c6p17-fede-prattica-guardia |  | #ink_1 |  | l |
+| 204 | `retrace` | 170v | seg-b3-c6p20-consumazione-dolce |  | #ink_1 |  | n |
+| 205 | `retrace` | 170v | seg-b3-c6p20-consumazione-dolce |  | #ink_1 |  | t |
+| 206 | `retrace` | 170v | seg-b3-c6p21-braggia-similitudine |  | #ink_1 |  | p |
+| 207 | `retrace` | 170v | seg-b3-c6p21-braggia-similitudine |  | #ink_1 |  | g |
+| 208 | `retrace` | 170v | seg-b3-c6p22-fiamma-estasi |  | #ink_1 |  | m |
+| 209 | `retrace` | 172v | seg-b3-c6p33-puo-cadere-guardia |  | #ink_1 |  | in |
+| 210 | `retrace` | 174r | seg-b3-c7p15-similitudine-omicida |  | #ink_1 |  | n |
+| 211 | `retrace` | 174r | seg-b3-c7p15-similitudine-omicida |  | #ink_1 |  | n |
+| 212 | `retrace` | 175v | seg-b3-c8p1-secretum |  | #ink_1 | medium | c |
+| 213 | `retrace` | 175v | seg-b3-c8p1-secretum |  | #ink_1 | medium | m |
+| 214 | `retrace` | 176r | seg-b3-c8p3-morte-vitanuova |  | #ink_1 | medium | m |
+| 215 | `retrace` | 176r | seg-b3-c8p4-riequilibrio-vita |  | #ink_1 | medium | r |
+| 216 | `retrace` | 176r | seg-b3-c8p4-riequilibrio-vita |  | #ink_1 | medium | m |
+| 217 | `retrace` | 176r | seg-b3-c8p4-riequilibrio-vita |  | #ink_1 | medium | t |
+| 218 | `retrace` | 176r | seg-b3-c8p4-riequilibrio-vita |  | #ink_1 | medium | n |
+| 219 | `retrace` | 176r | seg-b3-c8p6-sensi-sposalitio |  | #ink_1 | medium | nn |
+| 220 | `retrace` | 176v | seg-b3-c8p7-navicella |  | #ink_1 | medium | c |
+| 221 | `retrace` | 176v | seg-b3-c8p7-navicella |  | #ink_1 | medium | n |
+| 222 | `retrace` | 176v | seg-b3-c8p7-navicella |  | #ink_1 | medium | n |
+| 223 | `retrace` | 177r | seg-b3-c8p15-lambino |  | #ink_1 | medium | lambino |
+| 224 | `retrace` | 177v | seg-b3-c8p19-contatto-gloria |  | #ink_1 | medium | tinuo |
+| 225 | `retrace` | 177v | seg-b3-c8p19-contatto-gloria |  | #ink_1 | medium | co |
+| 226 | `retrace` | 177v | seg-b3-c8p20-cella-chiarezza |  | #ink_1 | medium | ricittavolo |
+| 227 | `retrace` | 177v | seg-b3-c8p20-cella-chiarezza |  | #ink_1 | medium | co |
+| 228 | `retrace` | 178r | seg-b3-c8p21-esorto-hore |  | #ink_1 | medium | scu |
+| 229 | `retrace` | 197v | seg-b3-c16p6-carne-con-carne |  | #ink_1 |  | c |
+| 230 | `retrace` | 198v | seg-b3-c16p15-molte-strade |  | #ink_1 |  | r |
+| 231 | `retrace` | 199v | seg-b3-c16p21-mutazione-desiderio |  | #ink_1 |  | m |
+| 232 | `retrace` | 199v | seg-b3-c16p21-mutazione-desiderio |  | #ink_1 |  | t |
+| 233 | `retrace` | 200v | seg-b3-c16p26-festa-sensi |  | #ink_1 |  | e |
+| 234 | `retrace` | 202r | seg-b3-c16p37-certezza-niente |  | #ink_1 |  | e |
+| 235 | `retrace` | 219v | seg-b3-c24p2-timore-naturale |  | #ink_1 |  | d |
+| 236 | `retrace` | 220v | seg-b3-c24p13-fiducia-abbandono |  | #ink_1 |  | men |
+| 237 | `gap` | 3v | seg-b1-c2p14-claustrati-secolari | cancelled |  |  |  |
+| 238 | `gap` | 6r | seg-b1-c4p4-adoperarsi-notte | illegible |  |  |  |
+| 239 | `gap` | 10v | seg-b1-c5p11-fondamento-castello | illegible |  |  |  |
+| 240 | `gap` | 11r | seg-b1-c5p16-non-dar-parere | illegible |  |  |  |
+| 241 | `gap` | 12r | seg-b1-c5p31-parola-ingioriosa | illegible |  |  |  |
+| 242 | `gap` | 12r | seg-b1-c5p31-parola-ingioriosa | illegible |  |  |  |
+| 243 | `gap` | 12r | seg-b1-c5p33-finta-humilta | illegible |  |  |  |
+| 244 | `gap` | 12v | seg-b1-c5p38-humilta-vera-quiete | illegible |  |  |  |
+| 245 | `gap` | 12v | seg-b1-c5p41-rimedi-padre | illegible |  |  |  |
+| 246 | `gap` | 13v | seg-b1-c5p61-comperatione-fine | illegible |  |  |  |
+| 247 | `gap` | 14r | seg-b1-c6p4-desiderio-sudita | illegible |  |  |  |
+| 248 | `gap` | 23r | seg-b1-c11p58-carita-cura | hole |  |  |  |
+| 249 | `gap` | 145v | seg-b2-c21p9-resta-il-male | illegible |  |  |  |
+| 250 | `gap` | 152v | seg-b2-c21p36-protesta | illegible |  |  |  |
+| 251 | `gap` | 159r | seg-b3-c1p10-unione-velata | illegible |  |  |  |
+| 252 | `gap` | 159r | - | hole |  |  |  |
+| 253 | `gap` | 159v | seg-b3-c2p3-comparatione-teresa | illegible |  |  |  |
+| 254 | `gap` | 160r | seg-b3-c2p6-differenza-raccoglimento | illegible |  |  |  |
+| 255 | `gap` | 161r | seg-b3-c2p13-castellano-secreto | illegible |  |  |  |
+| 256 | `gap` | 161r | seg-b3-c2p15-comunicazione-diretta | illegible |  |  |  |
+| 257 | `gap` | 162v | seg-b3-c3p1-santamadre | hole |  |  |  |
+| 258 | `gap` | 163r | seg-b3-c3p5-propriastima | hole |  |  |  |
+| 259 | `gap` | 163v | seg-b3-c3p7-statuette | hole |  |  |  |
+| 260 | `gap` | 163v | seg-b3-c3p7-magnificar | hole |  |  |  |
+| 261 | `gap` | 164r | seg-b3-c3p12-linguaggio | illegible |  |  |  |
+| 262 | `gap` | 164v | seg-b3-c3p14-mirabilia | hole |  |  |  |
+| 263 | `gap` | 164v | seg-b3-c3p14-mirabilia | hole |  |  |  |
+| 264 | `gap` | 167r | seg-b3-c5p9-non-desiderar-morte | hole |  |  |  |
+| 265 | `gap` | 168r | seg-b3-c6p3-morire-spogliarsi | illegible |  |  |  |
+| 266 | `gap` | 168r | seg-b3-c6p4-fomite-peccato | hole |  |  |  |
+| 267 | `gap` | 169r | seg-b3-c6p8-innocenza-guardia | illegible |  |  |  |
+| 268 | `gap` | 169r | seg-b3-c6p8-innocenza-guardia | illegible |  |  |  |
+| 269 | `gap` | 169r | seg-b3-c6p8b-mondo-beati | illegible |  |  |  |
+| 270 | `gap` | 169r | seg-b3-c6p9-discernimento-guardia | illegible |  |  |  |
+| 271 | `gap` | 169r | seg-b3-c6p9-discernimento-guardia | illegible |  |  |  |
+| 272 | `gap` | 170r | seg-b3-c6p15-adamo-guardia | hole |  |  |  |
+| 273 | `gap` | 170r | seg-b3-c6p15-adamo-guardia | illegible |  |  |  |
+| 274 | `gap` | 170v | seg-b3-c6p17-fede-prattica-guardia | illegible |  |  |  |
+| 275 | `gap` | 170v | seg-b3-c6p21-braggia-similitudine | illegible |  |  |  |
+| 276 | `gap` | 171v | seg-b3-c6p26-esposti-guardia | illegible |  |  |  |
+| 277 | `gap` | 177v | seg-b3-c8p18-bocca-sostanza | hole |  |  |  |
+| 278 | `gap` | 178r | seg-b3-c8p21-esorto-hore | illegible |  |  |  |
+| 279 | `gap` | 179r | seg-b3-c8p25-estremi-sole | illegible |  |  |  |
+| 280 | `gap` | 179r | seg-b3-c8p25-propria-stima | illegible |  |  |  |
+| 281 | `gap` | 182v | seg-b3-c10p7-precisazione-perseveranza | illegible |  |  |  |
+| 282 | `gap` | 182v | seg-b3-c10p7-precisazione-perseveranza | illegible |  |  |  |
+| 283 | `gap` | 183r | seg-b3-c10p8-riequilibrio-fatica | illegible |  |  |  |
+| 284 | `gap` | 193r | seg-b3-c12p4-addormentarsi-amato | illegible |  |  |  |
+| 285 | `gap` | 195v | seg-b3-c14p6-ombra-certezza | illegible |  |  |  |
+| 286 | `gap` | 198v | seg-b3-c16p13-esperienza-propria | hole |  |  |  |
+| 287 | `gap` | 201r | seg-b3-c16p28-niente-trasformatione | illegible |  |  |  |
+| 288 | `gap` | 202r | seg-b3-c16p37-certezza-niente | illegible |  |  |  |
+| 289 | `gap` | 202v | seg-b3-c16p39-capi-eresia | illegible |  |  |  |
+| 290 | `gap` | 221r | seg-b3-c24p16-glossa-humanita | hole |  |  |  |
+| 291 | `gap` | 246v | seg-b3-c34p3-identita-distinte | hole |  |  |  |
+| 292 | `gap` | 248v | seg-b3-c34p17-olimpo-altezza | illegible |  |  |  |
+| 293 | `gap` | 257v | seg-b3-c38p9-brama-padre-preghiera | illegible |  |  |  |
+| 294 | `gap` | 258v | seg-b3-c38p18-fede-oscurata | illegible |  |  |  |
+| 295 | `gap` | 261r | seg-b3-c39p16-annichilazione-insensibile | hole |  |  |  |
+| 296 | `gap` | 261v | seg-b3-c39p19-ricchezza-virtu | hole |  |  |  |
 | 297 | `gap` | 262v | seg-b3-c40p3-sonno-corpo | hole |  |  |  |
 | 298 | `gap` | 262v | seg-b3-c40p3-sonno-corpo | hole |  |  |  |
 | 299 | `gap` | 262v | seg-b3-c40p3-sonno-corpo | hole |  |  |  |
 | 300 | `gap` | 262v | seg-b3-c40p3-sonno-corpo | hole |  |  |  |
 | 301 | `gap` | 262v | seg-b3-c40p3-sonno-corpo | hole |  |  |  |
-| 302 | `unclear` | 168r | seg-b3-c6p4-fomite-peccato | illegible |  |  | st |
-| 303 | `unclear` | 172v | seg-b3-c6p33-puo-cadere-guardia | illegible |  |  | ch |
-| 304 | `unclear` | 174r | seg-b3-c7p14-precisazione-impossibilita-peccato | illegible |  |  | P |
-| 305 | `unclear` | 174v | seg-b3-c7p17-glossa-fortezza-timore | illegible |  |  | lacciuto |
-| 306 | `unclear` | 219r | - | stain |  |  | emita |
-| 307 | `unclear` | 258v | seg-b3-c38p19-perdita-fede | stain |  |  | no |
-| 308 | `supplied` | 3r | seg-b1-c2p6-nemico-demonio | hole |  | high | r |
-| 309 | `supplied` | 3r | seg-b1-c2p7-tre-nemici | hole |  | high | n |
-| 310 | `supplied` | 3v | seg-b1-c2p8-citta-assediata | hole |  | high | ste |
-| 311 | `supplied` | 6v | seg-b1-c4p15-notte-necessaria | hole |  | high | ra |
-| 312 | `supplied` | 7v | seg-b1-c4p26-prima-purga-dura | hole |  | high | p |
-| 313 | `supplied` | 8r | seg-b1-c4p32-merito-bandiera | hole |  | high | p |
-| 314 | `supplied` | 9r | seg-b1-c4p47-san-paolo-vocatione | hole |  | high | co |
-| 315 | `supplied` | 9v | seg-b1-c4p55-temer-occasione | hole |  | high | ch |
-| 316 | `supplied` | 10r | seg-b1-c5p1-metafora-fondamento | hole |  | high | lo |
-| 317 | `supplied` | 10r | seg-b1-c5p3-cristo-peccatori | hole |  | high | u |
-| 318 | `supplied` | 10r | seg-b1-c5p3-cristo-peccatori | hole |  | high | m |
-| 319 | `supplied` | 10v | seg-b1-c5p3-cristo-peccatori | hole |  | medium | i |
-| 320 | `supplied` | 10v | seg-b1-c5p11-fondamento-castello | hole |  | high | nto |
-| 321 | `supplied` | 10v | seg-b1-c5p13-esterno-interno | hole |  | high | qu |
-| 322 | `supplied` | 11r | seg-b1-c5p19-mortificar-passioni | hole |  | high | re |
-| 323 | `supplied` | 11r | seg-b1-c5p20-anime-principianti | hole |  | high | o f |
-| 324 | `supplied` | 11v | seg-b1-c5p26-rammarico-quiete | hole |  | high | l |
-| 325 | `supplied` | 11v | seg-b1-c5p28-distacco-spirito | hole |  | high | i |
-| 326 | `supplied` | 12r | seg-b1-c5p28-distacco-spirito | omitted |  | high | ma |
-| 327 | `supplied` | 12r | seg-b1-c5p33-finta-humilta | hole |  | high | bil |
-| 328 | `supplied` | 12v | seg-b1-c5p41-rimedi-padre | hole |  | high | op |
-| 329 | `supplied` | 13r | seg-b1-c5p49-humilta-contrario | hole |  | high | m |
-| 330 | `supplied` | 13r | seg-b1-c5p51-voltare-mondo | hole |  | high | a |
-| 331 | `supplied` | 13v | seg-b1-c5p51-voltare-mondo | hole |  | high | à l' |
-| 332 | `supplied` | 14r | seg-b1-c6p5-obedienza-penitenza | hole |  | high | l |
-| 333 | `supplied` | 14r | seg-b1-c6p8-vite-santi | hole |  | high | d |
-| 334 | `supplied` | 14v | seg-b1-c6p16-approfittate-intelletto | hole |  | high | i |
-| 335 | `supplied` | 15r | seg-b1-c6p18-conclusione | omitted |  | high | t |
-| 336 | `supplied` | 20r | seg-b1-c11p3-fatiche-niente | hole |  | high | qui |
-| 337 | `supplied` | 20v | seg-b1-c11p13-mondo-schernisce | hole |  | high | lto |
-| 338 | `supplied` | 20v | seg-b1-c11p15-parole-aspre | hole |  | high | m |
-| 339 | `supplied` | 20v | seg-b1-c11p15-parole-aspre | hole |  | high | l |
-| 340 | `supplied` | 21r | seg-b1-c11p23-ripugnanza-merito | hole |  | high | li d |
-| 341 | `supplied` | 21v | seg-b1-c11p23-ripugnanza-merito | hole |  | high | l |
-| 342 | `supplied` | 21v | seg-b1-c11p30-obedienza-toglie | hole |  | high | gli |
-| 343 | `supplied` | 22r | seg-b1-c11p42-frutti-fanciulli | hole |  | high | al |
-| 344 | `supplied` | 22v | seg-b1-c11p50-contadino-diligente | hole |  | high | r |
-| 345 | `supplied` | 23r | seg-b1-c11p56-principianti-forze | hole |  | high | co |
-| 346 | `supplied` | 23r | seg-b1-c11p58-carita-cura | hole |  | medium | l |
-| 347 | `supplied` | 23r | seg-b1-c11p58-carita-cura | hole |  | high | tra |
-| 348 | `supplied` | 23v | seg-b1-c11p64-cieca-obedienza | hole |  | high | e |
-| 349 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | p |
-| 350 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | i e |
-| 351 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | a co |
-| 352 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | d h |
-| 353 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | e |
-| 354 | `supplied` | 66v | seg-b2-c2p9-secretum | stain |  | medium | i |
-| 355 | `supplied` | 70v | seg-b2-c3p8-proibir-lettura | omitted |  | medium | darà questo |
-| 356 | `supplied` | 71v | seg-b2-c3p15-non-humore | omitted |  | high | ta |
-| 357 | `supplied` | 73v | seg-b2-c4p8-enumerazione-sensi | stain |  | medium | ro |
-| 358 | `supplied` | 75r | seg-b2-c5p4-liberta-quiete | omitted |  | medium | a |
-| 359 | `supplied` | 75r | seg-b2-c5p4-liberta-quiete | omitted |  | medium | n |
-| 360 | `supplied` | 75r | seg-b2-c5p5-timor-di-dio | omitted |  | medium | s |
-| 361 | `supplied` | 75v | seg-b2-c5p8-dispositione-sponsale | stain |  | medium | qua |
-| 362 | `supplied` | 80v | seg-b2-c7p1-raccoglimento-quiete | editorial |  | medium | isc |
-| 363 | `supplied` | 81v | seg-b2-c7p4-sameritana | stain |  | medium | ia |
-| 364 | `supplied` | 82r | seg-b2-c7p10-sensi-non-persi | stain |  | medium | ora |
-| 365 | `supplied` | 82v | seg-b2-c7p10-volonta-fragilta | editorial |  | medium | con |
-| 366 | `supplied` | 83r | seg-b2-c7p17-volonta-opera | editorial |  | medium | a |
-| 367 | `supplied` | 84r | seg-b2-c7p21-terza-sospensione | editorial |  | medium | o |
-| 368 | `supplied` | 86r | seg-b2-c7p35-effetti-falsi | editorial |  | medium | a |
-| 369 | `supplied` | 88r | seg-b2-c8p3-abbandono-corpo | stain |  | high | e |
-| 370 | `supplied` | 92r | seg-b2-c8p13-unione-attuale | stain |  | high | ua |
-| 371 | `supplied` | 94v | seg-b2-c8p17-uscita-effetti | hole |  | high | to |
-| 372 | `supplied` | 104v | seg-b2-c9p8-gelosia | illegible |  | medium | 'a |
-| 373 | `supplied` | 104v | seg-b2-c9p8-gelosia | illegible |  | medium | io |
-| 374 | `supplied` | 104v | seg-b2-c9p8-gelosia | illegible |  | medium | ge |
-| 375 | `supplied` | 108r | seg-b2-c9p32-chiusa-bassello | damage |  | high | co |
-| 376 | `supplied` | 108r | seg-b2-c9p32-chiusa-bassello | damage |  | high | utt |
-| 377 | `supplied` | 108v | seg-b2-c10p4-horto-aura | damage |  | medium | i |
-| 378 | `supplied` | 138r | - | heading-omitted |  | high | Capitolo vigesimo |
-| 379 | `supplied` | 138r | seg-b2-c20p3-artefice-fuoco | damage |  | medium | e |
-| 380 | `supplied` | 138r | seg-b2-c20p4-attonita-assorbita | damage |  | medium | sì |
-| 381 | `supplied` | 138v | seg-b2-c20p8-alligirimenti | damage |  | medium | nd |
-| 382 | `supplied` | 139r | seg-b2-c20p12-principi-sollievi | damage |  | medium | orti |
-| 383 | `supplied` | 139v | seg-b2-c20p18-scoltore-statua | damage |  | medium | bel |
-| 384 | `supplied` | 140r | seg-b2-c20p24-abbandono-unione | damage |  | medium | poi |
-| 385 | `supplied` | 141v | seg-b2-c20p39-olio-balsami | damage |  | medium | d |
-| 386 | `supplied` | 142r | seg-b2-c20p42-disciplina | damage |  | medium | ua |
-| 387 | `supplied` | 143r | seg-b2-c21p1-artefice-fuoco | hole |  | medium | r |
-| 388 | `supplied` | 144r | seg-b2-c21p6-tre-notti | hole |  | medium | c |
-| 389 | `supplied` | 145r | seg-b2-c21p6-tre-notti | hole |  | medium | rt |
-| 390 | `supplied` | 145v | seg-b2-c21p8-purga-passioni | damage |  | medium | delli sensi |
-| 391 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | tre |
-| 392 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | damage |  | low | supeditate |
-| 393 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | d |
-| 394 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | per |
-| 395 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | art |
-| 396 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | l |
-| 397 | `supplied` | 146r | seg-b2-c21p11-iam-hiems | hole |  | medium | er |
-| 398 | `supplied` | 147r | seg-b2-c21p14-statua-legno | hole |  | medium | r |
-| 399 | `supplied` | 147v | seg-b2-c21p16-purga-lunga | hole |  | medium | D |
-| 400 | `supplied` | 149r | seg-b2-c21p21-torniamo-patire | hole |  | medium | in |
-| 401 | `supplied` | 149v | seg-b2-c21p23-tentazioni-scrupoli | hole |  | medium | ca |
-| 402 | `supplied` | 151v | seg-b2-c21p31-contadino-prencipe | hole |  | medium | sa |
-| 403 | `supplied` | 152r | seg-b2-c21p33-abbandono-naturale | hole |  | medium | l |
-| 404 | `supplied` | 159r | - | hole |  | medium | e |
-| 405 | `supplied` | 160r | seg-b3-c2p5-sposo-quiete | hole |  | medium | e |
-| 406 | `supplied` | 160v | seg-b3-c2p12-castello-fondo | hole |  | medium | u |
-| 407 | `supplied` | 161r | seg-b3-c2p13-castellano-secreto | hole |  | medium | e |
-| 408 | `supplied` | 161v | seg-b3-c2p18-pace-continua | hole |  | medium | io |
-| 409 | `supplied` | 162r | seg-b3-c2p20-autonomia-direttore | hole |  | medium | a |
-| 410 | `supplied` | 162v | seg-b3-c3p1-santamadre | hole |  | medium | i |
-| 411 | `supplied` | 163r | seg-b3-c3p5-propriastima | hole |  | medium | nt |
-| 412 | `supplied` | 163v | seg-b3-c3p7-statuette | hole |  | medium | a |
-| 413 | `supplied` | 163v | seg-b3-c3p7-magnificar | hole |  | medium | i |
-| 414 | `supplied` | 164v | seg-b3-c3p14-mirabilia | hole |  | medium | modo |
-| 415 | `supplied` | 164v | seg-b3-c3p14-mirabilia | hole |  | medium | arse |
-| 416 | `supplied` | 165r | seg-b3-c4p8-conclusio | hole |  | medium | à |
-| 417 | `supplied` | 166v | seg-b3-c5p6-non-capace-pena | hole |  | medium | e |
-| 418 | `supplied` | 167r | seg-b3-c5p7-amore-prossimo | hole |  | medium | i |
-| 419 | `supplied` | 167r | seg-b3-c5p9-non-desiderar-morte | hole |  | medium | e |
-| 420 | `supplied` | 167r | seg-b3-c5p9-non-desiderar-morte | hole |  | medium | o |
-| 421 | `supplied` | 169r | seg-b3-c6p8-innocenza-guardia | hole |  | high | e |
-| 422 | `supplied` | 169r | seg-b3-c6p10-impassibilita-guardia | hole |  | high | a |
-| 423 | `supplied` | 169r | seg-b3-c6p10-impassibilita-guardia | hole |  | high | n |
-| 424 | `supplied` | 170r | seg-b3-c6p15-adamo-guardia | hole |  | high | à |
-| 425 | `supplied` | 170r | seg-b3-c6p15-adamo-guardia | hole |  | high | a |
-| 426 | `supplied` | 170v | seg-b3-c6p19-amor-sensibile-antitesi | stain |  | medium | n |
-| 427 | `supplied` | 170v | seg-b3-c6p19-amor-sensibile-antitesi | hole |  | medium | ano |
-| 428 | `supplied` | 173v | seg-b3-c7p7-glossa-impeccabilita-consenso | hole |  | medium | s |
-| 429 | `supplied` | 174v | seg-b3-c7p17-glossa-fortezza-timore | hole |  | low | deve temere |
-| 430 | `supplied` | 175v | seg-b3-c8p2-roma | hole |  | medium | v |
-| 431 | `supplied` | 177r | seg-b3-c8p15-lambino | hole |  | medium | a |
-| 432 | `supplied` | 177v | seg-b3-c8p18-bocca-sostanza | hole |  | medium | a |
-| 433 | `supplied` | 179r | seg-b3-c8p27-continua-oratione | hole |  | medium | oratione |
-| 434 | `supplied` | 197r | seg-b3-c16p3-distinzione-unione | hole |  | medium | c |
-| 435 | `supplied` | 200r | seg-b3-c16p25-allegoria-re | hole |  | medium | ret |
-| 436 | `supplied` | 200r | seg-b3-c16p25-allegoria-re | hole |  | medium | n |
-| 437 | `supplied` | 201r | seg-b3-c16p31-impossibile-cadere | hole |  | medium | a |
-| 438 | `supplied` | 201r | seg-b3-c16p31-impossibile-cadere | hole |  | medium | P |
-| 439 | `supplied` | 207r | seg-b3-c19p3-precisazione-gratia | hole |  | medium | e |
-| 440 | `supplied` | 207r | seg-b3-c19p3-precisazione-gratia | hole |  | medium | Anch |
-| 441 | `supplied` | 207v | seg-b3-c19p6-definizione-volonta | hole |  | medium | ra |
-| 442 | `supplied` | 207v | seg-b3-c19p6-definizione-volonta | hole |  | medium | e |
-| 443 | `supplied` | 207v | seg-b3-c19p6-definizione-volonta | hole |  | medium | ass |
-| 444 | `supplied` | 208r | seg-b3-c19p8-precisazione-contemplatione-infusa | hole |  | medium | g |
-| 445 | `supplied` | 208r | seg-b3-c19p8-precisazione-contemplatione-infusa | hole |  | medium | c |
-| 446 | `supplied` | 208r | seg-b3-c19p8-precisazione-contemplatione-infusa | hole |  | medium | re |
-| 447 | `supplied` | 209r | seg-b3-c19p16-precisazione-sposalitio-sostanza | hole |  | medium | sa |
-| 448 | `supplied` | 209r | seg-b3-c19p16-precisazione-sposalitio-sostanza | hole |  | medium | rl |
-| 449 | `supplied` | 209r | seg-b3-c19p16-precisazione-sposalitio-sostanza | hole |  | medium | iù |
-| 450 | `supplied` | 209v | seg-b3-c19p22-partecipazione-corpo | hole |  | medium | me |
-| 451 | `supplied` | 219r | - | hole |  | medium | enta |
-| 452 | `supplied` | 220v | seg-b3-c24p10-distinzione-interni | hole |  | medium | cu |
-| 453 | `supplied` | 220v | seg-b3-c24p12-abbandono-padre | hole |  | medium | n |
-| 454 | `supplied` | 220v | seg-b3-c24p14-critica-padri | hole |  | medium | c |
-| 455 | `supplied` | 221r | seg-b3-c24p16-glossa-humanita | hole |  | medium | esse |
-| 456 | `supplied` | 221r | seg-b3-c24p16-glossa-humanita | hole |  | medium | nza |
-| 457 | `supplied` | 221r | seg-b3-c24p16-glossa-humanita | hole |  | medium | star |
-| 458 | `supplied` | 242r | seg-b3-c32p2-incomincio | hole |  | medium | o pare |
-| 459 | `supplied` | 242r | seg-b3-c32p2-incomincio | hole |  | high | e |
-| 460 | `supplied` | 242r | seg-b3-c32p2-incomincio | hole |  | high | r |
-| 461 | `supplied` | 242r | seg-b3-c32p2-incomincio | hole |  | high | r |
-| 462 | `supplied` | 242r | seg-b3-c32p2-incognito-ineffabile | hole |  | high | a |
-| 463 | `supplied` | 242v | seg-b3-c32p2-incognito-ineffabile | hole |  | high | v |
-| 464 | `supplied` | 242v | seg-b3-c32p3-trasformazione-crocifisso | hole |  | high | l |
-| 465 | `supplied` | 242v | seg-b3-c32p5-notte-luce | hole |  | high | in |
-| 466 | `supplied` | 242v | seg-b3-c32p5-notte-luce | hole |  | high | è |
-| 467 | `supplied` | 246r | seg-b3-c34p1-distinzione-crocifisso | hole |  | high | croci |
-| 468 | `supplied` | 246r | seg-b3-c34p1-distinzione-crocifisso | hole |  | high | sì co |
-| 469 | `supplied` | 246r | seg-b3-c34p1-distinzione-crocifisso | hole |  | high | li |
-| 470 | `supplied` | 246v | seg-b3-c34p3-identita-distinte | hole |  | high | ù |
-| 471 | `supplied` | 247r | seg-b3-c34p7-effetti-taciuti | hole |  | high | ivon |
-| 472 | `supplied` | 247r | seg-b3-c34p7-effetti-taciuti | hole |  | high | no |
-| 473 | `supplied` | 248r | seg-b3-c34p13-tentatione-agostino | hole |  | high | i |
-| 474 | `supplied` | 248v | seg-b3-c34p18-silentio-comparazione | hole |  | high | ne |
-| 475 | `supplied` | 248v | seg-b3-c34p18-silentio-comparazione | stain |  | medium | e |
-| 476 | `supplied` | 256v | seg-b3-c38p4-aridita-continua | hole |  | high | vo |
-| 477 | `supplied` | 257r | seg-b3-c38p8-discernimento-brama | hole |  | high | ti |
-| 478 | `supplied` | 257v | seg-b3-c38p10-tantalo | hole |  | high | i |
-| 479 | `supplied` | 257v | seg-b3-c38p10-tantalo | hole |  | high | dre |
-| 480 | `supplied` | 257v | seg-b3-c38p11-benevolenza-honore | hole |  | high | he |
-| 481 | `supplied` | 257v | seg-b3-c38p13-persecutione-terzapersona | hole |  | high | ar |
-| 482 | `supplied` | 257v | seg-b3-c38p13-persecutione-terzapersona | hole |  | high | re |
-| 483 | `supplied` | 259r | seg-b3-c39p4-deificatione-imagine | hole |  | high | ic |
-| 484 | `supplied` | 259v | seg-b3-c39p5-precisazione-matrimonio | hole |  | medium | perita |
-| 485 | `supplied` | 260r | seg-b3-c39p12b-veemenza | hole |  | medium | tro si |
-| 486 | `supplied` | 260r | seg-b3-c39p12b-veemenza | hole |  | medium | dal |
-| 487 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | stain |  | medium | re |
-| 488 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | hole |  | high | d |
-| 489 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | hole |  | high | d in |
-| 490 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | hole |  | high | d a |
-| 491 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | hole |  | high | in |
-| 492 | `supplied` | 261r | seg-b3-c39p13-silentio-annientamento | hole |  | high | nel |
-| 493 | `supplied` | 261v | seg-b3-c39p19-ricchezza-virtu | hole |  | high | rtù |
-| 494 | `supplied` | 261v | seg-b3-c39p19-ricchezza-virtu | hole |  | high | st' |
-| 495 | `supplied` | 261v | seg-b3-c39p19-ricchezza-virtu | hole |  | high | é |
-| 496 | `supplied` | 262r | seg-b3-c39p20-salamandra | hole |  | medium | tan |
-| 497 | `supplied` | 262r | seg-b3-c40p2-cella-intima | hole |  | medium | p |
-| 498 | `supplied` | 262r | seg-b3-c40p2-cella-intima | hole |  | medium | ti |
-| 499 | `supplied` | 262r | seg-b3-c40p2-cella-intima | hole |  | medium | pro |
-| 500 | `supplied` | 262r | seg-b3-c40p2-cella-intima | hole |  | medium | ità |
-| 501 | `supplied` | 262v | seg-b3-c40p2-cella-intima | hole |  | medium | t |
-| 502 | `supplied` | 262v | seg-b3-c40p3-sonno-corpo | hole |  | medium | ugiato |
-| 503 | `supplied` | 262v | seg-b3-c40p3-sonno-corpo | hole |  | medium | ett |
-| 504 | `supplied` | 262v | seg-b3-c40p5-morte-apparente | hole |  | medium | a |
-| 505 | `supplied` | 262v | seg-b3-c40p5-morte-apparente | hole |  | medium | s |
-| 506 | `supplied` | 262v | seg-b3-c40p5-morte-apparente | hole |  | medium | a |
-| 507 | `supplied` | 262v | seg-b3-c40p5-morte-apparente | hole |  | medium | ho |
+| 302 | `gap` | 262v | seg-b3-c40p3-sonno-corpo | hole |  |  |  |
+| 303 | `gap` | 262v | seg-b3-c40p3-sonno-corpo | hole |  |  |  |
+| 304 | `unclear` | 168r | seg-b3-c6p4-fomite-peccato | illegible |  |  | st |
+| 305 | `unclear` | 172v | seg-b3-c6p33-puo-cadere-guardia | illegible |  |  | ch |
+| 306 | `unclear` | 174r | seg-b3-c7p14-precisazione-impossibilita-peccato | illegible |  |  | P |
+| 307 | `unclear` | 174v | seg-b3-c7p17-glossa-fortezza-timore | illegible |  |  | lacciuto |
+| 308 | `unclear` | 219r | - | stain |  |  | emita |
+| 309 | `unclear` | 258v | seg-b3-c38p19-perdita-fede | stain |  |  | no |
+| 310 | `supplied` | 3r | seg-b1-c2p6-nemico-demonio | hole |  | high | r |
+| 311 | `supplied` | 3r | seg-b1-c2p7-tre-nemici | hole |  | high | n |
+| 312 | `supplied` | 3v | seg-b1-c2p8-citta-assediata | hole |  | high | ste |
+| 313 | `supplied` | 6v | seg-b1-c4p15-notte-necessaria | hole |  | high | ra |
+| 314 | `supplied` | 7v | seg-b1-c4p26-prima-purga-dura | hole |  | high | p |
+| 315 | `supplied` | 8r | seg-b1-c4p32-merito-bandiera | hole |  | high | p |
+| 316 | `supplied` | 9r | seg-b1-c4p47-san-paolo-vocatione | hole |  | high | co |
+| 317 | `supplied` | 9v | seg-b1-c4p55-temer-occasione | hole |  | high | ch |
+| 318 | `supplied` | 10r | seg-b1-c5p1-metafora-fondamento | hole |  | high | lo |
+| 319 | `supplied` | 10r | seg-b1-c5p3-cristo-peccatori | hole |  | high | u |
+| 320 | `supplied` | 10r | seg-b1-c5p3-cristo-peccatori | hole |  | high | m |
+| 321 | `supplied` | 10v | seg-b1-c5p3-cristo-peccatori | hole |  | medium | i |
+| 322 | `supplied` | 10v | seg-b1-c5p11-fondamento-castello | hole |  | high | nto |
+| 323 | `supplied` | 10v | seg-b1-c5p13-esterno-interno | hole |  | high | qu |
+| 324 | `supplied` | 11r | seg-b1-c5p19-mortificar-passioni | hole |  | high | re |
+| 325 | `supplied` | 11r | seg-b1-c5p20-anime-principianti | hole |  | high | o f |
+| 326 | `supplied` | 11v | seg-b1-c5p26-rammarico-quiete | hole |  | high | l |
+| 327 | `supplied` | 11v | seg-b1-c5p28-distacco-spirito | hole |  | high | i |
+| 328 | `supplied` | 12r | seg-b1-c5p28-distacco-spirito | omitted |  | high | ma |
+| 329 | `supplied` | 12r | seg-b1-c5p33-finta-humilta | hole |  | high | bil |
+| 330 | `supplied` | 12v | seg-b1-c5p41-rimedi-padre | hole |  | high | op |
+| 331 | `supplied` | 13r | seg-b1-c5p49-humilta-contrario | hole |  | high | m |
+| 332 | `supplied` | 13r | seg-b1-c5p51-voltare-mondo | hole |  | high | a |
+| 333 | `supplied` | 13v | seg-b1-c5p51-voltare-mondo | hole |  | high | à l' |
+| 334 | `supplied` | 14r | seg-b1-c6p5-obedienza-penitenza | hole |  | high | l |
+| 335 | `supplied` | 14r | seg-b1-c6p8-vite-santi | hole |  | high | d |
+| 336 | `supplied` | 14v | seg-b1-c6p16-approfittate-intelletto | hole |  | high | i |
+| 337 | `supplied` | 15r | seg-b1-c6p18-conclusione | omitted |  | high | t |
+| 338 | `supplied` | 20r | seg-b1-c11p3-fatiche-niente | hole |  | high | qui |
+| 339 | `supplied` | 20v | seg-b1-c11p13-mondo-schernisce | hole |  | high | lto |
+| 340 | `supplied` | 20v | seg-b1-c11p15-parole-aspre | hole |  | high | m |
+| 341 | `supplied` | 20v | seg-b1-c11p15-parole-aspre | hole |  | high | l |
+| 342 | `supplied` | 21r | seg-b1-c11p23-ripugnanza-merito | hole |  | high | li d |
+| 343 | `supplied` | 21v | seg-b1-c11p23-ripugnanza-merito | hole |  | high | l |
+| 344 | `supplied` | 21v | seg-b1-c11p30-obedienza-toglie | hole |  | high | gli |
+| 345 | `supplied` | 22r | seg-b1-c11p42-frutti-fanciulli | hole |  | high | al |
+| 346 | `supplied` | 22v | seg-b1-c11p50-contadino-diligente | hole |  | high | r |
+| 347 | `supplied` | 23r | seg-b1-c11p56-principianti-forze | hole |  | high | co |
+| 348 | `supplied` | 23r | seg-b1-c11p58-carita-cura | hole |  | medium | l |
+| 349 | `supplied` | 23r | seg-b1-c11p58-carita-cura | hole |  | high | tra |
+| 350 | `supplied` | 23v | seg-b1-c11p64-cieca-obedienza | hole |  | high | e |
+| 351 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | p |
+| 352 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | i e |
+| 353 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | a co |
+| 354 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | d h |
+| 355 | `supplied` | 23v | seg-b1-c11p66-fidare-al-padre | hole |  | high | e |
+| 356 | `supplied` | 66v | seg-b2-c2p9-secretum | stain |  | medium | i |
+| 357 | `supplied` | 70v | seg-b2-c3p8-proibir-lettura | omitted |  | medium | darà questo |
+| 358 | `supplied` | 71v | seg-b2-c3p15-non-humore | omitted |  | high | ta |
+| 359 | `supplied` | 73v | seg-b2-c4p8-enumerazione-sensi | stain |  | medium | ro |
+| 360 | `supplied` | 75r | seg-b2-c5p4-liberta-quiete | omitted |  | medium | a |
+| 361 | `supplied` | 75r | seg-b2-c5p4-liberta-quiete | omitted |  | medium | n |
+| 362 | `supplied` | 75r | seg-b2-c5p5-timor-di-dio | omitted |  | medium | s |
+| 363 | `supplied` | 75v | seg-b2-c5p8-dispositione-sponsale | stain |  | medium | qua |
+| 364 | `supplied` | 80v | seg-b2-c7p1-raccoglimento-quiete | editorial |  | medium | isc |
+| 365 | `supplied` | 81v | seg-b2-c7p4-sameritana | stain |  | medium | ia |
+| 366 | `supplied` | 82r | seg-b2-c7p10-sensi-non-persi | stain |  | medium | ora |
+| 367 | `supplied` | 82v | seg-b2-c7p10-volonta-fragilta | editorial |  | medium | con |
+| 368 | `supplied` | 83r | seg-b2-c7p17-volonta-opera | editorial |  | medium | a |
+| 369 | `supplied` | 84r | seg-b2-c7p21-terza-sospensione | editorial |  | medium | o |
+| 370 | `supplied` | 86r | seg-b2-c7p35-effetti-falsi | editorial |  | medium | a |
+| 371 | `supplied` | 88r | seg-b2-c8p3-abbandono-corpo | stain |  | high | e |
+| 372 | `supplied` | 92r | seg-b2-c8p13-unione-attuale | stain |  | high | ua |
+| 373 | `supplied` | 94v | seg-b2-c8p17-uscita-effetti | hole |  | high | to |
+| 374 | `supplied` | 104v | seg-b2-c9p8-gelosia | illegible |  | medium | 'a |
+| 375 | `supplied` | 104v | seg-b2-c9p8-gelosia | illegible |  | medium | io |
+| 376 | `supplied` | 104v | seg-b2-c9p8-gelosia | illegible |  | medium | ge |
+| 377 | `supplied` | 108r | seg-b2-c9p32-chiusa-bassello | damage |  | high | co |
+| 378 | `supplied` | 108r | seg-b2-c9p32-chiusa-bassello | damage |  | high | utt |
+| 379 | `supplied` | 108v | seg-b2-c10p4-horto-aura | damage |  | medium | i |
+| 380 | `supplied` | 138r | - | heading-omitted |  | high | Capitolo vigesimo |
+| 381 | `supplied` | 138r | seg-b2-c20p3-artefice-fuoco | damage |  | medium | e |
+| 382 | `supplied` | 138r | seg-b2-c20p4-attonita-assorbita | damage |  | medium | sì |
+| 383 | `supplied` | 138v | seg-b2-c20p8-alligirimenti | damage |  | medium | nd |
+| 384 | `supplied` | 139r | seg-b2-c20p12-principi-sollievi | damage |  | medium | orti |
+| 385 | `supplied` | 139v | seg-b2-c20p18-scoltore-statua | damage |  | medium | bel |
+| 386 | `supplied` | 140r | seg-b2-c20p24-abbandono-unione | damage |  | medium | poi |
+| 387 | `supplied` | 141v | seg-b2-c20p39-olio-balsami | damage |  | medium | d |
+| 388 | `supplied` | 142r | seg-b2-c20p42-disciplina | damage |  | medium | ua |
+| 389 | `supplied` | 143r | seg-b2-c21p1-artefice-fuoco | hole |  | medium | r |
+| 390 | `supplied` | 144v | seg-b2-c21p6-tre-notti | hole |  | medium | c |
+| 391 | `supplied` | 145r | seg-b2-c21p6-tre-notti | hole |  | medium | rt |
+| 392 | `supplied` | 145v | seg-b2-c21p8-purga-passioni | damage |  | medium | delli sensi |
+| 393 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | tre |
+| 394 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | damage |  | low | supeditate |
+| 395 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | d |
+| 396 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | per |
+| 397 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | art |
+| 398 | `supplied` | 145v | seg-b2-c21p9-resta-il-male | hole |  | medium | l |
+| 399 | `supplied` | 146r | seg-b2-c21p11-iam-hiems | hole |  | medium | er |
+| 400 | `supplied` | 147r | seg-b2-c21p14-statua-legno | hole |  | medium | r |
+| 401 | `supplied` | 147v | seg-b2-c21p16-purga-lunga | hole |  | medium | D |
+| 402 | `supplied` | 149r | seg-b2-c21p21-torniamo-patire | hole |  | medium | in |
+| 403 | `supplied` | 149v | seg-b2-c21p23-tentazioni-scrupoli | hole |  | medium | ca |
+| 404 | `supplied` | 151v | seg-b2-c21p31-contadino-prencipe | hole |  | medium | sa |
+| 405 | `supplied` | 152r | seg-b2-c21p33-abbandono-naturale | hole |  | medium | l |
+| 406 | `supplied` | 159r | - | hole |  | medium | e |
+| 407 | `supplied` | 160r | seg-b3-c2p5-sposo-quiete | hole |  | medium | e |
+| 408 | `supplied` | 160v | seg-b3-c2p12-castello-fondo | hole |  | medium | u |
+| 409 | `supplied` | 161r | seg-b3-c2p13-castellano-secreto | hole |  | medium | e |
+| 410 | `supplied` | 161v | seg-b3-c2p18-pace-continua | hole |  | medium | io |
+| 411 | `supplied` | 162r | seg-b3-c2p20-autonomia-direttore | hole |  | medium | a |
+| 412 | `supplied` | 162v | seg-b3-c3p1-santamadre | hole |  | medium | i |
+| 413 | `supplied` | 163r | seg-b3-c3p5-propriastima | hole |  | medium | nt |
+| 414 | `supplied` | 163v | seg-b3-c3p7-statuette | hole |  | medium | a |
+| 415 | `supplied` | 163v | seg-b3-c3p7-magnificar | hole |  | medium | i |
+| 416 | `supplied` | 164v | seg-b3-c3p14-mirabilia | hole |  | medium | modo |
+| 417 | `supplied` | 164v | seg-b3-c3p14-mirabilia | hole |  | medium | arse |
+| 418 | `supplied` | 165r | seg-b3-c4p8-conclusio | hole |  | medium | à |
+| 419 | `supplied` | 166v | seg-b3-c5p6-non-capace-pena | hole |  | medium | e |
+| 420 | `supplied` | 167r | seg-b3-c5p7-amore-prossimo | hole |  | medium | i |
+| 421 | `supplied` | 167r | seg-b3-c5p9-non-desiderar-morte | hole |  | medium | e |
+| 422 | `supplied` | 167r | seg-b3-c5p9-non-desiderar-morte | hole |  | medium | o |
+| 423 | `supplied` | 169r | seg-b3-c6p8-innocenza-guardia | hole |  | high | e |
+| 424 | `supplied` | 169r | seg-b3-c6p10-impassibilita-guardia | hole |  | high | a |
+| 425 | `supplied` | 169r | seg-b3-c6p10-impassibilita-guardia | hole |  | high | n |
+| 426 | `supplied` | 170r | seg-b3-c6p15-adamo-guardia | hole |  | high | à |
+| 427 | `supplied` | 170r | seg-b3-c6p15-adamo-guardia | hole |  | high | a |
+| 428 | `supplied` | 170v | seg-b3-c6p19-amor-sensibile-antitesi | stain |  | medium | n |
+| 429 | `supplied` | 170v | seg-b3-c6p19-amor-sensibile-antitesi | hole |  | medium | ano |
+| 430 | `supplied` | 173v | seg-b3-c7p7-glossa-impeccabilita-consenso | hole |  | medium | s |
+| 431 | `supplied` | 174v | seg-b3-c7p17-glossa-fortezza-timore | hole |  | low | deve temere |
+| 432 | `supplied` | 175v | seg-b3-c8p2-roma | hole |  | medium | v |
+| 433 | `supplied` | 177r | seg-b3-c8p15-lambino | hole |  | medium | a |
+| 434 | `supplied` | 177v | seg-b3-c8p18-bocca-sostanza | hole |  | medium | a |
+| 435 | `supplied` | 179r | seg-b3-c8p27-continua-oratione | hole |  | medium | oratione |
+| 436 | `supplied` | 197r | seg-b3-c16p3-distinzione-unione | hole |  | medium | c |
+| 437 | `supplied` | 200r | seg-b3-c16p25-allegoria-re | hole |  | medium | ret |
+| 438 | `supplied` | 200r | seg-b3-c16p25-allegoria-re | hole |  | medium | n |
+| 439 | `supplied` | 201r | seg-b3-c16p31-impossibile-cadere | hole |  | medium | a |
+| 440 | `supplied` | 201r | seg-b3-c16p31-impossibile-cadere | hole |  | medium | P |
+| 441 | `supplied` | 207r | seg-b3-c19p3-precisazione-gratia | hole |  | medium | e |
+| 442 | `supplied` | 207r | seg-b3-c19p3-precisazione-gratia | hole |  | medium | Anch |
+| 443 | `supplied` | 207v | seg-b3-c19p6-definizione-volonta | hole |  | medium | ra |
+| 444 | `supplied` | 207v | seg-b3-c19p6-definizione-volonta | hole |  | medium | e |
+| 445 | `supplied` | 207v | seg-b3-c19p6-definizione-volonta | hole |  | medium | ass |
+| 446 | `supplied` | 208r | seg-b3-c19p8-precisazione-contemplatione-infusa | hole |  | medium | g |
+| 447 | `supplied` | 208r | seg-b3-c19p8-precisazione-contemplatione-infusa | hole |  | medium | c |
+| 448 | `supplied` | 208r | seg-b3-c19p8-precisazione-contemplatione-infusa | hole |  | medium | re |
+| 449 | `supplied` | 209r | seg-b3-c19p16-precisazione-sposalitio-sostanza | hole |  | medium | sa |
+| 450 | `supplied` | 209r | seg-b3-c19p16-precisazione-sposalitio-sostanza | hole |  | medium | rl |
+| 451 | `supplied` | 209r | seg-b3-c19p16-precisazione-sposalitio-sostanza | hole |  | medium | iù |
+| 452 | `supplied` | 209v | seg-b3-c19p22-partecipazione-corpo | hole |  | medium | me |
+| 453 | `supplied` | 219r | - | hole |  | medium | enta |
+| 454 | `supplied` | 220v | seg-b3-c24p10-distinzione-interni | hole |  | medium | cu |
+| 455 | `supplied` | 220v | seg-b3-c24p12-abbandono-padre | hole |  | medium | n |
+| 456 | `supplied` | 220v | seg-b3-c24p14-critica-padri | hole |  | medium | c |
+| 457 | `supplied` | 221r | seg-b3-c24p16-glossa-humanita | hole |  | medium | esse |
+| 458 | `supplied` | 221r | seg-b3-c24p16-glossa-humanita | hole |  | medium | nza |
+| 459 | `supplied` | 221r | seg-b3-c24p16-glossa-humanita | hole |  | medium | star |
+| 460 | `supplied` | 242r | seg-b3-c32p2-incomincio | hole |  | medium | o pare |
+| 461 | `supplied` | 242r | seg-b3-c32p2-incomincio | hole |  | high | e |
+| 462 | `supplied` | 242r | seg-b3-c32p2-incomincio | hole |  | high | r |
+| 463 | `supplied` | 242r | seg-b3-c32p2-incomincio | hole |  | high | r |
+| 464 | `supplied` | 242r | seg-b3-c32p2-incognito-ineffabile | hole |  | high | a |
+| 465 | `supplied` | 242v | seg-b3-c32p2-incognito-ineffabile | hole |  | high | v |
+| 466 | `supplied` | 242v | seg-b3-c32p3-trasformazione-crocifisso | hole |  | high | l |
+| 467 | `supplied` | 242v | seg-b3-c32p5-notte-luce | hole |  | high | in |
+| 468 | `supplied` | 242v | seg-b3-c32p5-notte-luce | hole |  | high | è |
+| 469 | `supplied` | 246r | seg-b3-c34p1-distinzione-crocifisso | hole |  | high | croci |
+| 470 | `supplied` | 246r | seg-b3-c34p1-distinzione-crocifisso | hole |  | high | sì co |
+| 471 | `supplied` | 246r | seg-b3-c34p1-distinzione-crocifisso | hole |  | high | li |
+| 472 | `supplied` | 246v | seg-b3-c34p3-identita-distinte | hole |  | high | ù |
+| 473 | `supplied` | 247r | seg-b3-c34p7-effetti-taciuti | hole |  | high | ivon |
+| 474 | `supplied` | 247r | seg-b3-c34p7-effetti-taciuti | hole |  | high | no |
+| 475 | `supplied` | 247v | seg-b3-c34p12-croce-sempre | hole |  | medium | che |
+| 476 | `supplied` | 247v | seg-b3-c34p12-croce-sempre | hole |  | medium | a |
+| 477 | `supplied` | 247v | seg-b3-c34p12-croce-sempre | hole |  | medium | icco |
+| 478 | `supplied` | 248r | seg-b3-c34p13-tentatione-agostino | hole |  | high | i |
+| 479 | `supplied` | 248v | seg-b3-c34p18-silentio-comparazione | hole |  | high | ne |
+| 480 | `supplied` | 248v | seg-b3-c34p18-silentio-comparazione | stain |  | medium | e |
+| 481 | `supplied` | 256v | seg-b3-c38p4-aridita-continua | hole |  | high | vo |
+| 482 | `supplied` | 257r | seg-b3-c38p8-discernimento-brama | hole |  | high | ti |
+| 483 | `supplied` | 257v | seg-b3-c38p10-tantalo | hole |  | high | i |
+| 484 | `supplied` | 257v | seg-b3-c38p10-tantalo | hole |  | high | dre |
+| 485 | `supplied` | 257v | seg-b3-c38p11-benevolenza-honore | hole |  | high | he |
+| 486 | `supplied` | 257v | seg-b3-c38p13-persecutione-terzapersona | hole |  | high | ar |
+| 487 | `supplied` | 257v | seg-b3-c38p13-persecutione-terzapersona | hole |  | high | re |
+| 488 | `supplied` | 259r | seg-b3-c39p4-deificatione-imagine | hole |  | high | ic |
+| 489 | `supplied` | 259v | seg-b3-c39p5-precisazione-matrimonio | hole |  | medium | perita |
+| 490 | `supplied` | 260r | seg-b3-c39p12b-veemenza | hole |  | medium | tro si |
+| 491 | `supplied` | 260r | seg-b3-c39p12b-veemenza | hole |  | medium | dal |
+| 492 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | stain |  | medium | re |
+| 493 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | hole |  | high | d |
+| 494 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | hole |  | high | d in |
+| 495 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | hole |  | high | d a |
+| 496 | `supplied` | 260v | seg-b3-c39p13-silentio-annientamento | hole |  | high | in |
+| 497 | `supplied` | 261r | seg-b3-c39p13-silentio-annientamento | hole |  | high | nel |
+| 498 | `supplied` | 261v | seg-b3-c39p19-ricchezza-virtu | hole |  | high | rtù |
+| 499 | `supplied` | 261v | seg-b3-c39p19-ricchezza-virtu | hole |  | high | st' |
+| 500 | `supplied` | 261v | seg-b3-c39p19-ricchezza-virtu | hole |  | high | é |
+| 501 | `supplied` | 262r | seg-b3-c39p20-salamandra | hole |  | medium | tan |
+| 502 | `supplied` | 262r | seg-b3-c40p2-cella-intima | hole |  | medium | p |
+| 503 | `supplied` | 262r | seg-b3-c40p2-cella-intima | hole |  | medium | ti |
+| 504 | `supplied` | 262r | seg-b3-c40p2-cella-intima | hole |  | medium | pro |
+| 505 | `supplied` | 262r | seg-b3-c40p2-cella-intima | hole |  | medium | ità |
+| 506 | `supplied` | 262v | seg-b3-c40p2-cella-intima | hole |  | medium | t |
+| 507 | `supplied` | 262v | seg-b3-c40p3-sonno-corpo | hole |  | medium | ugiato |
+| 508 | `supplied` | 262v | seg-b3-c40p3-sonno-corpo | hole |  | medium | ett |
+| 509 | `supplied` | 262v | seg-b3-c40p5-morte-apparente | hole |  | medium | a |
+| 510 | `supplied` | 262v | seg-b3-c40p5-morte-apparente | hole |  | medium | s |
+| 511 | `supplied` | 262v | seg-b3-c40p5-morte-apparente | hole |  | medium | a |
+| 512 | `supplied` | 262v | seg-b3-c40p5-morte-apparente | hole |  | medium | ho |

@@ -1,6 +1,6 @@
 # CI del *Castello dell'anima* - workflow e guardie
 
-Questa cartella contiene l'**integrazione continua** dell'edizione: a ogni `push`/`pull_request`
+Questa cartella contiene l'**integrazione continua** dell'edizione: sui `push` e sulle `pull_request` verso `main` che toccano i file di competenza di ciascun workflow
 GitHub Actions verifica che testo, tassonomia e header restino **ben formati, validi e coerenti**.
 La validazione è **a più livelli**: prima la buona formazione e lo schema (RelaxNG), poi le regole
 semantiche (Schematron), infine le **guardie** Python che impongono le invarianti del modello.
@@ -16,12 +16,12 @@ semantiche (Schematron), infine le **guardie** Python che impongono le invariant
 
 | File | Nome | Quando parte | Che cosa garantisce |
 |---|---|---|---|
-| `validate-text.yml` | **Validate Text** | modifiche a `tei/text/**`, `tei/taxonomy/`, `tei/header/`, `schema/`, `.github/workflows/**` | il teiText è valido e coerente su tutti i piani |
+| `validate-text.yml` | **Validate Text** | modifiche a `tei/text/**`, `tei/header/**`, `tei/taxonomy/tassonomia-gh.xml`, `tei/taxonomy/esempio/**`, `schema/tei_all.rng`, `schema/impactindex.sch`, `docs/teiText-guida-codifica.md`, `docs/rubriche-D1-D3.md`, `logs/D1-D3.tsv`, `requirements-ci.txt`, al workflow, a `scripts/**` | il teiText è valido e coerente su tutti i piani |
 | `main.yml` | **Validate Taxonomy** | modifiche a `tei/taxonomy/**`, `tei/header/**` | la tassonomia è valida e la sua copia nell'header non diverge |
-| `validate-variants.yml` | **Validate Variants** | modifiche a `variants/*.xml`, `schema/tei_all.rng`, al workflow | l'apparato esterno delle varianti IA è ben formato, NFC e valido TEI |
-| `vocab-skos.yml` | **Vocab SKOS** | modifiche alla tassonomia, al generatore SKOS o al vocabolario | il `.ttl` è sincronizzato con la tassonomia e ogni `@ana`/banda risolve a un `skos:Concept` |
-| `gen-data-dictionary.yml` | **Genera data-dictionary** | modifiche a `tei/taxonomy/tassonomia-gh.xml`, al generatore o al workflow; a ogni `push`/`pull_request`; oppure a mano | rigenera `docs/data-dictionary.md` dalla tassonomia e fallisce se differisce dal file versionato |
-| `gen-interventi-editoriali.yml` | **Genera interventi-editoriali** | modifiche a `tei/text/castello-anima-teiText.xml`, all'estrattore o al workflow; a ogni `push`/`pull_request`; oppure a mano | rigenera `docs/interventi-editoriali.md` dal teiText e fallisce se differisce dal file versionato |
+| `validate-variants.yml` | **Validate Variants** | modifiche a `variants/*.xml`, `schema/tei_all.rng`, `tei/text/**`, `tei/header/**`, `logs/runs.tsv`, `requirements-ci.txt`, al workflow, a `scripts/**` | l'apparato esterno delle varianti IA è ben formato, NFC e valido TEI |
+| `vocab-skos.yml` | **Vocab SKOS** | modifiche alla tassonomia, al teiText, a `vocab/**`, al generatore SKOS, a `skos_guard.py` o al workflow | il `.ttl` è sincronizzato con la tassonomia e ogni `@ana`/banda risolve a un `skos:Concept` |
+| `gen-data-dictionary.yml` | **Genera data-dictionary** | modifiche a `tei/taxonomy/tassonomia-gh.xml`, al generatore o al workflow | rigenera `docs/data-dictionary.md` dalla tassonomia e fallisce se differisce dal file versionato |
+| `gen-interventi-editoriali.yml` | **Genera interventi-editoriali** | modifiche a `tei/text/castello-anima-teiText.xml`, all'estrattore o al workflow | rigenera `docs/interventi-editoriali.md` dal teiText e fallisce se differisce dal file versionato |
 
 Tutti e sei accettano l'avvio manuale dalla scheda **Actions** (`workflow_dispatch`).
 
@@ -30,19 +30,19 @@ Sul file `tei/text/castello-anima-teiText.xml`, in sequenza (prima dei controlli
 1. **NFC** — tutti i file XML in forma Unicode NFC.
 2. **Ben formato + XInclude** (`xmllint --xinclude`) e composizione del documento risolto.
 3. **RelaxNG** (`jing schema/tei_all.rng`) sul documento risolto, poi la RNG derivata dall'ODD del modello (`tei/text/schema/castello-anima-teiText.rng`).
-4. **Guardia E2** — ogni token `@ana` risolve a una categoria della tassonomia; sugli `<span>` degli strati `<standOff>` è ammesso anche un `<interp>`/`<interpGrp>` del vocabolario locale.
-5. **Guardia co-occorrenza** — 1 `#impact-*`, 1 `#operation-*`, 1 fase base per `seg`; `#phase-critical` con base.
-6. **Guardia cit/glossa** — `cit` dentro `seg` con `quote`; `note type="glossa"`, dove presente, vuota in `add` (asse operation); nessuna `fs` verso cit/note.
-7. **Guardia citazioni** — grammatica di `cit`/`quote`/`bibl` (struttura del `cit`, `quote@xml:lang`, presenza e forma di `bibl`/`ref`).
-8. **Guardia commenti** — grammatica dei commenti `<!-- … -->` sui `seg` (clausola N/A/F→I, ancore col decimale, `commento-I == fs-I`, keyword ammesse).
-9. **Guardia interventi editoriali** — ogni `supplied` con `@resp` + `@cert`; `subst` ben formato; ogni `lem` dell'apparato con `@wit="#txt-c"`. *(La normalizzazione grafica è silenziosa e dichiarata: nessun `choice`.)*
-10. **Guardia regole-fissate** — invarianti stratigrafiche/strutturali: `retrace` = `#ink_1` (mai `#ink_3-dark`, mai annidato in `add`); naming `seg-b<L>-cNpP-label`; `@ana` interpretativo solo sul `seg`; sobrietà del `#phase-critical`.
-11. **Guardia anti-corruzione whitespace** — nessun whitespace iniettato dentro `subst`/`choice` intra-parola (anti-corruzione da riformattazione dell'editor).
-12. **Guardia note/@type** — ogni `note` del testo e del teiHeader ha un `@type` della lista ammessa nella guida di codifica.
-13. **Guardia valori d'attributo** — gli attributi a vocabolario chiuso usano solo i valori della tabella §2.1 della guida.
-14. **Guardia fig/area** — ogni `#fig-*` e `#area-*` risolve all'`interp` del proprio strato `<standOff>`.
-15. **Schematron** (`schema/impactindex.sch`) — R1 vocabolario bande, R2 ancore + formula, R3 classe ↔ I.
-16. **Guardia sincronia ODD↔RNG** (`odd_rng_sync_guard.py`) — l'impronta SHA-256 di `tei/text/schema/teiText-odd.odd` coincide con quella dichiarata in `teiText-odd.sha256`, e ogni `valList` chiusa e ogni `moduleRef` dell'ODD trovano corrispondenza in `castello-anima-teiText.rng`. Impedisce che l'ODD e la RNG derivata divergano senza rigenerazione (la RNG non si rigenera in CI: manca il toolchain TEI).
+4. **Guardia sincronia ODD↔RNG** (`odd_rng_sync_guard.py`) — l'impronta SHA-256 di `tei/text/schema/teiText-odd.odd` coincide con quella dichiarata in `teiText-odd.sha256`, e ogni `valList` chiusa e ogni `moduleRef` dell'ODD trovano corrispondenza in `castello-anima-teiText.rng`. Impedisce che l'ODD e la RNG derivata divergano senza rigenerazione (la RNG non si rigenera in CI: manca il toolchain TEI).
+5. **Guardia E2** — ogni token `@ana` risolve a una categoria della tassonomia; sugli `<span>` degli strati `<standOff>` è ammesso anche un `<interp>`/`<interpGrp>` del vocabolario locale.
+6. **Guardia co-occorrenza** — 1 `#impact-*`, 1 `#operation-*`, 1 fase base per `seg`; `#phase-critical` con base.
+7. **Guardia cit/glossa** — `cit` dentro `seg` con `quote`; `note type="glossa"`, dove presente, vuota in `add` (asse operation); nessuna `fs` verso cit/note.
+8. **Guardia citazioni** — grammatica di `cit`/`quote`/`bibl` (struttura del `cit`, `quote@xml:lang`, presenza e forma di `bibl`/`ref`).
+9. **Guardia commenti** — grammatica dei commenti `<!-- … -->` sui `seg` (clausola N/A/F→I, ancore col decimale, `commento-I == fs-I`, keyword ammesse).
+10. **Guardia interventi editoriali** — ogni `supplied` con `@resp` + `@cert`; `subst` ben formato; ogni `lem` dell'apparato con `@wit="#txt-c"`. *(La normalizzazione grafica è silenziosa e dichiarata: nessun `choice`.)*
+11. **Guardia regole-fissate** — invarianti stratigrafiche/strutturali: `retrace` = `#ink_1` (mai `#ink_3-dark`, mai annidato in `add`); naming `seg-b<L>-cNpP-label`; `@ana` interpretativo solo sul `seg`; sobrietà del `#phase-critical`.
+12. **Guardia anti-corruzione whitespace** — nessun whitespace iniettato dentro `subst`/`choice` intra-parola (anti-corruzione da riformattazione dell'editor).
+13. **Guardia note/@type** — ogni `note` del testo e del teiHeader ha un `@type` della lista ammessa nella guida di codifica.
+14. **Guardia valori d'attributo** — gli attributi a vocabolario chiuso usano solo i valori della tabella §2.1 della guida.
+15. **Guardia fig/area** — ogni `#fig-*` e `#area-*` risolve all'`interp` del proprio strato `<standOff>`.
+16. **Schematron** (`schema/impactindex.sch`) — C0–C5 ancoraggio e completezza delle `fs`, R1 vocabolario bande, R2 ancore + formula, R3 classe ↔ I.
 
 ### `main.yml` — Validate Taxonomy
 Due job:
@@ -92,10 +92,12 @@ Script Python indipendenti, richiamati dai workflow ma eseguibili anche **in loc
 ## Eseguire la CI in locale (prima di committare)
 
 ```bash
-pip install lxml            # le guardie usano lxml
+pip install -r requirements-ci.txt   # lxml, nella versione della CI
 sudo apt-get install -y libxml2-utils jing   # xmllint + jing (per RelaxNG)
 
 # Validate Text (in sequenza)
+python3 .github/workflows/scripts/odd_consistency_guard.py
+python3 .github/workflows/scripts/rubriche_bands_guard.py
 python3 - <<'PY'
 import unicodedata; s=open("tei/text/castello-anima-teiText.xml",encoding="utf-8").read()
 assert s==unicodedata.normalize("NFC",s), "NON NFC"
@@ -103,6 +105,8 @@ PY
 xmllint --noout --xinclude tei/text/castello-anima-teiText.xml
 xmllint --nofixup-base-uris --xinclude tei/text/castello-anima-teiText.xml > resolved.xml
 jing schema/tei_all.rng resolved.xml
+jing tei/text/schema/castello-anima-teiText.rng resolved.xml
+python3 .github/workflows/scripts/odd_rng_sync_guard.py
 python3 .github/workflows/scripts/e2_guard.py           tei/text/castello-anima-teiText.xml tei/taxonomy/tassonomia-gh.xml
 python3 .github/workflows/scripts/cooccurrence_guard.py tei/text/castello-anima-teiText.xml
 python3 .github/workflows/scripts/cit_glossa_guard.py   tei/text/castello-anima-teiText.xml
@@ -111,6 +115,14 @@ python3 .github/workflows/scripts/commenti_guard.py     tei/text/castello-anima-
 python3 .github/workflows/scripts/interventi_guard.py   tei/text/castello-anima-teiText.xml
 python3 .github/workflows/scripts/regole_fissate_guard.py tei/text/castello-anima-teiText.xml
 python3 .github/workflows/scripts/whitespace_guard.py    tei/text/castello-anima-teiText.xml
+python3 .github/workflows/scripts/note_type_guard.py     tei/text/castello-anima-teiText.xml tei/header/castello-anima-teiHeader.xml docs/teiText-guida-codifica.md
+python3 .github/workflows/scripts/attr_values_guard.py   tei/text/castello-anima-teiText.xml
+python3 .github/workflows/scripts/fig_area_guard.py      tei/text/castello-anima-teiText.xml
+python3 - <<'PY'
+from lxml import etree, isoschematron
+sch = isoschematron.Schematron(etree.parse("schema/impactindex.sch"))
+assert sch.validate(etree.parse("tei/text/castello-anima-teiText.xml")), "Schematron: asserzioni fallite"
+PY
 ```
 
 ## Regola pratica: dove va cosa

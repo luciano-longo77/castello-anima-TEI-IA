@@ -77,7 +77,8 @@ Sciolte **senza indicazione**: `d.a > detta`; `total.te > totalmente`; `final.te
 ### 2.1 Integrazioni editoriali — `[ ]`
 Le parentesi quadre segnalano sia le **integrazioni congetturali** sia quelle su **guasto
 meccanico** (buco). Nell'encoding TEI:
-- integrazione → `<supplied reason="hole|conjecture" resp="#editor" cert="…">…</supplied>`;
+- integrazione → `<supplied reason="…" resp="#editor" cert="…">…</supplied>`, con `@reason` fra i valori della
+  [guida di codifica, §2.1](teiText-guida-codifica.md#21-vocabolari-chiusi-dichiarati-editorialdecl) (`hole`, `damage`, `omitted`, `editorial`…);
 - lettere illeggibili entro il guasto (i `…` della Nota) → `<gap reason="illegible" unit="char" quantity="…"/>`.
 
 ### 2.2 Apparato sostanziale — solo `<app>`
@@ -89,6 +90,7 @@ uncinate `< >`. **Nessun altro elemento diplomatico** è marcato inline nel test
 ### 2.3 Convenzioni di supporto
 - `/` (nel testo-fonte) = fine di ogni carta → in TEI `<pb n="…"/>`.
 - Numero di carta tra parentesi tonde `( )` → in TEI l'attributo `@n` su `<pb>`.
+- Se il cambio di carta cade in un tratto che il campione non comprende, il `<pb>` sta all'inizio del primo testo codificato di quella carta (98v e 99r in II.8; 105r e 107r in II.9; 110v in II.10; 144v in II.21).
 - Note filologico-linguistiche e note di commento **unificate**.
 
 ---

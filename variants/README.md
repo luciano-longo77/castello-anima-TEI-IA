@@ -28,7 +28,7 @@ Per ogni **locus × operazione** una variante generata sotto controllo:
 | ripristino pre-revisione | **+TEXTsub** | sottrattiva | riporta il testo allo stato **pre-revisione**, in due sottotipi: **`ripristino-cassatura`** (recupera una lezione cassata d'autrice, dal `<rdg wit="#txt-b0">`) e **`rimozione-aggiunta`** (toglie una glossa/guardia **aggiunta** a margine o interlinea — strato tardivo T3 `#ink_3-dark` d'autrice o mano esterna `#ink_4-external`), per misurare da cosa la guardia proteggeva |
 | integrazione citazione | **+CIT** | additiva | restituisce una citazione *richiamata ma non esplicitata* (max 35 parole) |
 
-**Eccezione.** Nella prova -CIT di III.34 §13 (`seg-b3-c34p13-tentatione-agostino`) la rimozione ha tolto la sentenza attribuita ad Agostino e conservato la formula attributiva («dice il mio Padre Santo Agostino»).
+**Eccezione.** Nella prova -CIT di III.34 §14 (`seg-b3-c34p13-tentatione-agostino`) la rimozione ha tolto la sentenza attribuita ad Agostino e conservato la formula attributiva («dice il mio Padre Santo Agostino»).
 
 ## Governance (expert-in-the-loop)
 Nessuna variante è validata senza il **vaglio dell'editore** (protocollo

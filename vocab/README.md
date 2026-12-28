@@ -1,6 +1,6 @@
 # `vocab/` — vocabolario SKOS del *Castello dell'anima*
-# Intertestualità sotto sorveglianza
-## *Modello TEI-driven e AI-assisted per l'analisi di citazioni, glosse e rimandi nel Castello dell'anima*
+## Intertestualità sotto sorveglianza
+### *Modello TEI-driven e AI-assisted per l'analisi di citazioni, glosse e rimandi nel Castello dell'anima*
 [![TEI P5](https://img.shields.io/badge/TEI-P5-334155)](https://tei-c.org/) [![Castello dell'anima](https://img.shields.io/badge/Castello%20dell%27anima-7b2d3b)](https://github.com/luciano-longo77/castello-anima-TEI-IA) [![Vocabolario SKOS](https://img.shields.io/badge/SKOS-vocabolario%20online-1b7f5c)](https://luciano-longo77.github.io/castello-anima-TEI-IA/vocab/site/)
 
 **Autrice**: Teresa di San Geronimo (Anna La Longa, 1670–post 1703)  
@@ -17,7 +17,7 @@ Vocabolario controllato **SKOS** degli assi interpretativi dell'edizione, a supp
 
 ## Allineamento col vocabolario gemello
 
-Gli stati mistici sono allineati in SKOS al repo gemello **[`castello-dell-anima-edizione`](https://github.com/luciano-longo77/castello-dell-anima-edizione)** (17 stati-mistici, base `https://w3id.org/castello-edizione-vocab/`). Il ponte è in **[`alignments-castello-anima-edizione.ttl`](alignments-castello-anima-edizione.ttl)**: 4 `skos:closeMatch` (quiete, otium, unione, illuminazione↔contemplazione-infusa), 2 `skos:narrowMatch` (purificazione ⊃ purga, notte), 4 `skos:relatedMatch` (le relazioni mistiche). Rigenerabile con [`../tools/gen_edizione_skos.py`](../tools/gen_edizione_skos.py), indicando il TEI-Header del repo gemello (1° argomento o variabile `CASTELLO_TWIN_HDR`): scrive di default in `vocab/` e riproduce questo file **byte-identico**.
+Gli stati mistici sono allineati in SKOS al repo gemello **[`castello-dell-anima-edizione`](https://github.com/luciano-longo77/castello-dell-anima-edizione)** (17 stati-mistici, base `https://w3id.org/castello-edizione-vocab/`). Il ponte è in **[`alignments-castello-anima-edizione.ttl`](alignments-castello-anima-edizione.ttl)**: 4 `skos:closeMatch` (quiete, otium, unione, illuminazione↔contemplazione-infusa), 2 `skos:narrowMatch` (purificazione ⊃ purga, notte), 4 `skos:relatedMatch` (le relazioni mistiche). Rigenerabile con [`../tools/gen_edizione_skos.py`](../tools/gen_edizione_skos.py), indicando il teiHeader del repo gemello (1° argomento o variabile `CASTELLO_TWIN_HDR`): scrive di default in `vocab/` e riproduce questo file **byte-identico**.
 
 ## Patto fondamentale: **genera, non editare**
 
@@ -54,7 +54,7 @@ Base URI: `https://w3id.org/castello-anima-vocab/` (ogni concetto = base + `xml:
 | `alignments.tsv` | allineamenti esterni opzionali (fonte per la rigenerazione) |
 | `alignments-castello-anima-edizione.ttl` | ponte SKOS verso il gemello *edizione* (GENERATO — 4 `closeMatch`, 2 `narrowMatch`, 4 `relatedMatch`) |
 | `../tools/gen_skos.py` | il generatore (solo `lxml`) |
-| `../tools/gen_edizione_skos.py` | generatore del ponte SKOS col gemello (legge il TEI-Header del repo gemello) |
+| `../tools/gen_edizione_skos.py` | generatore del ponte SKOS col gemello (legge il teiHeader del repo gemello) |
 | `../tools/4-vocabolario-skos.html` | viewer offline (dati incorporati, apribile da disco) |
 | `../.github/workflows/scripts/skos_guard.py` | guardia round-trip (solo `lxml`) |
 | `../.github/workflows/vocab-skos.yml` | CI: sync + round-trip |

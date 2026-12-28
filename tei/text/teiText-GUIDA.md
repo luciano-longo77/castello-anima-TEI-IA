@@ -50,10 +50,10 @@ Sono codificati il **Libro I** (proemio + I.1, I.2, I.4, I.5, I.6, I.11), il **L
 ## 3. Mappa rapida della navigazione
 
 ### 🔹 Per trovare un capitolo
-Cerca `xml:id="I-capN"` / `xml:id="III-capN"` (es. `I-cap2`, `III-cap8`) oppure `type="chapter" n="N"` dentro il `div` del libro.
+Cerca `xml:id="I-capN"` / `xml:id="II-capN"` / `xml:id="III-capN"` (es. `I-cap2`, `II-cap8`, `III-cap8`) oppure `type="chapter" n="N"` dentro il `div` del libro.
 
 ### 🔹 Per leggere l'apparato sostanziale
-- Variante **sostanziale** d'autrice (aggiunte/cassature/sostituzioni): `<app><lem wit="#txt-c">…</lem><rdg wit="#txt-b0" varSeq="1"><subst><del>…</del><add>…</add></subst></rdg></app>` — `lem` è l'**ultima volontà**; `<subst>`/`<del>` con `@hand`/`@place` stanno **dentro il `<rdg>`**; l'`<add>` accolta nel testo sta nel `<lem>`, con `<rdg>` vuoto. *(Le correzioni puramente grafiche non si marcano: normalizzazione silenziosa.)*
+- Variante **sostanziale** d'autrice (aggiunte/cassature/sostituzioni): `<app><lem wit="#txt-c">…</lem><rdg wit="#txt-b0"><subst><del>…</del><add>…</add></subst></rdg></app>` — `lem` è l'**ultima volontà**; `<subst>`/`<del>` con `@hand`/`@place` stanno **dentro il `<rdg>`**; l'`<add>` accolta nel testo sta nel `<lem>`, con `<rdg>` vuoto. *(Le correzioni puramente grafiche non si marcano: normalizzazione silenziosa.)*
 - Ritracciatura del tratto bruno T0→T1: `<retrace hand="#ink_1">`.
 - Aggiunta prudenziale tardiva (inchiostro scuro T3): `<add hand="#ink_3-dark">`.
 - Lacuna materiale / restituzione: `<gap reason="hole"/>` o `<supplied reason="hole" resp="#editor" cert="…">` (le parentesi quadre `[ ]`).

@@ -220,7 +220,7 @@ L'edizione integra un **protocollo IA per la generazione di eventi sperimentali*
 
 ## 7. Citazione
 
-Longo, Luciano (2026). *Castello dell'anima — teiHeader dell'edizione digitale TEI + IA*. Working draft, 25 luglio 2026. CC BY 4.0.
+Longo, Luciano (2026). *Castello dell'anima — teiHeader dell'edizione digitale TEI + IA*. Working draft, 9 settembre 2026. CC BY 4.0.
 
 ## 8. Contatti
 

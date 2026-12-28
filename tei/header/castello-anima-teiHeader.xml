@@ -2082,6 +2082,34 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-28" who="#editor" ana="#fase-quality-assurance"> Audit del
+                testo e della documentazione. teiText: rs su Demonio, Santo Agostino e Chiesa
+                ricondotti ad avversario, santo e istituzione, senza ref a #dio (cinque luoghi); fonte
+                di III.34, p 13, allineata ad anagrafe ed edizione (Serm. 151,7), anche nel lem di
+                variants; marcate in app le cassature di «Dio» in seg-b3-c6p33-puo-cadere-guardia e
+                seg-b3-c39p20-salamandra; tre supplied per i buchi di III.34, p 12; aggiunti sette
+                pb: 97v, 98v, 99r, 105r, 107r, 110v, 144v (tranne 97v, il cambio di carta cade in
+                tratti non campionati e il pb precede il primo testo codificato della carta);
+                #relation-intertesto-biblico in tre seg di I.4 e I.5, sostituito
+                con #relation-intertesto in seg-b3-c34p13-tentatione-agostino (fonte patristica, senza
+                sottoclasse corrispondente in tassonomia). Sistema Tassonomico.md, par. 6.1:
+                dichiarata l'eccezione di sette seg alla corrispondenza fra rischio-* e operation-*.
+                Corretti sei commenti su
+                ritracciature #ink_1 e phase-critical. Bande, F e I invariati. Totali: app 151,
+                supplied 203, pb 267, rs 2205, del 98, di cui 67 con testo leggibile. Data della
+                citazione in teiHeader-README.md allineata al 9 settembre 2026. Dichiarata in
+                docs/base-dati_campionamento.md la numerazione dei luoghi: i documenti seguono la
+                paragrafatura dell'edizione a stampa (Casapullo 2015), gli xml:id dei seg seguono
+                p/@n; corretto di conseguenza in variants/README.md il luogo della prova -CIT su
+                seg-b3-c34p13-tentatione-agostino (III.34, par. 14 dell'edizione). Base-dati:
+                corretti carte e capitoli di Is 24,16, Phil 1,23, Gv 19,30, Mt 26,41, Ct 2,10-16 e
+                Prov 8,31, e due refusi. Guida di codifica: l'ODD copre i vocabolari chiusi, non
+                tutti i vincoli; varSeq serve solo con più rdg e non è attestato nel testo.
+                Criteri di trascrizione: supplied/@reason rinvia al vocabolario chiuso. README della
+                CI, README principale, protocollo IA e schema/README.md: condizioni di avvio dei
+                workflow, ordine dei controlli e comandi locali allineati ai file .yml. Aggiornate le note su
+                guardia E1, fs e congruenza fra F e operation nei documenti della tassonomia.
+            </change>
             <change when="2026-12-28" who="#editor" ana="#fase-quality-assurance"> Audit di coerenza
                 fra ODD, RNG derivata e schema/impactindex.sch. Schematron: ogni fs ha corresp, i
                 sette campi f sono ammessi una sola volta, F vale 1, 2 o 3 e Fnorm = F/3. ODD: chiusi

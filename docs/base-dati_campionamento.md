@@ -112,6 +112,8 @@ Lista completa dei capitoli che rispondono ai criteri di:
 
 Il campione consta di **29 loci di selezione** (corrispondenti a **36 capitoli**, poiché `I.1–2`, `II.1–2` e `II.4–5` raggruppano più capitoli e i capitoli `III.2–5` sono inclusi per intero come raccordo), distribuiti nei tre libri: 5 loci nel Libro I, 9 nel Libro II, 15 nel Libro III.
 
+**Numerazione dei luoghi.** Nei documenti del progetto i luoghi indicati per capitolo e paragrafo (`III.XXXVIII,20`; `III.5 §19`) seguono la paragrafatura dell'edizione a stampa (Casapullo 2015), che non coincide con `p/@n` dell'XML: III.XXXVIII,20 corrisponde, per esempio, a `<p n="19">` del capitolo `III-cap38`. Gli `xml:id` dei `<seg>` (`seg-b<L>-cNpP-label`) seguono invece `p/@n`.
+
 ### 1.1. Libro I (Anime principianti)
 
 **→ funzione**: pedagogia + ethos
@@ -156,7 +158,7 @@ Il campione consta di **29 loci di selezione** (corrispondenti a **36 capitoli**
 | III.16 | *Certa sorte d'unione straordinaria* (c. 197v) | Alta densità glosse/rischio; impeccabilità |
 | III.19 | *Molte sorte d'unione naturale e supernaturale* (c. 207v) | Distinzione naturale/**sovrannaturale** → punto più esposto al sospetto inquisitoriale |
 | III.24 | *Non si medita la passione, ma si "emita" Tristis est anima mea* | Citazione semiliturgica pericolosa → nodo critico |
-| III.32 | *Trasformatione nel crocefisso* (c. 241v) | Citazioni della **Passione** (*Consummatum est*, *In manus tuas*) → ancoraggio cristologico |
+| III.32 | *Trasformatione nel crocefisso* (c. 241v) | Citazioni della **Passione** (*In manus tuas*, *Deus meus, ut quid dereliquisti me?*) → ancoraggio cristologico |
 | III.34 | *Trasformatione totale / matrimonio spirituale* | Culmine teologico → ideale per grafi intertestuali |
 | III.38 | *Sigillo d'ortodossia — «mi dichiaro»* (c. 256v) | **Declaratio critica** §6 6.3.1 |
 | III.39 | *«Mi dichiaro» + annichilazione* (c. 259v) | **Declaratio critica** + *annichil* ×5; glosse §6 6.3.2/6.10.1 (panteismo) |
@@ -194,7 +196,7 @@ Il capitolo VIII (c. 175v) presenta il nucleo più alto della mistica teresiana:
 
 Si tratta della sezione più adatta per gli esperimenti di rimozione citazionale (-CIT), di restituzione (+CIT) e di ripristino dello stato anteriore a una revisione (+TEXTsub), poiché consente di misurare con precisione la funzione stabilizzante delle glosse e delle correzioni autoriali. Il capitolo XII, invece, espone l'ozio delle potenze al rischio quietista ma risulta strutturalmente privo di glosse difensive esplicite; questa minima densità difensiva ne fa il contrappunto ideale a III.8 e il banco di prova per la restituzione di citazioni (+CIT) e il ripristino dello stato anteriore a eventuali revisioni (+TEXTsub), così da valutarne l'effetto sulla coerenza argomentativa.
 
-L'ampliamento del Libro III chiude i vuoti rispetto alla **matrice glosse §6** e all'arco dottrinale. Il blocco del **matrimonio spirituale** — capitoli **6** (nudità/bacio, impeccabilità), **7** («un altro Dio» ×3, panteismo) e **10** (soggillo, annichilazione) — porta nel campione le glosse 6.1.2, 6.1.3, 6.1.6, 6.1.4 e 6.1.7, finora orfane; il capitolo **16** aggiunge una sorte straordinaria d'unione ad alta densità, il capitolo **19** la distinzione fra unione **naturale e sovrannaturale** (il punto più esposto al sospetto inquisitoriale), il capitolo **32** le citazioni cristologiche della **Passione** (*Consummatum est*, *In manus tuas*). Infine i capitoli **38** e **39** portano le **due** *declaratio* critiche d'autrice — le «mi dichiaro» di banda `impact-critical` (glosse 6.3.1, 6.3.2, 6.10.1); il nodo analogo dell'apparente impeccabilità in **II.21** è invece presidiato da una **glossa prudenziale di mano esterna** (non una *declaratio* autoriale).
+L'ampliamento del Libro III chiude i vuoti rispetto alla **matrice glosse §6** e all'arco dottrinale. Il blocco del **matrimonio spirituale** — capitoli **6** (nudità/bacio, impeccabilità), **7** («un altro Dio» ×3, panteismo) e **10** (soggillo, annichilazione) — porta nel campione le glosse 6.1.2, 6.1.3, 6.1.6, 6.1.4 e 6.1.7, finora orfane; il capitolo **16** aggiunge una sorte straordinaria d'unione ad alta densità, il capitolo **19** la distinzione fra unione **naturale e sovrannaturale** (il punto più esposto al sospetto inquisitoriale), il capitolo **32** le citazioni cristologiche della **Passione** (*In manus tuas*, *Deus meus, ut quid dereliquisti me?*). Infine i capitoli **38** e **39** portano le **due** *declaratio* critiche d'autrice — le «mi dichiaro» di banda `impact-critical` (glosse 6.3.1, 6.3.2, 6.10.1); il nodo analogo dell'apparente impeccabilità in **II.21** è invece presidiato da una **glossa prudenziale di mano esterna** (non una *declaratio* autoriale).
 
 ### 2.5. Dataset e Guida al modello
 
@@ -228,12 +230,12 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 
 - *Pater noster, qui es in caelis* (formula liturgica; c. 21r) → molto ricorrente nelle sezioni di unione.
 - *Misericordias Domini in aeternum cantabo* — Ps 88,2 (cc. 91v, 203r) → citazione di stato gioioso/illuminativo.
-- *Vias mandatuorum tuorum cucurri, cum dilatasti cor meum* — Ps 118,32 (c. 78r) → tipica delle sezioni di dilatazione del cuore.
+- *Vias mandatorum tuorum cucurri, cum dilatasti cor meum* — Ps 118,32 (c. 78r) → tipica delle sezioni di dilatazione del cuore.
 
 **II.9** (travagli delle anime + cosa devono fare i direttori) → capitoli su aridità, turbamento, prove della quiete infusa. Citazioni utili:
 
 - *Spiritus quidem promptus est, caro autem infirma* (Mt 26,41; c. 25r) → perfetta per descrivere la debolezza che questi capitoli trattano.
-- *Secretum meum mihi* (Is 24,16, tradizione mistica; cc. 29v, 66v, 148v, 175v) → molto usata per descrivere l'interiorità e il segreto divino.
+- *Secretum meum mihi* (Is 24,16, tradizione mistica; cc. 29v, 66v, 148v, 175v, 195r) → molto usata per descrivere l'interiorità e il segreto divino.
 
 **II.10** — Virtù che Dio fa vedere all'anima (a) e segni per conoscere se *la gratia è di Dio o del Demonio* (b). Citazione:
 
@@ -263,7 +265,7 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 **III.14** — santa ignoranza. Citazioni utili per marcazione teologica:
 
 - *Iam hiems transiit... surge amica mea, et veni* (Ct 2,10-16; cc. 146r, 146v, 185r, 185v) → citazione sponsale perfetta per la trasformazione cognitiva.
-- *Secretum meum mihi* (Is 24,16, tradizione di commento; cc. 148v, 175v) → ricorre nel contesto di "ignoranza sapiente".
+- *Secretum meum mihi* (Is 24,16, tradizione di commento; cc. 148v, 175v, 195r) → ricorre nel contesto di "ignoranza sapiente".
 
 **III.24** — imitazione della Passione. Citazioni centrali:
 
@@ -274,12 +276,12 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 
 - *Ego sed non ego, vivit vero in me Christus* (autografo, c. 173v: «Nico ego sed non ego, nimis vero in me Christus») (Gal 2,20; c. 173v) → formula di trasformazione.
 - *Amor meus crucifissus est, et ego cum illo* (S. Ignazio, *Ad Romanos* 7) → intertesto patristico; **attestata a III.24** (c. 219v), non a III.34.
-- *Cupio dissolvi, et esse cum Christo* (Phil 1,23; cc. 196r, 198v, 222r, 232v, 233r, 260r, 260v) → desiderio di unione perfetta.
+- *Cupio dissolvi, et esse cum Christo* (Phil 1,23; cc. 196r, 198v, 199r, 222r, 232v, 233r, 260r, 260v) → desiderio di unione perfetta.
 
 **III.40** — ultima cella dell'anima. Citazioni utili per concludere il ciclo ascensionale:
 
 - *Astitit regina a dextris tuis...* (Ps 44,10; attestata a c. 111r, Libro II) → culminazione sponsale.
-- *Soli Deo honor et gloria* (Tim 1,17; cc. 253r, 263r) → formula conclusiva.
+- *Soli Deo honor et gloria* (1 Tim 1,17; cc. 253r, 263r) → formula conclusiva.
 
 ### 3.4. Authority list
 
@@ -305,7 +307,7 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 - *Sitio* — Gv 19,28 (cc. 241r, 241v)
 
 #### 3.4.3 Epistole paoline
-- *Cupio dissolvi et esse cum Christo* — Phil 1,23 (cc. 196r, 198v, 222r, 232v, 233r, 260r, 260v)
+- *Cupio dissolvi et esse cum Christo* — Phil 1,23 (cc. 196r, 198v, 199r, 222r, 232v, 233r, 260r, 260v)
 - *Christus factus est pro nobis obediens* — Phil 2,8 (c. 14r)
 - *Ego sed non ego, vivit vero in me Christus* (autografo, c. 173v: «Nico ego sed non ego, nimis vero in me Christus») — Gal 2,20 (c. 173v)
 - *Soli Deo sit honor et gloria* (Regi autem saeculorum…) — 1 Tim 1,17 (cc. 253r, 263r)
@@ -313,7 +315,7 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 
 #### 3.4.4 Altre Scritture
 - *Iam hiems transiit, imber abiit et recessit… surge amica mea et veni* — Ct 2,10-16 (cc. 146r, 146v, 185r, 185v)
-- *Secretum meum mihi* — Is 24,16 (cc. 29v, 66v, 148v, 175v)
+- *Secretum meum mihi* — Is 24,16 (cc. 29v, 66v, 148v, 175v, 195r)
 - *Deliciae meae esse cum filiis hominum* — Prov 8,31 (c. 239r)
 
 #### 3.4.5 Patristica e scolastica
@@ -339,14 +341,14 @@ Le citazioni illustrano l'uso delle citazioni come dispositivi di stabilizzazion
 
 - *In te Domine speravi, non confundar in aeternum* — Ps 30,2 (= versetto finale del Te Deum) → usata nel Libro I per fondare la virtù dell'umiltà (I.5, c. 13r); la distinta Ps 70,1 è ripresa come ancoraggio in III.24 (cc. 220v-221r).
 - *Misericordias Domini in aeternum cantabo* — Ps 88,2 → citazione di stato mistico "di sicurezza", ricorrente nei momenti di luce divina.
-- *Vias mandatuorum tuorum cucurri, cum dilatasti cor meum* — Ps 118,32 → usata per la "dilatazione del cuore" nei capitoli di unione infusa.
+- *Vias mandatorum tuorum cucurri, cum dilatasti cor meum* — Ps 118,32 → usata per la "dilatazione del cuore" nei capitoli di unione infusa.
 
 ### 4.2. Citazioni come ancoraggio cristologico
 
 Queste tipologie coincidono con i nodi a rischio riconosciuti dall'Inquisizione (unione, sicurtà, annichilazione, trasformazione), usate da suor Teresa per evitare derive quietiste.
 
 - *Christus factus est pro nobis obediens usque ad mortem* — Phil 2,8 → chiave di volta del capitolo sull'obbedienza (I.6).
-- *Consummatum est* — Gv 19,30 → usata come citazione di ancoraggio nei passaggi di croce (III.XXXI–XXXII, cc. 241v–255r).
+- *Consummatum est* — Gv 19,30 → usata come citazione di ancoraggio nei passaggi di croce (III.XXXI, c. 241v; III.XXXVII, cc. 254v–255r; capitoli fuori campione).
 - *In manus tuas Domine, commendo spiritum meum* — Lc 23,46 → ancoraggio alla Passione per arginare l'annichilazione mistica (III.XXXII, cc. 241v–243v).
 - *Sitio* — Gv 19,28 → tipica delle pene mistiche d'amore e dello stato sponsale.
 
@@ -357,19 +359,19 @@ Citazioni centrali per la funzione di recinzione semantica delle glosse; sono le
 - *Pater, si vis transfer calicem istum* — Lc 22,42 → collegata allo stato di solitudine avanzata (Libro III).
 - *Deus meus, Deus meus, ut quid dereliquisti me?* — Mc 15,34 → usata nelle descrizioni della *notte dello spirito* e della desolazione mistica.
 - *Tristis est anima mea usque ad mortem* — Mt 26,38 → una delle più pericolose; è accompagnata da *glosse attenuative* per evitare sospetti quietisti (III.24).
-- *Spiritus quidem promptus est, caro autem infirma* — Mt 26,41 → usata per spiegare gli inganni delle anime *proficienti* nel Libro II (discernimento).
+- *Spiritus quidem promptus est, caro autem infirma* — Mt 26,41 → usata per spiegare gli inganni delle anime (discernimento; I.XIII, c. 25r, capitolo fuori campione).
 
 ### 4.4. Citazioni sponsali (Cantico dei Cantici)
 
 Riferimenti mistico-sponsali come dispositivi canonici di legittimazione; sono il fondamento della mistica nuziale, ma anche possibile punto di rischio.
 
-- *Iam hiems transiit... surge amica mea, et veni* — Ct 2,10–16 → usata nei capitoli della *santa ignoranza* e della piena trasformazione (III.14).
+- *Iam hiems transiit... surge amica mea, et veni* — Ct 2,10–16 → usata in II.21 (c. 146r) e in III.11 (c. 185r, capitolo fuori campione).
 
 ### 4.5. Citazioni di rifinitura dottrinale
 
 Questa tipologia chiude i segmenti, marca l'ortodossia e serve come *sigillo teologico*.
 
-- *Soli Deo honor et gloria* — Tim 1,17 → citazione conclusiva, sigillo di ortodossia in chiusura (Libro III).
+- *Soli Deo honor et gloria* — 1 Tim 1,17 → citazione conclusiva, sigillo di ortodossia in chiusura (Libro III).
 - *Dominus autem dirigat corda...* — 2 Ts 3,5 → associata al discernimento, utile come citazione *esatto congegno anti-moliniano* (III.XXXVII,7, nella lettera del padre agostiniano; capitolo fuori campione).
 
 ### 4.6. Citazioni metafisiche e sapienziali
@@ -377,7 +379,7 @@ Questa tipologia chiude i segmenti, marca l'ortodossia e serve come *sigillo teo
 Connesse al movimento dell'intelletto e alla santa *ignoranza*; accompagnano glosse esplicative nei passaggi di maggiore complessità concettuale.
 
 - *Secretum meum mihi* — Is 24,16 (secondo tradizione mistica) → usato nei capitoli più delicati su intelletto e volontà, con funzione di smorzamento dottrinale.
-- *Deliciae meae esse cum filiis hominum* — Prov 8,31 → citazione per l'*otio divino* e l'unione intellettuale (III.12).
+- *Deliciae meae esse cum filiis hominum* — Prov 8,31 → citazione per l'*otio divino* e l'unione intellettuale (III.XXX, c. 239r, capitolo fuori campione).
 
 ### 4.7. Citazioni patristiche-mistiche non bibliche
 
@@ -486,10 +488,10 @@ Il testo fa ampio uso della formula *non parlo senza l'esperienza* in contesti c
 | Lc 23,46 | *In manus tuas, Domine* | 242r–243v | Ancoraggio alla Passione |
 | Gv 19,28 | *Sitio* | 241r, 241v | Pene d'amore / sponsale |
 | Gv 19,30 | *Consummatum est* | 241v, 254v, 255r | Sicurezza mistica |
-| Ct 2,10-16 | *Iam hiems transiit… surge amica mea et veni* | 146r, 146v, 185r, 185v | Sponsale (III.14) |
-| Is 24,16 | *Secretum meum mihi* | 29v, 66v, 148v, 175v | Sapere nascosto |
+| Ct 2,10-16 | *Iam hiems transiit… surge amica mea et veni* | 146r, 146v, 185r, 185v | Sponsale (II.21, III.11) |
+| Is 24,16 | *Secretum meum mihi* | 29v, 66v, 148v, 175v, 195r | Sapere nascosto |
 | Prov 8,31 | *Deliciae meae esse cum filiis hominum* | 239r | Quiete infusa |
-| Phil 1,23 | *Cupio dissolvi et esse cum Christo* | 196r, 198v, 222r, 232v, 233r, 260r, 260v | Unione perfetta |
+| Phil 1,23 | *Cupio dissolvi et esse cum Christo* | 196r, 198v, 199r, 222r, 232v, 233r, 260r, 260v | Unione perfetta |
 | Phil 2,8 | *Christus factus est pro nobis obediens* | 14r | Pivot cristologico (I.6) |
 | Gal 2,20 | *Ego sed non ego, vivit vero in me Christus* (autografo, c. 173v: «Nico ego sed non ego, nimis vero in me Christus») | 173v | Trasformazione |
 | 1 Tim 1,17 | *Soli Deo sit honor et gloria* (Regi autem saeculorum…) | 253r, 263r | Sigillo conclusivo |

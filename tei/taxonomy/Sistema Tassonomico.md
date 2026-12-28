@@ -271,7 +271,20 @@ Ogni categoria della tassonomia `func` che appartenga al ramo `rischio` (cioè `
 - `operation-attenuatio` descrive il **meccanismo discorsivo concreto** (glossa, precisazione, parentetica) tramite cui la mitigazione avviene (come il testo interviene)
 
 **Regola di applicazione**:
-Un segmento che riceve `#rischio-attenuatio` deve ricevere anche `#operation-attenuatio`. Analogamente per `precisatio` e `declaratio`.
+Un segmento che riceve `#rischio-attenuatio` deve ricevere anche `#operation-attenuatio`. Analogamente per `precisatio` e `declaratio`, salvo l'eccezione che segue.
+
+**Eccezione dichiarata**:
+In sette segmenti di `castello-anima-teiText.xml` l'operazione non corrisponde al `rischio-*`, perché secondo i loro commenti la recinzione agisce per riequilibrio (i primi cinque) o per precisatio (gli ultimi due), e l'asse `operation` registra il meccanismo effettivo del passo:
+
+| Segmento | `func` | `operation` |
+|----------|--------|-------------|
+| `seg-b2-c20p37-sollievo-nonlasciata` | `rischio-precisatio` | `operation-riequilibrio` |
+| `seg-b2-c20p42-disciplina` | `rischio-precisatio` | `operation-riequilibrio` |
+| `seg-b3-c16p28-niente-trasformatione` | `rischio-precisatio` | `operation-riequilibrio` |
+| `seg-b3-c16p37-certezza-niente` | `rischio-attenuatio` | `operation-riequilibrio` |
+| `seg-b3-c34p11-riequilibrio-patire` | `rischio-precisatio` | `operation-riequilibrio` |
+| `seg-b3-c16p36-indifferenza-lode` | `rischio-declaratio` | `operation-precisatio` |
+| `seg-b3-c16p38-cautela-scrittura` | `rischio-declaratio` | `operation-precisatio` |
 
 **Esempio corretto**:
 
@@ -298,7 +311,7 @@ Glosse esplicative che smorzano formulazioni rischiose...
 il vincolo è **formalmente dichiarato ma non ancora codificato in Schematron** (vedi §8.3).
 È gestito mediante **linee guide editoriali** e **revisione manuale** in fase di annotazione.
 
-**Status**: Un futuro aggiornamento a `taxonomy-sch.sch` dovrà includere una regola Schematron che enforci questa corrispondenza automaticamente.
+**Status**: Un futuro aggiornamento a `taxonomy-sch.sch` dovrà includere una regola Schematron che enforci questa corrispondenza automaticamente, con l'eccezione dei sette segmenti elencati sopra.
 
 ## 7. Querying (XPath/XQuery – esempi)
 >**Nota:** le query presuppongono che il namespace TEI (`xmlns:tei="http://www.tei-c.org/ns/1.0"`) sia correttamente dichiarato nel processore XPath/XQuery e che `@ana` contenga **pointer** (fragment identifier con `#`).
@@ -321,7 +334,7 @@ il vincolo è **formalmente dichiarato ma non ancora codificato in Schematron** 
 //tei:seg[matches(@ana, '#rischio-')]
 ```
 
-### Tutti i segmenti che violano il vincolo `rischio-*` ↔ `operation-*` (per validazione manuale)
+### Tutti i segmenti che violano il vincolo `rischio-*` ↔ `operation-*` (per validazione manuale; attese solo le eccezioni del §6.1)
 
 ```xpath
 //tei:seg[matches(@ana, '#rischio-attenuatio') and not(matches(@ana, '#operation-attenuatio'))]
@@ -362,9 +375,9 @@ Parte di questi vincoli è oggi **imposta automaticamente dalla CI**; resta manu
 
 **Ancora manuale (revisione editoriale):**
 
-- **Corrispondenza `rischio-*` ↔ `operation-*`** (vedi §6.1): quando un segmento riceve `#rischio-attenuatio` (o `precisatio`, `declaratio`) deve ricevere la corrispondente `#operation-attenuatio` (o `precisatio`, `declaratio`). Non ancora convertita in regola Schematron.
+- **Corrispondenza `rischio-*` ↔ `operation-*`** (vedi §6.1): quando un segmento riceve `#rischio-attenuatio` (o `precisatio`, `declaratio`) deve ricevere la corrispondente `#operation-attenuatio` (o `precisatio`, `declaratio`), salvo i sette segmenti dichiarati come eccezione. Non ancora convertita in regola Schematron.
 
-**Nota.** La *presenza* della `<fs>` per ogni `#impact-*` e la congruenza F ↔ `operation` sono verificate dallo strumento `tools/impact_index.py` in modalità audit (non bloccante in CI).
+**Nota.** La presenza della `<fs>` per ogni `<seg>` annotato è imposta in CI dallo Schematron `impactindex.sch`, la congruenza F ↔ `operation` nella clausola del commento da `commenti_guard.py`. Il confronto fra la F della `<fs>` e l'`operation` in `@ana` resta allo strumento `tools/impact_index.py`, in modalità audit (non bloccante in CI).
 
 ## 9. Come citare questo lavoro
 Se utilizzi questo sistema tassonomico o i file di validazione nella tua ricerca, cita come segue:

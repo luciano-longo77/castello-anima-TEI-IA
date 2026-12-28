@@ -28,6 +28,7 @@ Vocabolario: `tassonomia-gh.xml`, asse `impact`. Procedura di assegnazione passo
 - [Automazione - `impact_index.py`](#automazione--impact_indexpy)
 - [Pipeline e workflow sperimentale](#pipeline-e-workflow-sperimentale)
 - [Robustezza e riproducibilità](#robustezza-e-riproducibilità)
+- [Limiti e validità](#limiti-e-validità)
 
 ---
 
@@ -287,7 +288,7 @@ L'IA agisce come **perturbatore controllato**, mai come interprete:
 - **FAIR** — testo, tassonomia, schemi e strumenti versionati in repository pubblico; ogni
   passaggio, dalla trascrizione alla misura, tracciabile e replicabile.
 
-  ## Limiti e validità
+## Limiti e validità
 
 L'indice d'impatto è uno **strumento euristico formalizzato**, non una misura assoluta: serve a rendere *comparabili e testabili* i dispositivi prudenziali del *Castello*, non a quantificarne un valore in sé. Se ne dichiarano i limiti, e il perimetro entro cui resta valido.
 

@@ -8,7 +8,7 @@
 **Editor**: Luciano Longo  
 **Licenza**: CC BY 4.0
 
-# Strumenti a supporto dell'edizione del *Castello dell'anima* 
+## Strumenti a supporto dell'edizione del *Castello dell'anima* 
 Uno script a riga di comando e tre strumenti visuali autonomi (pagine HTML, si aprono nel browser con doppio clic, **nessuna dipendenza esterna**).
 La cartella ospita inoltre gli strumenti della **fase sperimentale** (misure sperimentali) e i **generatori** invocati dalla CI, documentati nella sezione [*Altri strumenti*](#altri-strumenti-pipeline-fase-2-e-generatori) più sotto.
 Gli strumenti sono **aiuti** all'annotazione: la verifica autoritativa resta la **CI** (guardie E1/E2, co-occorrenza,
@@ -163,5 +163,5 @@ verità** è il repository (tassonomia, schemi, guardie).
 ## Nota tecnica
 
 Le pagine HTML sono **autonome** (nessuna libreria esterna, nessuna rete) e non vengono validate dalla CI: sono
-strumenti d'ausilio, non dati del corpus (in `tools/**` non scatta alcun workflow). I dati tassonomici incorporati
+strumenti d'ausilio, non dati del corpus (una modifica alle pagine non fa partire alcun workflow; la fanno partire quelle ai generatori `gen_data_dictionary.py`, `estrattore_interventi.py` e `gen_skos.py`). I dati tassonomici incorporati
 negli strumenti sono uno **snapshot** di **`tei/taxonomy/tassonomia-gh.xml`** al momento della generazione.

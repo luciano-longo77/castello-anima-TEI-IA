@@ -54,7 +54,7 @@
                   <note type="run">model=n/a · seed=1 · prompt_hash=19a9b52cafc4 · output_hash=5bdb6631b4bd · reviewer=#editor · esito=approvata · D2: 1 catena toccata, 1 spezzata (conformita-ortodossia), 0 accorciate · cfr. logs/runs.tsv</note>
                </app>
                <app loc="seg-b3-c34p13-tentatione-agostino" type="workflow-rimozione">
-                  <lem wit="#txt-c"><cit><quote xml:lang="la"><term type="patristico">In hoc bello est tota vita Sanctorum</term></quote><bibl cert="medium">Agostino d'Ippona, sent. (riferimento non identificato con certezza; cfr. Iob 7,1)</bibl></cit></lem>
+                  <lem wit="#txt-c"><cit><quote xml:lang="la"><term type="patristico">In hoc bello est tota vita Sanctorum</term></quote><bibl>Agostino d'Ippona, Serm. 151,7; cfr. De Civitate Dei</bibl></cit></lem>
                   <rdg resp="#AI_controllata" cert="high">
                      <!-- -CIT: auctoritas patristica (Agostino, «In hoc bello est tota vita Sanctorum») rimossa; resta il volgare «sempre dovemo patire» senza l'ancora della tradizione -->
                   </rdg>

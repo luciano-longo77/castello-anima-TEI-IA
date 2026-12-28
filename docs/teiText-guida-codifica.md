@@ -22,7 +22,7 @@ Tre principi lo governano:
 2. **Trasparenza filologica a due livelli.** La **normalizzazione grafica** è dichiarata *una volta per tutte* e applicata silenziosamente (nessun `@resp` per-istanza); gli interventi **sostanziali** (varianti d'apparato) e **congetturali** (integrazioni `supplied`) sono marcati, attribuiti e certificati **per-istanza**.
 3. **Verificabilità.** Elementi, attributi e annidamenti qui descritti sono verificati contro le specifiche **TEI P5** (`tei_all`): un esemplare che li esercita tutti supera il controllo strutturale con **0 errori**. La validazione RelaxNG completa e lo Schematron girano automatizzati in CI (`validate-text.yml`), con le guardie Python; oXygen resta utile per l'editing interattivo.
 
-> La forma canonica *machine-actionable* di questi vincoli è l'**ODD**; questo documento ne è il contenuto pronto (schema + manuale generabili in un secondo momento). Le liste di valori vincolati sono in [Appendice](#appendice--liste-di-valori-i-puntatori).
+> I vocabolari chiusi degli attributi (§2.1) hanno la loro forma *machine-actionable* nell'**ODD del modello** (`tei/text/schema/teiText-odd.odd`), compilato in RelaxNG e validato in CI; i vincoli dell'indice d'impatto stanno nello Schematron e gli altri nelle guardie Python (cfr. [Conformità](#conformità)). Le liste di valori vincolati sono in [Appendice](#appendice--liste-di-valori-i-puntatori).
 
 ---
 
@@ -41,7 +41,7 @@ Il testo è un autografo unico, articolato in **Libri** e **capitoli**: una gera
 </div>
 ```
 
-Il paragrafo è `<p>` (con `@n` come integrazione editoriale). La **materialità** entra con `<pb n="158r"/>` — la foliazione *reale* del manoscritto e con `<lb break="no"/>`, riservato ai **soli** a-capo rilevanti (parola spezzata), non a ogni riga. Il materiale non-testuale di pagina (segnature, richiami, numeri di carta) è `<fw>`, tenuto distinto dal testo d'autore.
+Il paragrafo è `<p>` (con `@n` come integrazione editoriale); `@n` non coincide con la paragrafatura dell'edizione a stampa, seguita nei documenti per citare i luoghi (cfr. [base-dati, §1](base-dati_campionamento.md#1-dataset)). La **materialità** entra con `<pb n="158r"/>` — la foliazione *reale* del manoscritto e con `<lb break="no"/>`, riservato ai **soli** a-capo rilevanti (parola spezzata), non a ogni riga. Il materiale non-testuale di pagina (segnature, richiami, numeri di carta) è `<fw>`, tenuto distinto dal testo d'autore.
 
 L'unità portante dell'annotazione è **`<seg>`**, non `<ab>` né `<p>`: è l'unica che porta `@ana` (l'interpretazione) a granularità sub-paragrafo ed è governata dal `classDecl`. Ogni `seg` del corpo ha un `@xml:id` nel formato `seg-b<libro>-c<cap>p<par>-<label>` (`b<libro>` = numero del libro, es. `b1`, `b3`; es. `seg-b1-c2p6-nemico-demonio`, `seg-b3-c1p8-desiderio`), che diventa l'ancora per l'apparato e per l'indice d'impatto.
 
@@ -70,7 +70,7 @@ Il **latino citazionale** non si marca come lingua straniera ma come citazione: 
 Il *lavoro dell'autrice sul foglio* — le varianti **sostanziali**: ripensamenti, aggiunte, cassature, sostituzioni teologicamente o filologicamente rilevanti — si registra **dentro l'apparato** (`app`/`rdg`, §4), non inline nel testo di lettura. Gli elementi `<add>` (aggiunta, con `@hand`, di norma `@place` topografico e, in 26 casi su 71, `@type` = natura dell'atto), `<del>` (cassatura, con `@rend` = *come* è cassata) e `<subst>` (quando cassatura e aggiunta sono **un solo atto sostitutivo**; la guardia `interventi_guard.py` esige che `subst` contenga almeno un `add` e un `del`) compaiono quindi **entro l'`<app>`**: `<subst>` e, salvo due casi, `<del>` stanno nel `<rdg>`; l'`<add>` accolta nel testo costituito sta nel `<lem>`, con un `<rdg>` vuoto per lo stato anteriore, mentre l'`<add>` che fa parte di una correzione sta nel `<rdg>`.
 
 ```xml
-<rdg wit="#txt-b0" varSeq="1">
+<rdg wit="#txt-b0">
   <subst hand="#ink_1"><del rend="strikethrough">sonno</del><add place="above">silentio</add></subst>
 </rdg>
 ```
@@ -89,7 +89,7 @@ Lo stesso inchiostro può comparire in più fasi; la stessa fase può usare più
 
 L'edizione è un **autografo stratificato**: non ci sono testimoni indipendenti da collazionare, ma *fasi* di riscrittura sullo stesso foglio. Il metodo TEI adatto è la **segmentazione parallela**: ogni luogo di variazione **sostanziale** è un `<app>` che contiene la lezione a testo (`<lem>`) e le fasi (`<rdg>`). È l'**unico** apparato marcato inline: le regolarizzazioni grafiche non vi entrano (sono silenziose, §2).
 
-Scelta ecdotica di fondo: **`lem` = ultima volontà autoriale**, cioè l'edizione critica (`@wit="#txt-c"`). Le fasi anteriori vanno in `rdg`, ordinate con `@varSeq`. Il **testimone esterno** (`#txt-4`) non fissa mai il testo: **mai a `lem`**, solo a `rdg`.
+Scelta ecdotica di fondo: **`lem` = ultima volontà autoriale**, cioè l'edizione critica (`@wit="#txt-c"`). Le fasi anteriori vanno in `rdg`, ordinate con `@varSeq` quando sono più d'una (nel corpus attuale ogni `app` ha un solo `rdg` e `@varSeq` non è usato). Il **testimone esterno** (`#txt-4`) non fissa mai il testo: **mai a `lem`**, solo a `rdg`.
 
 ```xml
 <app>
@@ -201,7 +201,7 @@ I vocabolari delle *feature structure* dell'indice d'impatto (`f/@name`, `symbol
 2. **Un valore per asse** in `@ana` — eccezioni: `func` 1..n, `relation` 0..n, `mystic_state` 0..1, e `#phase-critical` (che si affianca a una fase posizionale).
 3. **Astensione semantica** — nel dubbio, categoria immediatamente superiore.
 4. **Normalizzazione grafica silenziosa** → dichiarata una volta per tutte ([`criteri-trascrizione.md`](criteri-trascrizione.md) + `editorialDecl`), **nessun `choice`** inline. **Niente lezioni inventate** → `unclear`/`gap`/`supplied` + `@cert`/`@resp`. **Attribuzione**: la normalizzazione grafica è attribuita **globalmente** all'editore (nessun `@resp` per-istanza); restano attribuiti e certificati **per-istanza** i soli interventi **sostanziali** (varianti d'apparato `app`/`rdg`) e **congetturali** (`supplied`, di default `cert="medium"`).
-5. **`lem` = ultima volontà** (`#txt-c`); fasi ordinate con `@varSeq`; **`#txt-4` mai a `lem`**; eventi IA solo in `rdg` con `@resp="#AI_controllata"`.
+5. **`lem` = ultima volontà** (`#txt-c`); fasi ordinate con `@varSeq` se più d'una; **`#txt-4` mai a `lem`**; eventi IA solo in `rdg` con `@resp="#AI_controllata"`.
 6. **`@hand` (mano fisica) ≠ `@wit` (fase genetica).** `@type` su `add`/`del` (atto materiale) ≠ `@type` su `app` (variazione d'apparato).
 7. **`I` mai a mano** — categoria in `@ana`, numeri in `<fs>` dallo script.
 
