@@ -26,6 +26,7 @@
             </sourceDesc>
         </fileDesc>
         <revisionDesc>
+            <change when="2026-12-28" who="#p-longo">Chiusi i vocabolari di <att>type</att> su <gi>standOff</gi>, <gi>spanGrp</gi>, <gi>interpGrp</gi>, <gi>linkGrp</gi> e <gi>link</gi>, con i valori usati nel testo; RNG derivata rigenerata (TEI P5 4.12.0).</change>
             <change when="2026-12-05" who="#p-longo">Prima strutturazione dell'ODD del modello: moduli TEI dell'edizione e <gi>valList</gi> chiuse di tutti gli attributi a vocabolario controllato (tabella §2.1), più il vincolo globale di <att>cert</att>.</change>
         </revisionDesc>
     </teiHeader>
@@ -353,6 +354,72 @@
                                 <valItem ident="top-centre"/>
                                 <valItem ident="bottom"/>
                                 <valItem ident="margin-left"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="standOff" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Strato di annotazione: indice d'impatto, figure retoriche, aree semantiche, catene semantiche.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="impact-index"/>
+                                <valItem ident="rhetorical-figures"/>
+                                <valItem ident="semantic-focus"/>
+                                <valItem ident="semantic-chains"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="spanGrp" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Gruppo di annotazioni: figure retoriche o fuochi semantici.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="figura"/>
+                                <valItem ident="focus"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="interpGrp" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Vocabolario locale dichiarato: figure retoriche o aree concettuali.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="figura-retorica"/>
+                                <valItem ident="area-concettuale"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="linkGrp" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Natura della catena semantica.</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="tema"/>
+                                <valItem ident="stato"/>
+                                <valItem ident="metafora"/>
+                                <valItem ident="allegoria"/>
+                            </valList>
+                        </attDef>
+                    </attList>
+                </elementSpec>
+
+                <elementSpec ident="link" mode="change">
+                    <attList>
+                        <attDef ident="type" mode="change" usage="opt">
+                            <desc>Natura della catena semantica (stesso valore del linkGrp che lo contiene).</desc>
+                            <valList type="closed" mode="replace">
+                                <valItem ident="tema"/>
+                                <valItem ident="stato"/>
+                                <valItem ident="metafora"/>
+                                <valItem ident="allegoria"/>
                             </valList>
                         </attDef>
                     </attList>

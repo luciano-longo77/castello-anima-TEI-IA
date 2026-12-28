@@ -77,6 +77,7 @@ Le convenzioni sono **imposte in CI** dalla guardia `regole_fissate_guard.py`.
 
 Il file è **NFC**, ben formato, e valido contro:
 - **RelaxNG** `../../schema/tei_all.rng` (TEI All vendorizzato) sul documento risolto (`xi:include`);
+- **RelaxNG** `schema/castello-anima-teiText.rng` (derivata dall'ODD del modello: vocabolari chiusi), sul documento risolto;
 - **Schematron** `../../schema/impactindex.sch` (indice d'impatto);
 - le **guardie Python** in `../../.github/workflows/scripts/` (elenco e conteggio nel [README del repository](../../README.md#githubworkflows)).
 

@@ -38,9 +38,9 @@ SHA = sys.argv[3] if len(sys.argv) > 3 else "tei/text/schema/teiText-odd.sha256"
 # modulo TEI -> un elemento-firma che deve risultare compilato nella RNG se il modulo c'e'
 MODULO_FIRMA = {
     "tei": "TEI", "header": "teiHeader", "core": "note", "textstructure": "body",
-    "transcr": "subst", "textcrit": "app", "analysis": "seg", "iso-fs": "fs",
+    "transcr": "subst", "textcrit": "app", "analysis": "span", "iso-fs": "fs",
     "linking": "link", "namesdates": "persName", "msdescription": "msDesc",
-    "tagdocs": "gi", "corpus": "teiCorpus",
+    "tagdocs": "gi", "corpus": "particDesc",
 }
 
 RIGENERA = ("  -> rigenera castello-anima-teiText.rng dall'ODD con i fogli di stile TEI "

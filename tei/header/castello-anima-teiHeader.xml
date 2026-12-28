@@ -1115,6 +1115,10 @@
                     <tagUsage gi="head">Rubriche tematiche e titoli.</tagUsage>
                     <tagUsage gi="argument">Sommario/rubrica argomentativa in apertura di
                         capitolo.</tagUsage>
+                    <tagUsage gi="title" occurs="4">Titolo di un'opera citata nel testo.</tagUsage>
+                    <tagUsage gi="trailer" occurs="1">Formula di chiusura del Libro III.</tagUsage>
+                    <tagUsage gi="milestone" occurs="5">Punto in cui il manoscritto ripete la rubrica
+                        (<att>rend</att> rubric-repeated).</tagUsage>
                     <tagUsage gi="titlePage">Frontespizio del manoscritto.</tagUsage>
                     <tagUsage gi="titlePart">Porzione del frontespizio (titolo, formula,
                         responsabilità).</tagUsage>
@@ -1170,6 +1174,7 @@
                     <tagUsage gi="linkGrp">Gruppo di associazioni omogenee.</tagUsage>
                     <tagUsage gi="rs">Stringa referenziale generica (entità o nucleo
                         concettuale).</tagUsage>
+                    <tagUsage gi="soCalled" occurs="1">Espressione da cui l'autrice prende distanza.</tagUsage>
                     <tagUsage gi="hi">Evidenziazione grafica rilevante.</tagUsage>
 
                     <!-- 8. INDICE D’IMPATTO (FEATURE STRUCTURES) -->
@@ -2077,6 +2082,19 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-28" who="#editor" ana="#fase-quality-assurance"> Audit di coerenza
+                fra ODD, RNG derivata e schema/impactindex.sch. Schematron: ogni fs ha corresp, i
+                sette campi f sono ammessi una sola volta, F vale 1, 2 o 3 e Fnorm = F/3. ODD: chiusi
+                i vocabolari di type su standOff, spanGrp, interpGrp, linkGrp e link, con i valori
+                usati nel testo, anche nella guida (par. 2.1) e in attr_values_guard.py;
+                castello-anima-teiText.rng rigenerata con TEI P5 4.12.0 (fogli di stile 7.61.0) e
+                impronta aggiornata. odd_rng_sync_guard.py: elementi-firma dei moduli analysis e
+                corpus corretti in span e particDesc. teiText: aggiunta la dichiarazione xml-model
+                della RNG derivata; testo e annotazione invariati. tagsDecl: dichiarati milestone,
+                title, trailer e soCalled. Guida: retrace è la ritracciatura bruna (#ink_1);
+                supplied/@unit, app/@type, rdg/@type e rdg/@cause dichiarati previsti e non ancora
+                attestati. Prove negative delle nuove regole in tests/.
+            </change>
             <change when="2026-12-27" who="#editor" ana="#fase-quality-assurance"> Chiusura del
                 backlog di verifica. Terminologia: nella prosa dei .md correnti si usa standOff come
                 nome dell'elemento; il file delle varianti, che non ne contiene, è detto apparato

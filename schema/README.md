@@ -11,8 +11,10 @@ Questa cartella contiene gli schemi con cui si valida il **testo** dell'edizione
 | file | tipo | ruolo |
 | :--- | :--- | :--- |
 | **`tei_all.rng`** | RelaxNG (TEI P5 «TEI All», versione vendorizzata) | validazione **strutturale**: esistenza elementi, attributi ammessi, modelli di contenuto. Versione fissata per una validazione riproducibile. |
-| **`impactindex.sch`** | Schematron | vincoli dell'**indice d'impatto** sulle `<fs>`: vocabolario delle bande, ancore N/A esatte, formula `I=(4·Fnorm+2·N+A)/7` (tolleranza 0.001), classe `#impact-*` ↔ soglia di `I`. |
+| **`impactindex.sch`** | Schematron | vincoli dell'**indice d'impatto** sulle `<fs>`: vocabolario delle bande, sette campi `f/@name` ammessi e non ripetuti, ancore N/A esatte, `F` in 1–3 e `Fnorm = F/3`, formula `I=(4·Fnorm+2·N+A)/7` (tolleranza 0.001), classe `#impact-*` ↔ soglia di `I`. |
 
+Il teiText dichiara via `<?xml-model?>` `tei_all.rng`, la RNG derivata dall'ODD
+(`tei/text/schema/castello-anima-teiText.rng`) e `impactindex.sch`.
 Il `teiHeader` dichiara questi schemi via `<?xml-model?>` (→ `tei_all.rng` locale) e
 `<schemaRef type="schematron" url="../../schema/impactindex.sch"/>`.
 

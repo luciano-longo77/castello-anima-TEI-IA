@@ -55,7 +55,7 @@ Il `teiHeader` è strutturato in cinque moduli operativi, concepiti per garantir
 ├─────────────────┤├────────────────┤ ├────────────────────┤├────────────────┤
 │ • Titolo & Auth ││ • Criteri Ecd. │ │ • Sociolinguistica ││ • JSON IA      │
 │ • Codicologia   ││ • classDecl(12)│ │ • listPerson       ││ • METS Link    │
-│ • Apparati      ││ • tagsDecl (70)│ │ • listOrg          ││                │
+│ • Apparati      ││ • tagsDecl (74)│ │ • listOrg          ││                │
 │                 ││                │ │ • textClass        ││                │
 └─────────────────┘└────────────────┘ └────────────────────┘└────────────────┘
                                         │
@@ -104,7 +104,7 @@ Il sistema si fonda su **12 tassonomie** (8+2+2): **8 interpretative** applicate
 
 ## 4. Dichiarazione del Tagset (`tagsDecl`)
 
-Il tagset disciplina **70 elementi TEI**, dichiarati nel `tagsDecl` in un unico ordinamento logico dal contenitore al dettaglio e qui raggruppati per macro-funzione (A–J). Il modello editoriale è la **trascrizione interpretativa** a normalizzazione grafica **silenziosa e dichiarata** ([`docs/criteri-trascrizione.md`](../../docs/criteri-trascrizione.md) + `editorialDecl`): alcuni elementi restano *dichiarati* nel tagset per compatibilità e riuso, ma **non compaiono** nel testo di lettura (vedi D–E).
+Il tagset disciplina **74 elementi TEI**, dichiarati nel `tagsDecl` in un unico ordinamento logico dal contenitore al dettaglio e qui raggruppati per macro-funzione (A–J). Il modello editoriale è la **trascrizione interpretativa** a normalizzazione grafica **silenziosa e dichiarata** ([`docs/criteri-trascrizione.md`](../../docs/criteri-trascrizione.md) + `editorialDecl`): alcuni elementi restano *dichiarati* nel tagset per compatibilità e riuso, ma **non compaiono** nel testo di lettura (vedi D–E).
 
 ### A. Struttura Radice e Metadati
 | Elemento | Uso Ecdotico / Computazionale |
@@ -124,6 +124,7 @@ Il tagset disciplina **70 elementi TEI**, dichiarati nel `tagsDecl` in un unico 
 | Elemento | Uso Ecdotico / Computazionale |
 | :--- | :--- |
 | `div`, `head`, `argument` | Partizione (Libri, Capitoli), rubriche/titoli e sommari argomentativi. |
+| `title`, `trailer`, `milestone` | Titoli di opere citate, formula di chiusura del Libro III, ripetizioni della rubrica. |
 | `titlePage`, `titlePart` | Frontespizio e sue porzioni (titolo, formula, responsabilità). |
 | `p`, `seg` | Unità minima del discorso e unità di struttura/interpretative. |
 | `pb`, `lb` | Foliazione originale (recto/verso) e interruzioni di riga. |
@@ -149,7 +150,7 @@ Il tagset disciplina **70 elementi TEI**, dichiarati nel `tagsDecl` in un unico 
 | :--- | :--- |
 | `add`, `del`, `subst` | Aggiunte, cancellature e sostituzioni autoriali — dentro l'apparato: `del` e `subst` nel `<rdg>`, l'`add` accolta nel testo nel `<lem>`. |
 | `restore` | Ripristino di una porzione cancellata e poi confermata. |
-| `retrace` | Ripasso/rinforzo del tratto da parte della stessa mano (strato prudenziale tardivo `#ink_3-dark`). |
+| `retrace` | Ripasso/rinforzo del tratto da parte della stessa mano (ritracciatura bruna T0→T1, `#ink_1`). |
 | `metamark` | Segni operativi d'autore (richiami, segni di spostamento). |
 
 ### F. Apparato Critico
@@ -163,7 +164,7 @@ Il tagset disciplina **70 elementi TEI**, dichiarati nel `tagsDecl` in un unico 
 | `spanGrp`, `span` | Gruppi e singole annotazioni analitiche su nuclei concettuali. |
 | `interp`, `interpGrp` | Voci e gruppi di vocabolario interpretativo (figure retoriche). |
 | `link`, `linkGrp` | Associazioni esplicite fra segmenti e annotazioni. |
-| `rs`, `hi` | Stringhe referenziali generiche ed evidenziazioni grafiche. |
+| `rs`, `hi`, `soCalled` | Stringhe referenziali generiche, evidenziazioni grafiche, espressioni prese a distanza. |
 
 ### H. Indice d'Impatto (Feature Structures)
 | Elemento | Uso Ecdotico / Computazionale |

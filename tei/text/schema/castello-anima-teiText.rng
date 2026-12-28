@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <grammar xmlns="http://relaxng.org/ns/structure/1.0"
          xmlns:tei="http://www.tei-c.org/ns/1.0"
          xmlns:teix="http://www.tei-c.org/ns/Examples"
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-12-05T17:21:49Z. . 
+Schema generated from ODD source 2026-12-28T11:44:46Z. . 
 TEI Edition: P5 Version 4.12.0. Last updated on 28th July 2026, revision 113e933e2 
 TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/ 
  Customizzazione del modello del testo: insieme dei moduli TEI effettivamente usati dall'edizione e liste di valori chiuse degli attributi controllati. Ambito: solo gli attributi (mode="change" sulle sole <attList>); i modelli di contenuto non sono ristretti rispetto a TEI All. 
@@ -138,8 +138,7 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
             </choice>
          </zeroOrMore>
       </element>
-      <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
-               id="d2112656717e100832-constraint">
+      <pattern xmlns="http://purl.oclc.org/dsdl/schematron" id="d8e100870-constraint">
          <rule context="tei:content">
             <report test="descendant::*[not(namespace-uri(.) =               ('http://relaxng.org/ns/compatibility/annotations/1.0', 'http://relaxng.org/ns/structure/1.0', 'http://www.tei-c.org/ns/1.0'))]">content descendants must be in the
               namespaces
@@ -209,8 +208,7 @@ TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/
             </choice>
          </zeroOrMore>
       </element>
-      <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
-               id="d2112656717e102615-constraint">
+      <pattern xmlns="http://purl.oclc.org/dsdl/schematron" id="d8e102653-constraint">
          <rule context="tei:datatype">
             <report test="descendant::*[not(namespace-uri(.) =               ('http://relaxng.org/ns/structure/1.0', 'http://www.tei-c.org/ns/1.0'))]">datatype descendants must be in the
               namespaces
@@ -505,7 +503,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[@when]">
-         <sch:report role="nonfatal" test="@notBefore|@notAfter|@from|@to">The @when attribute cannot be used with any other att.datable.w3c attributes.</sch:report>
+         <sch:report test="@notBefore|@notAfter|@from|@to" role="nonfatal">The @when attribute cannot be used with any other att.datable.w3c attributes.</sch:report>
       </sch:rule>
    </pattern>
    <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -515,7 +513,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[@from]">
-         <sch:report role="nonfatal" test="@notBefore">The @from and @notBefore attributes cannot be used together.</sch:report>
+         <sch:report test="@notBefore" role="nonfatal">The @from and @notBefore attributes cannot be used together.</sch:report>
       </sch:rule>
    </pattern>
    <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -525,7 +523,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[@to]">
-         <sch:report role="nonfatal" test="@notAfter">The @to and @notAfter attributes cannot be used together.</sch:report>
+         <sch:report test="@notAfter" role="nonfatal">The @to and @notAfter attributes cannot be used together.</sch:report>
       </sch:rule>
    </pattern>
    <define name="tei_att.datcat.attributes">
@@ -12137,7 +12135,19 @@ Sample values include: 1] homeoteleuton; 2] homeoarchy; 3] paleographicConfusion
          </group>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
-         <ref name="tei_att.interpLike.attributes"/>
+         <ref name="tei_att.interpLike.attribute.subtype"/>
+         <ref name="tei_att.interpLike.attribute.inst"/>
+         <optional>
+            <attribute name="type">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Gruppo di annotazioni: figure retoriche o fuochi semantici.</a:documentation>
+               <choice>
+                  <value>figura</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>focus</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               </choice>
+            </attribute>
+         </optional>
          <empty/>
       </element>
    </define>
@@ -12171,7 +12181,19 @@ Sample values include: 1] homeoteleuton; 2] homeoarchy; 3] paleographicConfusion
          </group>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
-         <ref name="tei_att.interpLike.attributes"/>
+         <ref name="tei_att.interpLike.attribute.subtype"/>
+         <ref name="tei_att.interpLike.attribute.inst"/>
+         <optional>
+            <attribute name="type">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Vocabolario locale dichiarato: figure retoriche o aree concettuali.</a:documentation>
+               <choice>
+                  <value>figura-retorica</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>area-concettuale</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               </choice>
+            </attribute>
+         </optional>
          <empty/>
       </element>
    </define>
@@ -12776,7 +12798,22 @@ Feature Value]</a:documentation>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
          <ref name="tei_att.pointing.attributes"/>
-         <ref name="tei_att.typed.attributes"/>
+         <ref name="tei_att.typed.attribute.subtype"/>
+         <optional>
+            <attribute name="type">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Natura della catena semantica (stesso valore del linkGrp che lo contiene).</a:documentation>
+               <choice>
+                  <value>tema</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>stato</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>metafora</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>allegoria</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               </choice>
+            </attribute>
+         </optional>
          <empty/>
       </element>
    </define>
@@ -12796,7 +12833,27 @@ Feature Value]</a:documentation>
          </group>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
-         <ref name="tei_att.pointing.group.attributes"/>
+         <ref name="tei_att.pointing.group.attribute.domains"/>
+         <ref name="tei_att.pointing.group.attribute.targFunc"/>
+         <ref name="tei_att.pointing.attribute.targetLang"/>
+         <ref name="tei_att.pointing.attribute.target"/>
+         <ref name="tei_att.pointing.attribute.evaluate"/>
+         <ref name="tei_att.typed.attribute.subtype"/>
+         <optional>
+            <attribute name="type">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Natura della catena semantica.</a:documentation>
+               <choice>
+                  <value>tema</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>stato</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>metafora</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>allegoria</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               </choice>
+            </attribute>
+         </optional>
          <empty/>
       </element>
    </define>
@@ -13168,7 +13225,22 @@ Suggested values include: 1] d (days); 2] h (hours); 3] min (minutes); 4] s (sec
          </oneOrMore>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.declaring.attributes"/>
-         <ref name="tei_att.typed.attributes"/>
+         <ref name="tei_att.typed.attribute.subtype"/>
+         <optional>
+            <attribute name="type">
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">Strato di annotazione: indice d'impatto, figure retoriche, aree semantiche, catene semantiche.</a:documentation>
+               <choice>
+                  <value>impact-index</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>rhetorical-figures</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>semantic-focus</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+                  <value>semantic-chains</value>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"/>
+               </choice>
+            </attribute>
+         </optional>
          <empty/>
       </element>
    </define>
@@ -17144,10 +17216,10 @@ Sample values include: 1] TEI (text encoding initiative); 2] DBK (docbook); 3] X
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude">
             <sch:rule context="tei:elementRef[ parent::tei:schemaSpec | parent::tei:specGrp ]">
-               <sch:report role="error" test="@minOccurs | @maxOccurs">An element reference is not repeatable when part of a schema specification (and thus this &lt;elementRef&gt; should not have @minOccurs or @maxOccurs).</sch:report>
+               <sch:report test="@minOccurs | @maxOccurs" role="error">An element reference is not repeatable when part of a schema specification (and thus this &lt;elementRef&gt; should not have @minOccurs or @maxOccurs).</sch:report>
             </sch:rule>
             <sch:rule context="tei:content//tei:elementRef">
-               <sch:report role="error" test="@source">An element reference within a content model must refer to a locally defined element specification (and thus this &lt;elementRef&gt; should not have @source).</sch:report>
+               <sch:report test="@source" role="error">An element reference within a content model must refer to a locally defined element specification (and thus this &lt;elementRef&gt; should not have @source).</sch:report>
             </sch:rule>
          </sch:pattern>
          <ref name="tei_att.global.attributes"/>
@@ -17653,8 +17725,8 @@ Sample values include: 1] TEI (text encoding initiative); 2] DBK (docbook); 3] X
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
-                      context="tei:dataSpec/tei:content"
-                      role="warn">
+                      role="warn"
+                      context="tei:dataSpec/tei:content">
                <sch:report test=".//tei:anyElement | .//tei:classRef | .//tei:elementRef">
           A datatype specification should not refer to an element or a class.
         </sch:report>
@@ -17712,7 +17784,7 @@ Sample values include: 1] TEI (text encoding initiative); 2] DBK (docbook); 3] X
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:remarks">
-               <sch:assert role="warning" test="@ident">
+               <sch:assert test="@ident" role="warning">
           The @ident attribute will be required on &lt;remarks&gt; after 2027-06-01.
         </sch:assert>
             </sch:rule>
@@ -18068,7 +18140,7 @@ Sample values include: 1] web; 2] print; 3] plain</a:documentation>
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:modelSequence">
-               <sch:report role="warning" test="tei:model[@output]">The &lt;model&gt; children
+               <sch:report test="tei:model[@output]" role="warning">The &lt;model&gt; children
         of a &lt;modelSequence&gt; element inherit the @output attribute of the
         parent &lt;modelSequence&gt;, and thus should not have their own.</sch:report>
             </sch:rule>
@@ -18823,9 +18895,9 @@ Suggested values include: 1] schematron (ISO Schematron)</a:documentation>
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:dataRef[tei:dataFacet]">
-               <sch:assert role="nonfatal" test="@name">Data facets can only be specified for references to datatypes specified by
+               <sch:assert test="@name" role="nonfatal">Data facets can only be specified for references to datatypes specified by
           XML Schema Part 2: Datatypes Second Edition — that is, for there to be a &lt;dataFacet&gt; child there must be a @name attribute.</sch:assert>
-               <sch:report role="nonfatal" test="@restriction">Data facets and restrictions cannot both be expressed on the same data reference — that is, the @restriction attribute cannot be used when a &lt;dataFacet&gt; child element is present.</sch:report>
+               <sch:report test="@restriction" role="nonfatal">Data facets and restrictions cannot both be expressed on the same data reference — that is, the @restriction attribute cannot be used when a &lt;dataFacet&gt; child element is present.</sch:report>
             </sch:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -18835,7 +18907,7 @@ Suggested values include: 1] schematron (ISO Schematron)</a:documentation>
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:dataRef[@restriction]">
-               <sch:assert role="nonfatal" test="@name">Restrictions can only be specified for references to datatypes specified by
+               <sch:assert test="@name" role="nonfatal">Restrictions can only be specified for references to datatypes specified by
           XML Schema Part 2: Datatypes Second Edition — that is, for there to be a @restriction attribute there must be a @name attribute, too.</sch:assert>
             </sch:rule>
          </pattern>

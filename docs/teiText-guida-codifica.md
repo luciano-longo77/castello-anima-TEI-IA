@@ -67,7 +67,7 @@ Il **latino citazionale** non si marca come lingua straniera ma come citazione: 
 
 ## 3. La genetica d'autrice (nell'apparato)
 
-Il *lavoro dell'autrice sul foglio* — le varianti **sostanziali**: ripensamenti, aggiunte, cassature, sostituzioni teologicamente o filologicamente rilevanti — si registra **dentro l'apparato** (`app`/`rdg`, §4), non inline nel testo di lettura. Gli elementi `<add>` (aggiunta, con `@hand`, di norma `@place` topografico e, in 26 casi su 71, `@type` = natura dell'atto), `<del>` (cassatura, con `@rend` = *come* è cassata) e `<subst>` (quando cassatura e aggiunta sono **un solo atto sostitutivo**; lo Schematron esige che `subst` contenga almeno un `add` e un `del`) compaiono quindi **entro l'`<app>`**: `<subst>` e, salvo due casi, `<del>` stanno nel `<rdg>`; l'`<add>` accolta nel testo costituito sta nel `<lem>`, con un `<rdg>` vuoto per lo stato anteriore, mentre l'`<add>` che fa parte di una correzione sta nel `<rdg>`.
+Il *lavoro dell'autrice sul foglio* — le varianti **sostanziali**: ripensamenti, aggiunte, cassature, sostituzioni teologicamente o filologicamente rilevanti — si registra **dentro l'apparato** (`app`/`rdg`, §4), non inline nel testo di lettura. Gli elementi `<add>` (aggiunta, con `@hand`, di norma `@place` topografico e, in 26 casi su 71, `@type` = natura dell'atto), `<del>` (cassatura, con `@rend` = *come* è cassata) e `<subst>` (quando cassatura e aggiunta sono **un solo atto sostitutivo**; la guardia `interventi_guard.py` esige che `subst` contenga almeno un `add` e un `del`) compaiono quindi **entro l'`<app>`**: `<subst>` e, salvo due casi, `<del>` stanno nel `<rdg>`; l'`<add>` accolta nel testo costituito sta nel `<lem>`, con un `<rdg>` vuoto per lo stato anteriore, mentre l'`<add>` che fa parte di una correzione sta nel `<rdg>`.
 
 ```xml
 <rdg wit="#txt-b0" varSeq="1">
@@ -76,7 +76,7 @@ Il *lavoro dell'autrice sul foglio* — le varianti **sostanziali**: ripensament
 ```
 
 Le correzioni puramente **grafiche** — lettera-su-lettera, refusi di copia, regolarizzazioni — rientrano nella **normalizzazione silenziosa** (§2) e **non si marcano**. Restano invece inline, perché non sono varianti di lezione:
-- il **ripasso** del tratto (rinforzo, non variante) è `<retrace>` — porta `@hand`, ed è lo strumento dello strato prudenziale tardivo a inchiostro scuro (`#ink_3-dark`, T3);
+- il **ripasso** del tratto (rinforzo, non variante) è `<retrace hand="#ink_1">`: la ritracciatura bruna T0→T1, in tutti i 51 casi del campione; lo strato prudenziale tardivo a inchiostro scuro (T3) è invece `<add hand="#ink_3-dark">`;
 - il ripristino d'autore è `<restore>`; il segno di richiamo o spostamento — che *non è testo* — è `<metamark>`.
 
 Due assi vanno tenuti **distinti** e **non confusi**:
@@ -168,7 +168,13 @@ Questi attributi ammettono **solo** i valori elencati.
 | `hi/@rend` | `italic` · `underline` · `superscript` · `sub` · `larger` · `spaced` · `rubric` · `bold` |
 | `fw/@type` | `header` · `footer` · `pageNum` · `sig` · `catch` |
 | `fw/@place` | `bottom-right` · `top` · `top-centre` · `bottom` · `margin-left` |
+| `standOff/@type` | `impact-index` · `rhetorical-figures` · `semantic-focus` · `semantic-chains` |
+| `spanGrp/@type` | `figura` · `focus` |
+| `interpGrp/@type` | `figura-retorica` · `area-concettuale` |
+| `linkGrp/@type`, `link/@type` | `tema` · `stato` · `metafora` · `allegoria` |
 | `@cert` (globale) | `low` · `medium` · `high` |
+
+> `supplied/@unit`, `app/@type`, `rdg/@type` e `rdg/@cause` sono **previsti dal modello e non ancora attestati** nel campione codificato: i loro valori restano ammessi per i capitoli da codificare.
 
 > Gli elementi `add`/`del`/`subst` compaiono **solo dentro `app`**, nel `lem` o nel `rdg` (§3–4), salvo l'`add` di mano esterna di `seg-b2-c21p10-quattro-passioni` (§5). Gli elementi diplomatici di normalizzazione (`choice`, `orig`/`reg`, `sic`/`corr`, `abbr`/`expan`) **non sono usati** nel modello interpretativo: la normalizzazione è silenziosa e dichiarata (§2).
 
@@ -186,7 +192,7 @@ Gli attributi seguenti **non** hanno un elenco chiuso di valori: sono aperti per
 | `seg/@subtype` | etichetta descrittiva libera del gesto del segmento (centinaia di valori) | nessuna: campo descrittivo |
 | `term/@type` · `rs/@type` | lessico interpretativo **in estensione** (mistico, ascetico, divinità, soggetto-mistico…): cresce col corpus | aperto per scelta |
 
-I vocabolari delle *feature structure* dell'indice d'impatto (`f/@name`, `symbol/@value`) sono invece **chiusi** e imposti dallo **Schematron** (`impactindex.sch`); i `@type` strutturali degli strati `<standOff>` e delle catene (`standOff`, `spanGrp`, `interpGrp`, `link`, `linkGrp`) sono governati da RNG e dalle guardie delle catene. Non sono «aperti»: sono chiusi altrove.
+I vocabolari delle *feature structure* dell'indice d'impatto (`f/@name`, `symbol/@value`) sono invece **chiusi** e imposti dallo **Schematron** (`impactindex.sch`). Anche i `@type` strutturali degli strati `<standOff>` e delle catene (`standOff`, `spanGrp`, `interpGrp`, `link`, `linkGrp`) sono chiusi: i valori stanno nella tabella dei vocabolari chiusi e li impongono la RNG derivata dall'ODD e `attr_values_guard.py`.
 
 
 ## 2.2 Regole trasversali
@@ -203,7 +209,7 @@ I vocabolari delle *feature structure* dell'indice d'impatto (`f/@name`, `symbol
 
 Il testo usa questi elementi (che il `tagsDecl` dell'header dichiara), raggruppati per funzione:
 
-- **Struttura:** `div` `head` `argument` `titlePage` `titlePart` `p` `pb` `lb` `fw` `seg` `anchor`
+- **Struttura:** `div` `head` `argument` `titlePage` `titlePart` `p` `pb` `lb` `fw` `seg` `anchor` `title` `trailer` `milestone`
 - **Integrazioni / incertezze:** `unclear` `gap` `supplied` `foreign`
 - **Genetica (dentro l'apparato):** `add` `del` `subst` `restore` `retrace` `metamark`
 - **Apparato sostanziale:** `app` `lem` `rdg`
@@ -224,7 +230,7 @@ Valori **chiusi**, letti dai file costruiti. Usare solo questi.
 |---|---|---|
 | `#ink_1` | autografa, stesura base + correzioni/integrazioni inline | brown-ink |
 | `#ink_2` | autografa, 2ª fase | brown-ink |
-| `#ink_3-dark` | autografa, ritocchi (`retrace`) e glosse tardive | dark-ink |
+| `#ink_3-dark` | autografa, aggiunte e glosse tardive | dark-ink |
 | `#pencil_1` | autografa, correzioni/meditazioni a matita | pencil |
 | `#ink_4-external` | mano **esterna** (mai a `lem`) | ink |
 
@@ -262,4 +268,4 @@ Vocabolario locale che proietta il testo su **31 aree concettuali** (dichiarate 
 
 ## Conformità
 
-Il set di tag qui descritto è verificato contro le specifiche **TEI P5** (`tei_all`): 0 errori al controllo strutturale (esistenza elementi, attributi ammessi, modelli di contenuto). La validazione **RelaxNG** (TEI All e la RNG derivata dall'ODD), lo **Schematron** (`impactindex.sch` per l'indice d'impatto, `taxonomy-sch.sch` per la tassonomia) e le **guardie Python** sono automatizzati in CI; le guardie impongono i vincoli che gli schemi non esprimono, fra cui `subst` con `add` e `del`, `lem` sempre `#txt-c` e l'aggancio delle varianti al testo e al teiHeader. L'**ODD del modello** del testo (`tei/text/schema/teiText-odd.odd`), compilato in RelaxNG (`castello-anima-teiText.rng`) e anch'esso validato in CI, rende questi vincoli derivabili da un unico sorgente; una guardia di coerenza (`odd_consistency_guard.py`) mantiene allineate le liste di valori fra ODD, questa guida e le guardie.
+Il set di tag qui descritto è verificato contro le specifiche **TEI P5** (`tei_all`): 0 errori al controllo strutturale (esistenza elementi, attributi ammessi, modelli di contenuto). La validazione **RelaxNG** (TEI All e la RNG derivata dall'ODD), lo **Schematron** (`impactindex.sch` per l'indice d'impatto, `taxonomy-sch.sch` per la tassonomia) e le **guardie Python** sono automatizzati in CI; le guardie impongono i vincoli che gli schemi non esprimono, fra cui `subst` con `add` e `del`, `lem` sempre `#txt-c` e l'aggancio delle varianti al testo e al teiHeader. L'**ODD del modello** del testo (`tei/text/schema/teiText-odd.odd`), compilato in RelaxNG (`castello-anima-teiText.rng`) e anch'esso validato in CI, rende derivabili da un unico sorgente i vocabolari chiusi degli attributi (§2.1); i vincoli dell'indice d'impatto restano nello Schematron e gli altri nelle guardie. Una guardia di coerenza (`odd_consistency_guard.py`) mantiene allineate le liste di valori fra ODD, questa guida e le guardie.

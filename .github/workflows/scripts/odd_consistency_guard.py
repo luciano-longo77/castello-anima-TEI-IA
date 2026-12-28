@@ -96,7 +96,7 @@ def read_odd(path):
 
 
 # ------------------------------------------------------------------------- GUIDA
-KEY_RE = re.compile(r"`([a-z]+)/@([a-z]+)`")          # `elem/@attr`
+KEY_RE = re.compile(r"`([a-zA-Z]+)/@([a-z]+)`")       # `elem/@attr`
 CERT_RE = re.compile(r"`@cert`")                       # riga globale @cert
 TOK_RE = re.compile(r"`([^`]+)`")                      # ogni token fra backtick
 

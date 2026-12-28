@@ -31,6 +31,7 @@ PLACE = {"above", "below", "inline", "margin", "interlinear", "interlinear-above
          "supralinear", "infralinear", "margin-left", "margin-right", "margin-bottom", "bottom"}
 MAT   = {"illegible", "damage", "ink-fade", "abrasion", "binding", "hole", "stain",
          "trimmed", "cancelled"}
+CHAIN = {"tema", "stato", "metafora", "allegoria"}
 UNIT  = {"char", "chars", "word", "words", "line", "lines"}
 
 # (elemento, attributo) -> set di valori ammessi (tabella 2.1 della guida)
@@ -56,6 +57,11 @@ ALLOWED = {
     ("fw", "place"):      {"bottom-right", "top", "top-centre", "bottom", "margin-left"},
     ("seg", "type"):      {"indicatio"},
     ("head", "type"):     {"main", "sub"},
+    ("standOff", "type"): {"impact-index", "rhetorical-figures", "semantic-focus", "semantic-chains"},
+    ("spanGrp", "type"):  {"figura", "focus"},
+    ("interpGrp", "type"): {"figura-retorica", "area-concettuale"},
+    ("linkGrp", "type"):  CHAIN,
+    ("link", "type"):     CHAIN,
 }
 CERT = {"low", "medium", "high"}  # attributo globale
 

@@ -6,6 +6,7 @@ la guardia con i percorsi di default (relativi alla cartella di lavoro). Il repo
 import os, re, shutil, subprocess, sys
 from pathlib import Path
 import pytest
+from lxml import etree, isoschematron
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ".github/workflows/scripts"
@@ -265,3 +266,46 @@ def test_odd_rng_sync_valore_assente_in_rng(repo):
     # una valList chiusa dell'ODD senza riscontro nella RNG derivata -> drift strutturale
     mutate(repo, "tei/text/schema/castello-anima-teiText.rng", "<value>glossa</value>", "")
     fails_with(ODD_RNG, repo, "valList chiuse", "glossa")
+
+
+# ------------------------------------------------ @type degli strati standOff e Schematron dell'indice
+@pytest.mark.parametrize("el, old", [("standOff", "impact-index"), ("spanGrp", "figura"),
+                                     ("interpGrp", "figura-retorica"), ("linkGrp", "tema"), ("link", "tema")])
+def test_type_strati_standoff_fuori_vocabolario(repo, el, old):
+    mutate(repo, TEXT, rf'(<{el} [^>]*?\btype="){old}"', r'\1inventato"', True)
+    fails_with(f"{SCRIPTS}/attr_values_guard.py", repo, f'<{el} @type="inventato"> non ammesso')
+
+
+@pytest.fixture(scope="module")
+def indice():
+    """Primo <seg> con la sua <fs>, dal teiText reale: sull'intero testo lo Schematron e' lento."""
+    ns = {"t": "http://www.tei-c.org/ns/1.0"}
+    root = etree.parse(str(ROOT / TEXT)).getroot()
+    seg = root.find(".//t:text//t:seg[@ana]", ns)
+    sid = seg.get("{http://www.w3.org/XML/1998/namespace}id")
+    fs = root.find(f".//t:fs[@corresp='#{sid}']", ns)
+    seg_s, fs_s = (etree.tostring(e, encoding="unicode", with_tail=False) for e in (seg, fs))
+    sch = isoschematron.Schematron(etree.parse(str(ROOT / "schema/impactindex.sch")), store_report=True)
+
+    def check(change):
+        doc = etree.fromstring(f'<TEI xmlns="{ns["t"]}"><standOff>{change(fs_s)}</standOff>'
+                               f'<text><body><p>{seg_s}</p></body></text></TEI>').getroottree()
+        sch.validate(doc)
+        return ["".join(a.itertext()) for a in
+                sch.validation_report.iter("{http://purl.oclc.org/dsdl/svrl}failed-assert")]
+    return check
+
+
+def test_schematron_fs_reale_valida(indice):
+    assert indice(lambda fs: fs) == []
+
+
+@pytest.mark.parametrize("change, atteso", [
+    (lambda fs: fs.replace("</fs>", '<f name="inventato"><numeric value="9"/></f></fs>'), "C2: fs d'impatto con campi"),
+    (lambda fs: re.sub(r'(<f name="F">.*?</f>)', r"\1\1", fs), "C2: fs d'impatto con campi"),
+    (lambda fs: re.sub(r'(<f name="Fnorm"><numeric value=")[^"]*', r"\g<1>0.9", fs), "R2: Fnorm=0.9"),
+    (lambda fs: re.sub(r'(<f name="F"><numeric value=")[^"]*', r"\g<1>4", fs), "R2: F=4 fuori vocabolario"),
+    (lambda fs: fs + '<fs xml:id="orfana"><f name="N"><numeric value="0.30"/></f></fs>', "C0:"),
+], ids=["campo-inventato", "campo-ripetuto", "Fnorm", "F-fuori-vocabolario", "fs-orfana"])
+def test_schematron_indice_negativi(indice, change, atteso):
+    assert any(atteso in m for m in indice(change))
