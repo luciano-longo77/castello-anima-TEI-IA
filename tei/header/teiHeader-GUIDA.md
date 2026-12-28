@@ -50,7 +50,7 @@ Per capire *dov'è* e *com'è codificato* un passo, si usa la guida del testo ([
  │     ├── <langUsage> · <textClass>
  │     └── <particDesc>              ← <listPerson> / <listOrg>: agenti e riferimenti
  ├── <xenoData> ×2                  ← ★ protocollo IA (JSON) + puntatore METS
- └── <revisionDesc>                 ← ★ 120 <change>: il diario editoriale datato
+ └── <revisionDesc>                 ← ★ 121 <change>: il diario editoriale datato
 ```
 
 I tre nodi contrassegnati con ★ — `classDecl`, `xenoData`, `revisionDesc` — sono quelli che il `teiText` richiama continuamente: le categorie di `@ana`, il protocollo di simulazione IA e la cronologia delle fasi/operazioni.
@@ -125,7 +125,7 @@ INTERPRETATIVE (via @ana)        AUSILIARIE (nei symbol delle fs)   DI PROCESSO 
 | `#txt-4` | T4 | interventi glossativi esterni |
 | `#txt-c` | Tc | **edizione critica** — il `<lem>` dell'apparato, l'*ultima volontà* |
 
-Non tutte le mani e tutti i testimoni compaiono nel campione codificato: il modello dichiara la stratigrafia **completa** del manoscritto, mentre il `teiText` usa (via `@hand` / `@wit`) il sottoinsieme effettivamente attestato nei loci trattati (tipicamente `#ink_1`, `#ink_3-dark`, `#ink_4-external`; `#txt-b0`, `#txt-c`).
+Non tutte le mani e tutti i testimoni compaiono nel campione codificato: il modello dichiara la stratigrafia **completa** del manoscritto, mentre il `teiText` usa (via `@hand` / `@wit`) il sottoinsieme effettivamente attestato nei loci trattati (tipicamente `#ink_1`, `#ink_2`, `#ink_3-dark`, `#ink_4-external`; `#txt-b0`, `#txt-c`).
 
 ## 6. Responsabilità e agenti
 
@@ -157,7 +157,7 @@ Il secondo `<xenoData type="mets">` contiene il puntatore METS (`mets.xml`). Il 
 
 ## 8. Il diario editoriale (revisionDesc)
 
-Il `revisionDesc` raccoglie **120 `<change>`** datati e attribuiti. Ogni voce ha:
+Il `revisionDesc` raccoglie **121 `<change>`** datati e attribuiti. Ogni voce ha:
 
 - `@when` — la data;
 - `@who` — l'agente (`#editor`, `#QA`, `#AI_controllata`);

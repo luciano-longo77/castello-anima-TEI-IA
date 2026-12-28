@@ -18,7 +18,7 @@
 
 | elemento | n | con `@hand` | con `@cert` |
 |---|---:|---:|---:|
-| `add` | 71 | 71 | 7 |
+| `add` | 71 | 71 | 10 |
 | `del` | 98 | 98 | 0 |
 | `subst` | 16 | 0 | 0 |
 | `retrace` | 51 | 51 | 33 |
@@ -90,11 +90,11 @@
 | 37 | `add` | 170r | seg-b3-c6p15-adamo-guardia | margin-left | #ink_3-dark |  | quasi |
 | 38 | `add` | 170r | seg-b3-c6p15-adamo-guardia | margin-left | #ink_3-dark |  | pe |
 | 39 | `add` | 171r | seg-b3-c6p22-fiamma-estasi | supralinear | #ink_1 |  | alle volte |
-| 40 | `add` | 173v | seg-b3-c7p7-glossa-impeccabilita-consenso | margin-left | #ink_1 |  | questo s'intende per qua |
+| 40 | `add` | 173v | seg-b3-c7p7-glossa-impeccabilita-consenso | margin-left | #ink_2 | medium | questo s'intende per qua |
 | 41 | `add` | 173v | seg-b3-c7p7-glossa-impeccabilita-consenso | supralinear | #ink_1 |  | n |
 | 42 | `add` | 174r | seg-b3-c7p12-dichiarazione-ortodossia-consomato | margin-right | #ink_3-dark |  | quasi |
-| 43 | `add` | 174v | seg-b3-c7p17-glossa-fortezza-timore | margin-left | #ink_1 |  | cioè per la |
-| 44 | `add` | 174v | seg-b3-c7p17-glossa-desiderio-temporaneo | margin-left | #ink_1 |  | cioè per qualche tempo dura il |
+| 43 | `add` | 174v | seg-b3-c7p17-glossa-fortezza-timore | margin-left | #ink_2 | medium | cioè per la |
+| 44 | `add` | 174v | seg-b3-c7p17-glossa-desiderio-temporaneo | margin-left | #ink_2 | medium | cioè per qualche tempo dura il |
 | 45 | `add` | 176r | seg-b3-c8p4-riequilibrio-vita | inline | #ink_3-dark | medium | sì bene lo |
 | 46 | `add` | 176v | seg-b3-c8p10-quattroparti | substitution | #ink_1 |  | i |
 | 47 | `add` | 178r | seg-b3-c8p22-replica-hore | supralinear | #ink_1 |  | cioè |

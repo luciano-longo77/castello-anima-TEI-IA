@@ -225,22 +225,24 @@ Il testo usa questi elementi (che il `tagsDecl` dell'header dichiara), raggruppa
 
 Valori **chiusi**, letti dai file costruiti. Usare solo questi.
 
-### A1 · `@hand` — le 5 mani
+## A1 · `@hand` — le 5 mani
 | Valore | Mano | medium |
 |---|---|---|
 | `#ink_1` | autografa, stesura base + correzioni/integrazioni inline | brown-ink |
-| `#ink_2` | autografa, 2ª fase | brown-ink |
+| `#ink_2` | autografa, 2ª fase: aggiunte in inchiostro diverso dalla stesura, quando lo strato tardivo `#ink_3-dark` non è accertato. Per tutte le mani: un `<seg>` che coincide per intero con un'unica aggiunta porta in `@hand` la mano dell'aggiunta | brown-ink |
 | `#ink_3-dark` | autografa, aggiunte e glosse tardive | dark-ink |
 | `#pencil_1` | autografa, correzioni/meditazioni a matita | pencil |
 | `#ink_4-external` | mano **esterna** (mai a `lem`) | ink |
 
-### A2 · `@wit` — gli 8 testimoni/fasi (ordine per `@varSeq`)
+I primi casi di `#ink_2` sono tre glosse a margine di III.7, che l'apparato dell'edizione dà «con inch. diverso»: `seg-b3-c7p7-glossa-impeccabilita-consenso` (c. 173v), `seg-b3-c7p17-glossa-fortezza-timore` e `seg-b3-c7p17-glossa-desiderio-temporaneo` (c. 174v). L'`<add>` porta `cert="medium"`, perché l'attribuzione alla seconda fase non è certa.
+
+## A2 · `@wit` — gli 8 testimoni/fasi (ordine per `@varSeq`)
 `#txt-b0` (1) · `#txt-b1` (2) · `#txt-1` (3) · `#txt-2` (4) · `#txt-3` (5) · `#txt-m` (6) · `#txt-4` (esterno) · `#txt-c` (edizione critica → solo a `lem`)
 
-### A3 · `@ref` / `@resp` — le 17 entità
+## A3 · `@ref` / `@resp` — le 17 entità
 Persone `#Anna-La-Longa` `#s-teresa` `#dio` `#esterno` `#p-avila` `#p-john` `#p-molinos` `#CelestinoSanNicolo` `#editor` `#QA` · Luoghi `#Palermo` `#Caltanissetta` `#Sicilia` · Org `#AI_controllata` `#BCP` `#Carmelo` `#Inquisizione`
 
-### A4 · `@ana` — le 8 tassonomie interpretative (un valore per asse; eccezioni: func 1..n, relation 0..n, mystic_state 0..1)
+## A4 · `@ana` — le 8 tassonomie interpretative (un valore per asse; eccezioni: func 1..n, relation 0..n, mystic_state 0..1)
 | Asse | Valori |
 |---|---|
 | **func** *(senza prefisso)* | `#legittimazione(-biblica/-liturgica/-tradizione)` · `#pedagogia(-introduzione/-discernimento/-esemplificazione)` · `#rischio(-attenuatio/-precisatio/-declaratio)` · `#ethos(-umilta/-esperienza/-obbedienza)` |
@@ -252,16 +254,16 @@ Persone `#Anna-La-Longa` `#s-teresa` `#dio` `#esterno` `#p-avila` `#p-john` `#p-
 | **phase** | `#phase-introduction/-mediana/-conclusive/-critical` |
 | **relation** | `#relation-mistica`(+4) · `#relation-intertesto(-biblico/-liturgico/-teresiano/-molinista)` |
 
-### A5 · `#fig-*` — figure retoriche (`interpGrp` in un `<standOff type="rhetorical-figures">`)
+## A5 · `#fig-*` — figure retoriche (`interpGrp` in un `<standOff type="rhetorical-figures">`)
 `#fig-metafora` `#fig-similitudine` `#fig-allegoria` `#fig-antitesi` `#fig-preterizione` `#fig-professio-fidei` *(dichiarate nell'`interpGrp`; estendibile alla bisogna)*
 
-### A6 · `#area-*` — aree semantiche concettuali (`interpGrp type="area-concettuale"` in un `<standOff type="semantic-focus">`)
+## A6 · `#area-*` — aree semantiche concettuali (`interpGrp type="area-concettuale"` in un `<standOff type="semantic-focus">`)
 
 Vocabolario locale che proietta il testo su **31 aree concettuali** (dichiarate nell'`interpGrp type="area-concettuale"`); ogni tratto rilevante è ancorato con `<span>` e classificato via `@ana`. Non grava sulla tassonomia normativa.
 
 `#area-obedientia` (obbedienza) · `#area-humilitas` (umiltà) · `#area-sapientia` (sapienza divina) · `#area-orthodoxia` (ortodossia) · `#area-purificatio` (purificazione) · `#area-ascensio` (ascesa) · `#area-pax` (pace/quiete) · `#area-otium` (otium) · `#area-unio` (unione/sposalizio) · `#area-desiderium` (desiderio) · `#area-innocentia` (innocenza, stato adamico) · `#area-passio` (passione/croce) · `#area-abnegatio` (distacco e abnegazione) · `#area-amor-proprius` (amor proprio) · `#area-conversio` (conversione dell'io) · `#area-directio-spiritualis` (direzione spirituale) · `#area-gratia` (grazia) · `#area-imitatio-Christi` (imitazione di Cristo) · `#area-intellectus` (intelletto) · `#area-militia-spiritualis` (militia spiritualis) · `#area-miseria-mundi` (miseria del mondo) · `#area-mortificatio` (mortificazione) · `#area-mundus` (mondo) · `#area-nox-sensuum` (notte dei sensi esterni) · `#area-oratio` (oratione) · `#area-sponsa-Christi` (anima sposa di Cristo) · `#area-superbia` (superbia) · `#area-tentatio` (tentazione) · `#area-veritas` (verità che libera) · `#area-vita-religiosa` (vita religiosa) · `#area-voluntas` (volontà)
 
-### A7 · `#workflow-*` — operazioni IA sperimentali (tassonomia `workflow` dell'header)
+## A7 · `#workflow-*` — operazioni IA sperimentali (tassonomia `workflow` dell'header)
 `#workflow-rimozione` (-CIT) · `#workflow-recupero-cancellature` (+TEXTsub) · `#workflow-aggiunta` (+CIT) · `#workflow-validazione` — dimensioni ΔI: **D1** chiarezza · **D2** coesione · **D3** stabilità dottrinale.
 
 ---

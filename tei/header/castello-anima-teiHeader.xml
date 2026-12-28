@@ -2082,6 +2082,20 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-28" who="#editor" ana="#fase-quality-assurance"> Mani di III.7:
+                le tre glosse a margine seg-b3-c7p7-glossa-impeccabilita-consenso (c. 173v),
+                seg-b3-c7p17-glossa-fortezza-timore e seg-b3-c7p17-glossa-desiderio-temporaneo
+                (c. 174v) passano da #ink_1 a #ink_2, con cert="medium" su add: l'apparato
+                dell'edizione le dà «con inch. diverso», ma l'appartenenza allo strato tardivo
+                #ink_3-dark non è accertata. L'add supralineare di c. 173v resta #ink_1. Regola: quando un
+                seg coincide per intero con un'unica aggiunta, porta la mano dell'aggiunta; hand del seg
+                passa quindi a #ink_2 nelle tre glosse e a #ink_3-dark in
+                seg-b3-c39p16-declaratio-antipanteismo, con cert dei seg invariato. Allineati i
+                commenti dei tre seg, il censimento variants/backlog-textsub-additions.md e
+                docs/interventi-editoriali.md. Guida di codifica: criterio d'uso di #ink_2 nella
+                tabella delle mani; titoli delle liste di valori A1-A7 portati al secondo livello.
+                Testo, bande, F e I invariati; le add #ink_3-dark restano 23, di cui 12 a margine.
+            </change>
             <change when="2026-12-28" who="#editor" ana="#fase-quality-assurance"> Audit del
                 testo e della documentazione. teiText: rs su Demonio, Santo Agostino e Chiesa
                 ricondotti ad avversario, santo e istituzione, senza ref a #dio (cinque luoghi); fonte
