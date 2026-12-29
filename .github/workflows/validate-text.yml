@@ -13,6 +13,7 @@ on:
       - "docs/rubriche-D1-D3.md"
       - "logs/D1-D3.tsv"
       - "tei/taxonomy/esempio/**"
+      - "tei/taxonomy/schema/**"
       - "requirements-ci.txt"
       - ".github/workflows/validate-text.yml"
       - ".github/workflows/scripts/**"
@@ -31,6 +32,7 @@ on:
       - "docs/rubriche-D1-D3.md"
       - "logs/D1-D3.tsv"
       - "tei/taxonomy/esempio/**"
+      - "tei/taxonomy/schema/**"
       - "requirements-ci.txt"
       - ".github/workflows/validate-text.yml"
       - ".github/workflows/scripts/**"
@@ -91,7 +93,7 @@ jobs:
         run: jing "$RNG" resolved.xml
       - name: Validazione RelaxNG derivata dall'ODD del modello
         run: jing tei/text/schema/castello-anima-teiText.rng resolved.xml
-      - name: Guardia sincronia ODD<->RNG (impronta SHA-256 + corrispondenza strutturale)
+      - name: Guardia sincronia ODD<->RNG (impronte SHA-256 di testo e tassonomia + corrispondenza strutturale)
         run: python3 .github/workflows/scripts/odd_rng_sync_guard.py
       - name: Guardia E2 (@ana -> tassonomia)
         run: python3 .github/workflows/scripts/e2_guard.py "$TEXT" "$TAX"

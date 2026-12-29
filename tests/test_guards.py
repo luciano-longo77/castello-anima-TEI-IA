@@ -3,7 +3,7 @@
 Ogni test copia i dati reali in una cartella temporanea, applica una mutazione minima e lancia
 la guardia con i percorsi di default (relativi alla cartella di lavoro). Il repository non si tocca.
 """
-import os, re, shutil, subprocess, sys
+import hashlib, os, re, shutil, subprocess, sys, textwrap
 from pathlib import Path
 import pytest
 from lxml import etree, isoschematron
@@ -266,6 +266,51 @@ def test_odd_rng_sync_valore_assente_in_rng(repo):
     # una valList chiusa dell'ODD senza riscontro nella RNG derivata -> drift strutturale
     mutate(repo, "tei/text/schema/castello-anima-teiText.rng", "<value>glossa</value>", "")
     fails_with(ODD_RNG, repo, "valList chiuse", "glossa")
+
+
+def test_odd_rng_sync_rng_modificata_a_mano(repo):
+    mutate(repo, "tei/text/schema/castello-anima-teiText.rng", "Schema generated", "Schema  generated")
+    fails_with(ODD_RNG, repo, "la RNG e' cambiata")
+
+
+def test_odd_rng_sync_valore_su_altro_attributo(repo):
+    # "sub" manca in head/@type ma resta in hi/@rend: con impronta aggiornata deve fermarsi il controllo [3]
+    rel = "tei/text/schema/castello-anima-teiText.rng"
+    old = hashlib.sha256((repo / rel).read_bytes()).hexdigest()
+    mutate(repo, rel, r'(<element name="head">(?:(?!</element>)[\s\S])*?)<value>sub</value>', r"\1<value>main</value>", True)
+    mutate(repo, "tei/text/schema/teiText-odd.sha256", old, hashlib.sha256((repo / rel).read_bytes()).hexdigest())
+    fails_with(ODD_RNG, repo, "head/@type", "sub")
+
+
+@pytest.mark.parametrize("nome, messaggio", [("taxonomy-odd.odd", "l'ODD e' cambiato"),
+                                             ("taxonomy-rng.rng", "la RNG e' cambiata"),
+                                             ("taxonomy-sch.sch", "lo Schematron e' cambiato")])
+def test_odd_rng_sync_impronte_tassonomia(repo, nome, messaggio):
+    p = repo / "tei/taxonomy/schema" / nome
+    p.write_bytes(p.read_bytes() + b"\n")
+    fails_with(ODD_RNG, repo, messaggio, nome)
+
+
+# ------------------------------------------------ validazione della tassonomia (script dentro main.yml)
+def valida_tassonomia(cwd):
+    y = (ROOT / ".github/workflows/main.yml").read_text(encoding="utf-8")
+    code = textwrap.dedent(re.search(r"validate_taxonomy\.py << 'PYEOF'\n(.*?)\n +PYEOF\n", y, re.S).group(1))
+    script = cwd / "validate_taxonomy.py"
+    script.write_text(code, encoding="utf-8")
+    return run(script, cwd)
+
+
+def test_tassonomia_valida(repo):
+    code, out = valida_tassonomia(repo)
+    assert code == 0, out[-2000:]
+
+
+@pytest.mark.parametrize("old, new", [('xml:id="impact-low"', 'xml:id="impact-high"'),          # fra category
+                                      ("<catDesc>", '<catDesc xml:id="impact-high">')])        # su un altro elemento
+def test_tassonomia_xmlid_duplicato(repo, old, new):
+    mutate(repo, "tei/taxonomy/tassonomia-gh.xml", old, new)
+    code, out = valida_tassonomia(repo)
+    assert code == 1 and "xml:id duplicati: impact-high" in out, out[-2000:]
 
 
 # ------------------------------------------------ @type degli strati standOff e Schematron dell'indice

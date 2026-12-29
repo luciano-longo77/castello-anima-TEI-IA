@@ -211,7 +211,7 @@ L'edizione integra un **protocollo IA per la generazione di eventi sperimentali*
 - **Governance della tassonomia:** le tassonomie interpretative sono definite nella
   fonte normativa `tei/taxonomy/tassonomia-gh.xml`, validata a parte contro il proprio
   ODD (`taxonomy-odd.odd` → RelaxNG + Schematron: presenza/non-vacuità di `catDesc`,
-  coerenza del prefisso `xml:id`, unicità globale). L'header ne incorpora una copia
+  coerenza del prefisso `xml:id`, unicità globale, coerenza del ramo `func`). L'header ne incorpora una copia
   allineata; la coerenza della copia con la fonte è garantita da controllo separato.
 - **Integrità referenziale:** la risoluzione dei puntatori interni (`@ana`, `@ref`,
   `@who`, `@corresp`) è verificata separatamente e non fa parte delle regole Schematron.

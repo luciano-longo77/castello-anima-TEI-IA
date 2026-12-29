@@ -5,9 +5,9 @@
          xmlns:xlink="http://www.w3.org/1999/xlink"
          datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes"
          ns="http://www.tei-c.org/ns/1.0"><!--
-Schema generated from ODD source 2026-07-18T16:06:47Z. . 
-TEI Edition: P5 Version 4.11.0. Last updated on 18th February 2026, revision 358d2e48e 
-TEI Edition Location: https://www.tei-c.org/Vault/P5/4.11.0/ 
+Schema generated from ODD source 2026-12-29T10:09:53Z. . 
+TEI Edition: P5 Version 4.12.0. Last updated on 28th July 2026, revision 113e933e2 
+TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/ 
  Questo schema restringe la classificazione TEI standard obbligando ogni categoria a dichiarare sempre una descrizione (<catDesc>) prima di eventuali sotto-categorie, così da garantire l'autodocumentazione semantica degli assi senza ridurre la flessibilità dei nodi foglia. 
 --><!--[https://creativecommons.org/licenses/by/4.0/] CC-BY 4.0 – Open Access-->
    <define name="tei_macro.paraContent">
@@ -190,15 +190,15 @@ Suggested values include: 1] volume (volume); 2] issue; 3] page (page); 4] line;
                <value>volume</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(volume) l'elemento contiene il numero del volume.</a:documentation>
                <value>issue</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">l'elemento contiene l'indicazione del numero della pubblicazione</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">l'elemento contiene l'indicazione del numero della pubblicazione.</a:documentation>
                <value>page</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(pagine) l'elemento contiene l'indicazione di pagina o pagine</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(pagine) l'elemento contiene l'indicazione di pagina o pagine.</a:documentation>
                <value>line</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">the element contains a line number or line range.</a:documentation>
                <value>chapter</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(capitolo) l'elemento contiene un'indicazione di capitolo (numero e/o titolo</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(capitolo) l'elemento contiene un'indicazione di capitolo (numero e/o titolo).</a:documentation>
                <value>part</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">l'elemento identifica una parte di un libro o di una raccolta</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">l'elemento identifica una parte di un libro o di una raccolta.</a:documentation>
                <value>column</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">the element identifies a column.</a:documentation>
                <value>entry</value>
@@ -278,7 +278,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
    <define name="tei_att.datable.w3c.attribute.when">
       <optional>
          <attribute name="when">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il valore di una data o di un orario in un formato standard</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il valore di una data o di un orario in un formato standard.</a:documentation>
             <choice>
                <data type="date"/>
                <data type="gYear"/>
@@ -295,7 +295,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
    <define name="tei_att.datable.w3c.attribute.notBefore">
       <optional>
          <attribute name="notBefore">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica la prima data possibile per un evento nel formato standard aaaa-mm-gg</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica la prima data possibile per un evento nel formato standard aaaa-mm-gg.</a:documentation>
             <choice>
                <data type="date"/>
                <data type="gYear"/>
@@ -312,7 +312,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
    <define name="tei_att.datable.w3c.attribute.notAfter">
       <optional>
          <attribute name="notAfter">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica l'ultima data possibile per un evento nel formato standard aaaa-mm-gg</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica l'ultima data possibile per un evento nel formato standard aaaa-mm-gg.</a:documentation>
             <choice>
                <data type="date"/>
                <data type="gYear"/>
@@ -329,7 +329,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
    <define name="tei_att.datable.w3c.attribute.from">
       <optional>
          <attribute name="from">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica l'inizio del periodo nel formato standard</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica l'inizio del periodo nel formato standard.</a:documentation>
             <choice>
                <data type="date"/>
                <data type="gYear"/>
@@ -346,7 +346,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
    <define name="tei_att.datable.w3c.attribute.to">
       <optional>
          <attribute name="to">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica la fine del periodo nel formato standard</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica la fine del periodo nel formato standard.</a:documentation>
             <choice>
                <data type="date"/>
                <data type="gYear"/>
@@ -367,7 +367,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[@when]">
-         <sch:report role="nonfatal" test="@notBefore|@notAfter|@from|@to">The @when attribute cannot be used with any other att.datable.w3c attributes.</sch:report>
+         <sch:report test="@notBefore|@notAfter|@from|@to" role="nonfatal">The @when attribute cannot be used with any other att.datable.w3c attributes.</sch:report>
       </sch:rule>
    </pattern>
    <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -377,7 +377,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[@from]">
-         <sch:report role="nonfatal" test="@notBefore">The @from and @notBefore attributes cannot be used together.</sch:report>
+         <sch:report test="@notBefore" role="nonfatal">The @from and @notBefore attributes cannot be used together.</sch:report>
       </sch:rule>
    </pattern>
    <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -387,7 +387,7 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[@to]">
-         <sch:report role="nonfatal" test="@notAfter">The @to and @notAfter attributes cannot be used together.</sch:report>
+         <sch:report test="@notAfter" role="nonfatal">The @to and @notAfter attributes cannot be used together.</sch:report>
       </sch:rule>
    </pattern>
    <define name="tei_att.datcat.attributes">
@@ -449,12 +449,12 @@ Suggested values include: 1] human; 2] template; 3] system; 4] bot; 5] unspecifi
          <attribute xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
                     name="default"
                     a:defaultValue="false">
-            <a:documentation>indica se l'elemento è selezionato automaticamente quando è selezionato il genitore</a:documentation>
+            <a:documentation>indica se l'elemento è selezionato automaticamente quando è selezionato il genitore.</a:documentation>
             <choice>
                <value>true</value>
-               <a:documentation>l'elemento è selezionato se è selezionato il genitore</a:documentation>
+               <a:documentation>l'elemento è selezionato se è selezionato il genitore.</a:documentation>
                <value>false</value>
-               <a:documentation>l'elemento deve essere esplicitamente selezionato, a meno che non sia l'unico del suo genere, nel qual caso è selezionato se è selezionato il genitore</a:documentation>
+               <a:documentation>l'elemento deve essere esplicitamente selezionato, a meno che non sia l'unico del suo genere, nel qual caso è selezionato se è selezionato il genitore.</a:documentation>
             </choice>
          </attribute>
       </optional>
@@ -623,7 +623,7 @@ Suggested values include: 1] internal; 2] external; 3] conjecture</a:documentati
    <define name="tei_att.global.rendition.attribute.rendition">
       <optional>
          <attribute name="rendition">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica una descrizione della resa o della presentazione utilizzate per tale elemento nel testo di partenza</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(rendition reference) indica una descrizione della resa o della presentazione utilizzate per tale elemento nel testo di partenza</a:documentation>
             <list>
                <oneOrMore>
                   <data type="anyURI">
@@ -702,7 +702,7 @@ Suggested values include: 1] internal; 2] external; 3] conjecture</a:documentati
          <sch:let name="srcs" value="tokenize( normalize-space(@source),' ')"/>
          <sch:report test="(   self::tei:classRef                                 | self::tei:dataRef                                 | self::tei:elementRef                                 | self::tei:macroRef                                 | self::tei:moduleRef                                 | self::tei:schemaSpec )                                   and                                   $srcs[2]">
               When used on a schema description element (like
-              <sch:value-of select="name(.)"/>), the @source attribute
+              &lt;<sch:value-of select="name(.)"/>&gt;), the @source attribute
               should have only 1 value. (This one has <sch:value-of select="count($srcs)"/>.)
             </sch:report>
       </sch:rule>
@@ -713,7 +713,7 @@ Suggested values include: 1] internal; 2] external; 3] conjecture</a:documentati
    <define name="tei_att.internetMedia.attribute.mimeType">
       <optional>
          <attribute name="mimeType">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(MIME media type) specifica il tipo MIME appropriato</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(MIME media type) specifica il tipo MIME appropriato.</a:documentation>
             <list>
                <oneOrMore>
                   <data type="token">
@@ -733,7 +733,7 @@ Suggested values include: 1] internal; 2] external; 3] conjecture</a:documentati
    <define name="tei_att.measurement.attribute.unit">
       <optional>
          <attribute name="unit">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(unit) indica le unità impiegate per la misurazione, generalmente utilizzando il simbolo standard per l'unità di misura in questione
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(unit) indica le unità impiegate per la misurazione, generalmente utilizzando il simbolo standard per l'unità di misura in questione.
 Suggested values include: 1] m (metre); 2] kg (kilogram); 3] s (second); 4] Hz (hertz); 5] Pa (pascal); 6] Ω (ohm); 7] L (litre); 8] t (tonne); 9] ha (hectare); 10] Å (ångström); 11] mL (millilitre); 12] cm (centimetre); 13] dB (decibel); 14] kbit (kilobit); 15] Kibit (kibibit); 16] kB (kilobyte); 17] KiB (kibibyte); 18] MB (megabyte); 19] MiB (mebibyte)</a:documentation>
             <choice>
                <value>m</value>
@@ -749,7 +749,7 @@ Suggested values include: 1] m (metre); 2] kg (kilogram); 3] s (second); 4] Hz (
                <value>Ω</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(ohm) unità di misurà della resistenza elettrica</a:documentation>
                <value>L</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(litro) 1 dmÂ³</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(litro) 1 dm³</a:documentation>
                <value>t</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(tonnellata) 10³ kg</a:documentation>
                <value>ha</value>
@@ -761,7 +761,7 @@ Suggested values include: 1] m (metre); 2] kg (kilogram); 3] s (second); 4] Hz (
                <value>cm</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(centimetro) </a:documentation>
                <value>dB</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(decibel) vedi note di seguito</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(decibel) vedi note di seguito.</a:documentation>
                <value>kbit</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(kilobit) 10³ or 1000 bit</a:documentation>
                <value>Kibit</value>
@@ -796,7 +796,7 @@ Suggested values include: 1] m (metre); 2] kg (kilogram); 3] s (second); 4] Hz (
    <define name="tei_att.measurement.attribute.quantity">
       <optional>
          <attribute name="quantity">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(quantity) indica il numero delle unità che costituiscono la misurazione</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(quantity) indica il numero delle unità che costituiscono la misurazione.</a:documentation>
             <choice>
                <data type="double"/>
                <data type="token">
@@ -810,7 +810,7 @@ Suggested values include: 1] m (metre); 2] kg (kilogram); 3] s (second); 4] Hz (
    <define name="tei_att.measurement.attribute.commodity">
       <optional>
          <attribute name="commodity">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(commodity) identifica la sostanza misurata</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(commodity) identifica la sostanza misurata.</a:documentation>
             <list>
                <oneOrMore>
                   <data type="token">
@@ -846,25 +846,25 @@ Suggested values include: 1] top; 2] bottom; 3] margin; 4] opposite; 5] overleaf
                <oneOrMore>
                   <choice>
                      <value>top</value>
-                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">nel margine superiore</a:documentation>
+                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">nel margine superiore.</a:documentation>
                      <value>bottom</value>
-                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">margine inferiore</a:documentation>
+                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">margine inferiore.</a:documentation>
                      <value>margin</value>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">in the margin (left, right, or both)</a:documentation>
                      <value>opposite</value>
-                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">nella pagina accanto</a:documentation>
+                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">nella pagina accanto.</a:documentation>
                      <value>overleaf</value>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">dall'altro lato del foglio</a:documentation>
                      <value>above</value>
-                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">al di sopra della linea</a:documentation>
+                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">al di sopra della linea.</a:documentation>
                      <value>right</value>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">to the right, e.g. to the right of a vertical line of text, or to the right of a figure</a:documentation>
                      <value>below</value>
-                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">al di sotto della linea</a:documentation>
+                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">al di sotto della linea.</a:documentation>
                      <value>left</value>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">to the left, e.g. to the left of a vertical line of text, or to the left of a figure</a:documentation>
                      <value>end</value>
-                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">alla fine del capitolo o del volume</a:documentation>
+                     <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">alla fine del capitolo o del volume.</a:documentation>
                      <value>inline</value>
                      <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">within the body of the text.</a:documentation>
                      <value>inspace</value>
@@ -907,7 +907,7 @@ Suggested values include: 1] top; 2] bottom; 3] margin; 4] opposite; 5] overleaf
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[not(self::tei:schemaSpec)][@targetLang]">
-         <sch:assert test="@target">@targetLang should only be used on <sch:name/> if @target is specified.</sch:assert>
+         <sch:assert test="@target">@targetLang should only be used on &lt;<sch:name/>&gt; if @target is specified.</sch:assert>
       </sch:rule>
    </pattern>
    <define name="tei_att.pointing.attribute.target">
@@ -927,14 +927,14 @@ Suggested values include: 1] top; 2] bottom; 3] margin; 4] opposite; 5] overleaf
    <define name="tei_att.pointing.attribute.evaluate">
       <optional>
          <attribute name="evaluate">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(evaluate) indica il significato previsto quando la destinazione di un puntatore è essa stessa un puntatore</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(evaluate) indica il significato previsto quando la destinazione di un puntatore è essa stessa un puntatore.</a:documentation>
             <choice>
                <value>all</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">se l'elemento puntato è esso stesso un puntatore, allora sarà presa la destinazione di quel puntatore e così via fino a trovare un elemento che non è un puntatore</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">se l'elemento puntato è esso stesso un puntatore, allora sarà presa la destinazione di quel puntatore e così via fino a trovare un elemento che non è un puntatore.</a:documentation>
                <value>one</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">se l'elemento puntato è esso stesso un puntatore, allora la sua destinazione (che sia un puntatore o meno) è presa come destinazione del puntatore</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">se l'elemento puntato è esso stesso un puntatore, allora la sua destinazione (che sia un puntatore o meno) è presa come destinazione del puntatore.</a:documentation>
                <value>none</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">non viene condotta altra valutazione delle destinazioni se non quella necessaria a rintracciare l'elemento specificato nella destinazione del puntatore</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">non viene condotta altra valutazione delle destinazioni se non quella necessaria a rintracciare l'elemento specificato nella destinazione del puntatore.</a:documentation>
             </choice>
          </attribute>
       </optional>
@@ -1067,7 +1067,7 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
    <define name="tei_att.spanning.attribute.spanTo">
       <optional>
          <attribute name="spanTo">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica la fine della porzione di testo che ha inizio con l'elemento a cui è assegnato l'attributo</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica la fine della porzione di testo che ha inizio con l'elemento a cui è assegnato l'attributo.</a:documentation>
             <data type="anyURI">
                <param name="pattern">\S+</param>
             </data>
@@ -1082,7 +1082,7 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[ starts-with( @spanTo, '#') ]">
          <sch:assert test="id( substring( @spanTo, 2 ) ) &gt;&gt; .">
-	      The element indicated by @spanTo (<sch:value-of select="@spanTo"/>) must follow the current <sch:name/> element 
+              The element indicated by @spanTo (<sch:value-of select="@spanTo"/>) must follow the current &lt;<sch:name/>&gt; element.
             </sch:assert>
       </sch:rule>
    </pattern>
@@ -1096,11 +1096,11 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
             <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">identifica la lingua utilizzata per descrivere la resa</a:documentation>
             <choice>
                <value>css</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">linguaggio CSS</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">linguaggio CSS.</a:documentation>
                <value>xslfo</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">linguaggio XSL-FO</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">linguaggio XSL-FO.</a:documentation>
                <value>free</value>
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">descrizione informale testo libero</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">descrizione informale testo libero.</a:documentation>
                <value>other</value>
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">linguaggio di descrizione della resa definito dall'utente</a:documentation>
             </choice>
@@ -1125,7 +1125,7 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[@schemeVersion]">
-         <sch:assert test="@scheme and not(@scheme = 'free')">
+         <sch:assert test="@scheme and not(@scheme eq 'free')">
               @schemeVersion can only be used if @scheme is specified.
             </sch:assert>
       </sch:rule>
@@ -1137,7 +1137,7 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
    <define name="tei_att.typed.attribute.type">
       <optional>
          <attribute name="type">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">caratterizza l'elemento utilizzando una classificazione o tipologia funzionale</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">caratterizza l'elemento utilizzando una classificazione o tipologia funzionale.</a:documentation>
             <data type="token">
                <param name="pattern">[^\p{C}\p{Z}]+</param>
             </data>
@@ -1147,7 +1147,7 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
    <define name="tei_att.typed.attribute.subtype">
       <optional>
          <attribute name="subtype">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(subtype) stabilisce, se necessario, una sottocategorizzazione dell'elemento</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(subtype) stabilisce, se necessario, una sottocategorizzazione dell'elemento.</a:documentation>
             <data type="token">
                <param name="pattern">[^\p{C}\p{Z}]+</param>
             </data>
@@ -1161,7 +1161,9 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 xmlns:xi="http://www.w3.org/2001/XInclude"
                 context="tei:*[@subtype]">
-         <sch:assert test="@type">The <sch:name/> element should not be categorized in detail with @subtype unless also categorized in general with @type</sch:assert>
+         <sch:assert test="@type">
+          The &lt;<sch:name/>&gt; element should not be categorized in detail with @subtype unless also categorized in general with @type.
+        </sch:assert>
       </sch:rule>
    </pattern>
    <define name="tei_att.written.attributes">
@@ -1170,7 +1172,7 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
    <define name="tei_att.written.attribute.hand">
       <optional>
          <attribute name="hand">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il responsabile dell'aggiunta o della cancellazione</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il responsabile dell'aggiunta o della cancellazione.</a:documentation>
             <data type="anyURI">
                <param name="pattern">\S+</param>
             </data>
@@ -1224,7 +1226,7 @@ Suggested values include: 1] sole; 2] major; 3] minor</a:documentation>
    <define name="tei_att.dimensions.attribute.unit">
       <optional>
          <attribute name="unit">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica le unità usate per la misurazione
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica le unità usate per la misurazione.
 Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inches); 4] line; 5] char (characters)</a:documentation>
             <choice>
                <value>cm</value>
@@ -1247,7 +1249,7 @@ Suggested values include: 1] cm (centimetres); 2] mm (millimetres); 3] in (inche
    <define name="tei_att.dimensions.attribute.quantity">
       <optional>
          <attribute name="quantity">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica la lunghezza nelle unità indicate</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica la lunghezza nelle unità indicate.</a:documentation>
             <choice>
                <data type="double"/>
                <data type="token">
@@ -1304,14 +1306,14 @@ Sample values include: 1] all; 2] most; 3] range</a:documentation>
          <attribute xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
                     name="org"
                     a:defaultValue="uniform">
-            <a:documentation>(organizzazione) specifica come è organizzato il contenuto della partizione testuale</a:documentation>
+            <a:documentation>(organizzazione) specifica come è organizzato il contenuto della partizione testuale.</a:documentation>
             <choice>
                <value>composite</value>
-               <a:documentation>non viene specificato quale sia l'ordine in cui debbano essere elaborati i contenuti della partizione, né viene indicato il rapporto in cui questi si trovano tra loro</a:documentation>
+               <a:documentation>non viene specificato quale sia l'ordine in cui debbano essere elaborati i contenuti della partizione, né viene indicato il rapporto in cui questi si trovano tra loro.</a:documentation>
                <value>parallel</value>
                <a:documentation>the contents of this element are intended to represent simultaneous or side-by-side delivery.</a:documentation>
                <value>uniform</value>
-               <a:documentation>contenuto uniforme: i contenuti dell'elemento costituiscono un'unità logica che va elaborata in sequenza</a:documentation>
+               <a:documentation>contenuto uniforme: i contenuti dell'elemento costituiscono un'unità logica che va elaborata in sequenza.</a:documentation>
             </choice>
          </attribute>
       </optional>
@@ -1321,18 +1323,18 @@ Sample values include: 1] all; 2] most; 3] range</a:documentation>
          <attribute xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
                     name="sample"
                     a:defaultValue="complete">
-            <a:documentation>indica se la partizione è un campione del testo originario e, in tal caso, da quale parte di questo è tratta</a:documentation>
+            <a:documentation>indica se la partizione è un campione del testo originario e, in tal caso, da quale parte di questo è tratta.</a:documentation>
             <choice>
                <value>initial</value>
-               <a:documentation>alla partizione testuale manca del materiale nella parte finale presente nell'originale</a:documentation>
+               <a:documentation>alla partizione testuale manca del materiale nella parte finale presente nell'originale.</a:documentation>
                <value>medial</value>
-               <a:documentation>alla partizione testuale manca del materiale nella parte iniziale e in quella finale</a:documentation>
+               <a:documentation>alla partizione testuale manca del materiale nella parte iniziale e in quella finale.</a:documentation>
                <value>final</value>
-               <a:documentation>alla partizione manca del materiale nella parte iniziale</a:documentation>
+               <a:documentation>alla partizione manca del materiale nella parte iniziale.</a:documentation>
                <value>unknown</value>
-               <a:documentation>la posizione del materiale prelevato dall'originale all'interno di quest'ultimo è sconosciuta</a:documentation>
+               <a:documentation>la posizione del materiale prelevato dall'originale all'interno di quest'ultimo è sconosciuta.</a:documentation>
                <value>complete</value>
-               <a:documentation>la partizione testuale non è stata prelevata da alcun originale</a:documentation>
+               <a:documentation>la partizione testuale non è stata prelevata da alcun originale.</a:documentation>
             </choice>
          </attribute>
       </optional>
@@ -1407,7 +1409,7 @@ Sample values include: 1] all; 2] most; 3] range</a:documentation>
    <define name="tei_att.handFeatures.attribute.scribe">
       <optional>
          <attribute name="scribe">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">assegna un nome o altro identificatore standard al trascrittore che si ritiene corrisponda alla mano in questione</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">assegna un nome o altro identificatore standard al trascrittore che si ritiene corrisponda alla mano in questione.</a:documentation>
             <data type="Name"/>
          </attribute>
       </optional>
@@ -1530,7 +1532,7 @@ Sample values include: 1] all; 2] most; 3] range</a:documentation>
    <define name="tei_att.naming.attribute.nymRef">
       <optional>
          <attribute name="nymRef">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(riferimento al nome canonico) indica un modo di localizzare la forma canonica (nym) dei nomi associati all'oggetto definito dall'elemento che lo contiene</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(riferimento al nome canonico) indica un modo di localizzare la forma canonica (nym) dei nomi associati all'oggetto definito dall'elemento che lo contiene.</a:documentation>
             <list>
                <oneOrMore>
                   <data type="anyURI">
@@ -1554,7 +1556,7 @@ Sample values include: 1] all; 2] most; 3] range</a:documentation>
          <attribute xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
                     name="status"
                     a:defaultValue="unremarkable">
-            <a:documentation>indica l'effetto dell'intervento, per esempio in caso di cancellazione, quando questa comprenda troppo testo o troppo poco, o in caso di aggiunta, quando questa riproduce parte del testo già presente
+            <a:documentation>indica l'effetto dell'intervento, per esempio in caso di cancellazione, quando questa comprenda troppo testo o troppo poco, o in caso di aggiunta, quando questa riproduce parte del testo già presente.
 Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] excessEnd; 5] shortStart; 6] shortEnd; 7] partial; 8] unremarkable</a:documentation>
             <data type="token">
                <param name="pattern">[^\p{C}\p{Z}]+</param>
@@ -1575,7 +1577,7 @@ Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] ex
    <define name="tei_att.transcriptional.attribute.seq">
       <optional>
          <attribute name="seq">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(sequenza) stabilisce un numero sequenziale relativo all'ordine in cui si ritiene che ricorrano i tratti codificati ai quali è assegnato tale attributo</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(sequenza) stabilisce un numero sequenziale relativo all'ordine in cui si ritiene che ricorrano i tratti codificati ai quali è assegnato tale attributo.</a:documentation>
             <data type="nonNegativeInteger"/>
          </attribute>
       </optional>
@@ -1587,7 +1589,7 @@ Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] ex
    <define name="tei_att.timed.attribute.start">
       <optional>
          <attribute name="start">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il punto nell'ambito di un allineamento temporale in cui comincia l'elemento</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il punto nell'ambito di un allineamento temporale in cui comincia l'elemento.</a:documentation>
             <data type="anyURI">
                <param name="pattern">\S+</param>
             </data>
@@ -1597,7 +1599,7 @@ Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] ex
    <define name="tei_att.timed.attribute.end">
       <optional>
          <attribute name="end">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il punto nell'ambito di un allineamento temporale in cui termina l'elemento</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il punto nell'ambito di un allineamento temporale in cui termina l'elemento.</a:documentation>
             <data type="anyURI">
                <param name="pattern">\S+</param>
             </data>
@@ -3526,14 +3528,14 @@ Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] ex
          <attribute xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
                     name="full"
                     a:defaultValue="yes">
-            <a:documentation>indica se la componente del nome compare per esteso, come abbreviazione o come iniziale</a:documentation>
+            <a:documentation>indica se la componente del nome compare per esteso, come abbreviazione o come iniziale.</a:documentation>
             <choice>
                <value>yes</value>
-               <a:documentation>(yes) la componente del nome compare per esteso</a:documentation>
+               <a:documentation>(yes) la componente del nome compare per esteso.</a:documentation>
                <value>abb</value>
-               <a:documentation>(abbreviato) la componente del nome compare in forma abbreviata</a:documentation>
+               <a:documentation>(abbreviato) la componente del nome compare in forma abbreviata.</a:documentation>
                <value>init</value>
-               <a:documentation>(lettera iniziale) la componente del nome è indicata da una sola iniziale</a:documentation>
+               <a:documentation>(lettera iniziale) la componente del nome è indicata da una sola iniziale.</a:documentation>
             </choice>
          </attribute>
       </optional>
@@ -3541,7 +3543,7 @@ Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] ex
    <define name="tei_att.personal.attribute.sort">
       <optional>
          <attribute name="sort">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(sort) specifica la posizione della componente all'interno del nome proprio di persona in relazione alle altre componenti</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(sort) specifica la posizione della componente all'interno del nome proprio di persona in relazione alle altre componenti.</a:documentation>
             <data type="nonNegativeInteger"/>
          </attribute>
       </optional>
@@ -3572,7 +3574,7 @@ Sample values include: 1] duplicate; 2] duplicate-partial; 3] excessStart; 4] ex
                 context="tei:*[@calendar]">
          <sch:assert test="string-length( normalize-space(.) ) gt 0"> @calendar indicates one or more
               systems or calendars to which the date represented by the content of this element belongs,
-              but this <sch:name/> element has no textual content.</sch:assert>
+              but this &lt;<sch:name/>&gt; element has no textual content.</sch:assert>
       </sch:rule>
    </pattern>
    <define name="tei_att.milestoneUnit.attributes">
@@ -3587,10 +3589,10 @@ Suggested values include: 1] page; 2] column; 3] line; 4] book; 5] poem; 6] cant
             <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">interruzione di pagina (sininimo dell'elemento <code xmlns="http://www.w3.org/1999/xhtml"
                      xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;pb&gt;</code>)</a:documentation>
             <value>column</value>
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">interruzione di colonna</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">interruzione di colonna.</a:documentation>
             <value>line</value>
             <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">interruzione di colonna (sinonimo dell'elemento <code xmlns="http://www.w3.org/1999/xhtml"
-                     xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;lb&gt;</code>)</a:documentation>
+                     xmlns:rng="http://relaxng.org/ns/structure/1.0">&lt;lb&gt;</code>).</a:documentation>
             <value>book</value>
             <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">qualsiasi unità indicata come libro, libretto, ecc.</a:documentation>
             <value>poem</value>
@@ -3602,7 +3604,7 @@ Suggested values include: 1] page; 2] column; 3] line; 4] book; 5] poem; 6] cant
             <value>stanza</value>
             <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">stanze di una poesia, libro o canti.</a:documentation>
             <value>act</value>
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">atti di un'opera teatrale</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">atti di un'opera teatrale.</a:documentation>
             <value>scene</value>
             <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">scene di un'opera teatrale o di un atto.</a:documentation>
             <value>section</value>
@@ -3619,7 +3621,7 @@ Suggested values include: 1] page; 2] column; 3] line; 4] book; 5] poem; 6] cant
    </define>
    <define name="tei_p">
       <element name="p">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(paragrafo) indica i paragrafi in prosa [3.1. Paragraphs 7.2.6. Speech Contents]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(paragrafo) indica i paragrafi in prosa. [3.1. Paragraphs 7.2.6. Speech Contents]</a:documentation>
          <ref name="tei_macro.paraContent"/>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
@@ -3628,7 +3630,7 @@ Suggested values include: 1] page; 2] column; 3] line; 4] book; 5] poem; 6] cant
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:p">
                <sch:report test="(ancestor::tei:ab or ancestor::tei:p) and                        not( ancestor::tei:floatingText                           | parent::tei:exemplum                           | parent::tei:item                           | parent::tei:note                           | parent::tei:q                           | parent::tei:quote                           | parent::tei:remarks                           | parent::tei:said                           | parent::tei:sp                           | parent::tei:stage                           | parent::tei:cell                           | parent::tei:figure )">
-          Abstract model violation: Paragraphs may not occur inside other paragraphs or ab elements.
+          Abstract model violation: Paragraphs may not occur inside other paragraphs or &lt;ab&gt; elements.
         </sch:report>
             </sch:rule>
          </pattern>
@@ -3639,7 +3641,7 @@ Suggested values include: 1] page; 2] column; 3] line; 4] book; 5] poem; 6] cant
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:l//tei:p">
                <sch:assert test="ancestor::tei:floatingText | parent::tei:figure | parent::tei:note">
-          Abstract model violation: Metrical lines may not contain higher-level structural elements such as div, p, or ab, unless p is a child of figure or note, or is a descendant of floatingText.
+          Abstract model violation: Metrical lines (&lt;l&gt; elements) may not contain higher-level structural elements such as &lt;div&gt;, &lt;p&gt;, or &lt;ab&gt;, unless &lt;p&gt; is a child of &lt;figure&gt; or &lt;note&gt;, or is a descendant of &lt;floatingText&gt;.
         </sch:assert>
             </sch:rule>
          </pattern>
@@ -3758,7 +3760,7 @@ Suggested values include: 1] page; 2] column; 3] line; 4] book; 5] poem; 6] cant
    </define>
    <define name="tei_quote">
       <element name="quote">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(citazione) contiene una frase o un brano attribuito dall'autore o dal narratore a soggetti esterni al testo [3.3.3. Quotation 4.3.1. Grouped Texts]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(citazione) contiene una frase o un brano attribuito dall'autore o dal narratore a soggetti esterni al testo. [3.3.3. Quotation 4.3.1. Grouped Texts]</a:documentation>
          <ref name="tei_macro.specialPara"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
@@ -3774,6 +3776,7 @@ Suggested values include: 1] page; 2] column; 3] line; 4] book; 5] poem; 6] cant
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.ascribed.directed.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
+         <ref name="tei_att.typed.attribute.subtype"/>
          <optional>
             <attribute name="type">
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(type) può essere usato per indicare se il brano citato è parlato o pensato, oppure per caratterizzarlo con maggior precisione.
@@ -3786,15 +3789,15 @@ Suggested values include: 1] spoken (spoken); 2] thought (thought); 3] written (
                   <value>written</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(written) citazione da una fonte scritta.</a:documentation>
                   <value>soCalled</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(so called) distanza dell'autore</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(so called) distanza dell'autore.</a:documentation>
                   <value>foreign</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(foreign) parole straniere</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(foreign) parole straniere.</a:documentation>
                   <value>distinct</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(distinct) linguisticamente distinto</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(distinct) linguisticamente distinto.</a:documentation>
                   <value>term</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">termine tecnico</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">termine tecnico.</a:documentation>
                   <value>emph</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(emph) retoricamente marcato</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(emph) retoricamente marcato.</a:documentation>
                   <value>mentioned</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(mentioned) che si riferisce a se stesso e non al suo referente abituale</a:documentation>
                   <data type="token">
@@ -3838,7 +3841,7 @@ Suggested values include: 1] spoken (spoken); 2] thought (thought); 3] written (
    </define>
    <define name="tei_soCalled">
       <element name="soCalled">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(so called) contiene una parola o sintagma per cui l'autore o il narratore non assume la responsabilità intelletuale, segnalati ad esempio tramite l'uso di virgolette o corsivi. [3.3.3. Quotation]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(cosiddetto) contiene una parola o sintagma per cui l'autore o il narratore non assume la responsabilità intelletuale, segnalati ad esempio tramite l'uso di virgolette o corsivi. [3.3.3. Quotation]</a:documentation>
          <ref name="tei_macro.phraseSeq"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
@@ -3867,7 +3870,7 @@ Suggested values include: 1] spoken (spoken); 2] thought (thought); 3] written (
          <ref name="tei_att.typed.attribute.subtype"/>
          <optional>
             <attribute name="type">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">caratterizza l'elemento utilizzando una classificazione o tipologia funzionale
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">caratterizza l'elemento utilizzando una classificazione o tipologia funzionale.
 Suggested values include: 1] deprecationInfo (deprecation information)</a:documentation>
                <choice>
                   <value>deprecationInfo</value>
@@ -3889,6 +3892,7 @@ Suggested values include: 1] deprecationInfo (deprecation information)</a:docume
          <ref name="tei_att.cReferencing.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
          <ref name="tei_att.declaring.attributes"/>
+         <ref name="tei_att.placement.attributes"/>
          <ref name="tei_att.pointing.attributes"/>
          <ref name="tei_att.typed.attributes"/>
          <empty/>
@@ -3954,7 +3958,7 @@ Suggested values include: 1] deprecationInfo (deprecation information)</a:docume
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:rt/@target">
-               <sch:report test="../@from | ../@to">When target= is present, neither from= nor to= should be.</sch:report>
+               <sch:report test="../@from | ../@to">When @target is present, neither @from nor @to should be.</sch:report>
             </sch:rule>
          </pattern>
          <optional>
@@ -3971,7 +3975,7 @@ Suggested values include: 1] deprecationInfo (deprecation information)</a:docume
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:rt/@from">
-               <sch:assert test="../@to">When from= is present, the to= attribute of <sch:name/> is required.</sch:assert>
+               <sch:assert test="../@to">When @from is present, the @to attribute of &lt;<sch:name/>&gt; is required.</sch:assert>
             </sch:rule>
          </pattern>
          <optional>
@@ -3988,7 +3992,7 @@ Suggested values include: 1] deprecationInfo (deprecation information)</a:docume
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:rt/@to">
-               <sch:assert test="../@from">When to= is present, the from= attribute of <sch:name/> is required.</sch:assert>
+               <sch:assert test="../@from">When @to is present, the @from attribute of &lt;<sch:name/>&gt; is required.</sch:assert>
             </sch:rule>
          </pattern>
          <empty/>
@@ -4074,7 +4078,7 @@ Normalization 13. Critical Apparatus]</a:documentation>
          <ref name="tei_att.timed.attributes"/>
          <optional>
             <attribute name="reason">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(reason) indica il motivo dell'omisione
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(reason) indica il motivo dell'omisione.
 Suggested values include: 1] cancelled (cancelled); 2] deleted (deleted); 3] editorial (editorial); 4] illegible (illegible); 5] inaudible (inaudible); 6] irrelevant (irrelevant); 7] sampling (sampling)</a:documentation>
                <list>
                   <oneOrMore>
@@ -4211,7 +4215,7 @@ Sample values include: 1] rubbing; 2] mildew; 3] smoke</a:documentation>
    </define>
    <define name="tei_rs">
       <element name="rs">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(stringa di riferimento) contiene un nome generico o una stringa di riferimento [14.2.1. Personal Names 3.6.1. Referring Strings]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(stringa di riferimento) contiene un nome generico o una stringa di riferimento. [14.2.1. Personal Names 3.6.1. Referring Strings]</a:documentation>
          <ref name="tei_macro.phraseSeq"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
@@ -4222,7 +4226,7 @@ Sample values include: 1] rubbing; 2] mildew; 3] smoke</a:documentation>
    </define>
    <define name="tei_email">
       <element name="email">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(indirizzo di posta elettronica) localizza un indirizzo di posta elettronica al quale possono essere inviati dei messaggi di posta elettronica [3.6.2. Addresses]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(indirizzo di posta elettronica) localizza un indirizzo di posta elettronica al quale possono essere inviati dei messaggi di posta elettronica. [3.6.2. Addresses]</a:documentation>
          <ref name="tei_macro.phraseSeq"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.cmc.attributes"/>
@@ -4327,17 +4331,17 @@ Measures]</a:documentation>
          <ref name="tei_att.typed.attribute.subtype"/>
          <optional>
             <attribute name="type">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il tipo di valore numerico
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il tipo di valore numerico.
 Suggested values include: 1] cardinal; 2] ordinal; 3] fraction; 4] percentage</a:documentation>
                <choice>
                   <value>cardinal</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">numero assoluto, ad esempio 21 o 21,5</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">numero assoluto, ad esempio 21 o 21,5.</a:documentation>
                   <value>ordinal</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">numero ordinale, ad esempio 21°</a:documentation>
                   <value>fraction</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">frazione, ad esempio un terzo o tre quarti</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">frazione, ad esempio un terzo o tre quarti.</a:documentation>
                   <value>percentage</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">percentuale</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">percentuale.</a:documentation>
                   <data type="token">
                      <param name="pattern">[^\p{C}\p{Z}]+</param>
                   </data>
@@ -4346,7 +4350,7 @@ Suggested values include: 1] cardinal; 2] ordinal; 3] fraction; 4] percentage</a
          </optional>
          <optional>
             <attribute name="value">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il valore del numero in formato standard</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il valore del numero in formato standard.</a:documentation>
                <choice>
                   <data type="double"/>
                   <data type="token">
@@ -4411,7 +4415,7 @@ Measures]</a:documentation>
    </define>
    <define name="tei_date">
       <element name="date">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(date) contiene una data in qualsiasi foemato [3.6.4. Dates and Times 2.2.4. Publication, Distribution, Licensing, etc. 2.6. The Revision Description 3.12.2.4. Imprint, Size of a Document, and Reprint Information 16.2.3. The Setting Description 14.4. Dates]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(date) contiene una data in qualsiasi foemato. [3.6.4. Dates and Times 2.2.4. Publication, Distribution, Licensing, etc. 2.6. The Revision Description 3.12.2.4. Imprint, Size of a Document, and Reprint Information 16.2.3. The Setting Description 14.4. Dates]</a:documentation>
          <zeroOrMore>
             <choice>
                <text/>
@@ -4492,7 +4496,7 @@ Sample values include: 1] suspension (suspension); 2] contraction (contraction);
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:ptr">
-               <sch:report test="@target and @cRef">Only one of the attributes @target and @cRef may be supplied on <sch:name/>.</sch:report>
+               <sch:report test="@target and @cRef">Only one of the attributes @target and @cRef may be supplied on &lt;<sch:name/>&gt;.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -4507,7 +4511,7 @@ Sample values include: 1] suspension (suspension); 2] contraction (contraction);
    </define>
    <define name="tei_ref">
       <element name="ref">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(riferimento) definisce un riferimento ad un'altra posizione, può essere modificata da un commento o testo ulteriore [3.7. Simple Links and Cross-References 17.1. Links]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(riferimento) definisce un riferimento ad un'altra posizione, può essere modificata da un commento o testo ulteriore. [3.7. Simple Links and Cross-References 17.1. Links]</a:documentation>
          <ref name="tei_macro.paraContent"/>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
                   xmlns:rng="http://relaxng.org/ns/structure/1.0"
@@ -4515,7 +4519,7 @@ Sample values include: 1] suspension (suspension); 2] contraction (contraction);
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:ref">
-               <sch:report test="@target and @cRef">Only one of the attributes @target and @cRef may be supplied on <sch:name/>.</sch:report>
+               <sch:report test="@target and @cRef">Only one of the attributes @target and @cRef may be supplied on &lt;<sch:name/>&gt;.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -4580,7 +4584,11 @@ Sample values include: 1] suspension (suspension); 2] contraction (contraction);
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:list[@type='gloss']">
-               <sch:assert test="tei:label">The content of a "gloss" list should include a sequence of one or more pairs of a label element followed by an item element</sch:assert>
+               <sch:assert test="tei:label">
+          The content of a "gloss" list should include a sequence of
+          one or more pairs of a &lt;label&gt; element followed by an
+          &lt;item&gt; element.
+        </sch:assert>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -4613,7 +4621,7 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
    </define>
    <define name="tei_item">
       <element name="item">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(item) contiene un componente di una lista [3.8. Lists 2.6. The Revision Description]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(item) contiene un componente di una lista. [3.8. Lists 2.6. The Revision Description]</a:documentation>
          <ref name="tei_macro.specialPara"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.sortable.attributes"/>
@@ -4672,7 +4680,7 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
    </define>
    <define name="tei_note">
       <element name="note">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(note) contiene una nota o un'annotazione [3.9.1. Notes and Simple Annotation 2.2.6. The Notes Statement 3.12.2.8. Notes and Statement of Language 10.3.5.4. Notes within Entries]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(note) contiene una nota o un'annotazione. [3.9.1. Notes and Simple Annotation 2.2.6. The Notes Statement 3.12.2.8. Notes and Statement of Language 10.3.5.4. Notes within Entries]</a:documentation>
          <ref name="tei_macro.specialPara"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.anchoring.attributes"/>
@@ -4745,7 +4753,7 @@ Suggested values include: 1] gloss (gloss); 2] index (index); 3] instructions (i
          <ref name="tei_att.timed.attributes"/>
          <ref name="tei_att.typed.attributes"/>
          <attribute name="mimeType">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(MIME media type) specifica il tipo MIME appropriato</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(MIME media type) specifica il tipo MIME appropriato.</a:documentation>
             <list>
                <oneOrMore>
                   <data type="token">
@@ -5083,15 +5091,15 @@ Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] sho
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il livello bibliografico di un titolo, ovvero se indentifica un articolo, un libro, una rivista, una collana, o materiale non pubblicato.</a:documentation>
                <choice>
                   <value>a</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(analitico) titolo analitico (articolo, poesia o altra unità bibliografica pubblicata come parte di un'unità più grande)</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(analitico) titolo analitico (articolo, poesia o altra unità bibliografica pubblicata come parte di un'unità più grande).</a:documentation>
                   <value>m</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(monografico) titolo della monografia (libro, raccolta o altra unità bibliografica pubblicata indipendentemente, inculso il singolo volume di opere a più volumi)</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(monografico) titolo della monografia (libro, raccolta o altra unità bibliografica pubblicata indipendentemente, inculso il singolo volume di opere a più volumi).</a:documentation>
                   <value>j</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(rivista) titolo di rivista</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(rivista) titolo di rivista.</a:documentation>
                   <value>s</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(serie) titolo di collana</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(serie) titolo di collana.</a:documentation>
                   <value>u</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(unpublished) titolo di materiale non pubblicato (incluse tesi non pubblicate da case editrici)</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(unpublished) titolo di materiale non pubblicato (incluse tesi non pubblicate da case editrici).</a:documentation>
                </choice>
             </attribute>
          </optional>
@@ -5138,7 +5146,7 @@ Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] sho
    </define>
    <define name="tei_publisher">
       <element name="publisher">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(publisher) fornisce il nome [3.12.2.4. Imprint, Size of a Document, and Reprint Information 2.2.4. Publication, Distribution, Licensing, etc.]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(publisher) fornisce il nome. [3.12.2.4. Imprint, Size of a Document, and Reprint Information 2.2.4. Publication, Distribution, Licensing, etc.]</a:documentation>
          <ref name="tei_macro.phraseSeq"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.canonical.attributes"/>
@@ -5267,7 +5275,7 @@ Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] sho
    </define>
    <define name="tei_relatedItem">
       <element name="relatedItem">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">contiene o si riferisce ad altra entità bibliografica legata alla presente tramite una relazione specificata quale, per esempio, versione costitutiva o alternativa [3.12.2.7. Related Items]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">contiene o si riferisce ad altra entità bibliografica legata alla presente tramite una relazione specificata quale, per esempio, versione costitutiva o alternativa. [3.12.2.7. Related Items]</a:documentation>
          <optional>
             <choice>
                <ref name="tei_model.biblLike"/>
@@ -5280,8 +5288,8 @@ Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] sho
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:relatedItem">
-               <sch:report test="@target and count( child::* ) &gt; 0">If the @target attribute on <sch:name/> is used, the relatedItem element must be empty</sch:report>
-               <sch:assert test="@target or child::*">A relatedItem element should have either a @target attribute or a child element to indicate the related bibliographic item</sch:assert>
+               <sch:report test="@target and count( child::* ) &gt; 0">If the @target attribute on <sch:name/> is used, the relatedItem element must be empty.</sch:report>
+               <sch:assert test="@target or child::*">A relatedItem element should have either a @target attribute or a child element to indicate the related bibliographic item.</sch:assert>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -5315,7 +5323,7 @@ Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] sho
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:l">
-               <sch:report test="ancestor::tei:l[not(.//tei:note//tei:l[. = current()])]">Abstract model violation: Lines may not contain lines or lg elements.</sch:report>
+               <sch:report test="ancestor::tei:l[not(.//tei:note//tei:l[. = current()])]">Abstract model violation: Metrical lines (&lt;l&gt; elements) may not contain &lt;l&gt; or &lt;lg&gt; elements.</sch:report>
             </sch:rule>
          </pattern>
          <ref name="tei_att.global.attributes"/>
@@ -5364,7 +5372,7 @@ Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] sho
             <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:lg">
-               <sch:assert test="count(descendant::tei:lg|descendant::tei:l|descendant::tei:gap) &gt; 0">An lg element must contain at least one child l, lg, or gap element.</sch:assert>
+               <sch:assert test="count(descendant::tei:lg|descendant::tei:l|descendant::tei:gap) &gt; 0">An &lt;lg&gt; element must contain at least one child &lt;l&gt;, &lt;lg&gt;, or &lt;gap&gt; element.</sch:assert>
             </sch:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -5428,7 +5436,7 @@ Sample values include: 1] main; 2] sub (subordinate); 3] alt (alternate); 4] sho
          <ref name="tei_att.written.attributes"/>
          <optional>
             <attribute name="type">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il tipo di direttiva di scena
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il tipo di direttiva di scena.
 Suggested values include: 1] setting; 2] entrance; 3] exit; 4] business; 5] novelistic; 6] delivery; 7] modifier; 8] location; 9] mixed</a:documentation>
                <list>
                   <oneOrMore>
@@ -5448,7 +5456,7 @@ Suggested values include: 1] setting; 2] entrance; 3] exit; 4] business; 5] nove
                         <value>modifier</value>
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">fornisce dettagli sul personaggio</a:documentation>
                         <value>location</value>
-                        <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">descrive l'ambientazione</a:documentation>
+                        <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">descrive l'ambientazione.</a:documentation>
                         <value>mixed</value>
                         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">più di uno dei valori descritti.</a:documentation>
                         <data type="token">
@@ -5478,7 +5486,7 @@ Suggested values include: 1] setting; 2] entrance; 3] exit; 4] business; 5] nove
          <ref name="tei_att.typed.attributes"/>
          <optional>
             <attribute name="version">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(version) La versione dello schema TEI</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(version) la versione dello schema TEI.</a:documentation>
                <data type="token">
                   <param name="pattern">[\d]+(\.[\d]+){0,2}</param>
                </data>
@@ -5489,7 +5497,7 @@ Suggested values include: 1] setting; 2] entrance; 3] exit; 4] business; 5] nove
    </define>
    <define name="tei_divGen">
       <element name="divGen">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale generata automaticamente) indica la posizione in cui deve apparire una partizione testuale generata automaticamente da un'applicazione che elabora testi [3.9.2. Index Entries]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale generata automaticamente) indica la posizione in cui deve apparire una partizione testuale generata automaticamente da un'applicazione che elabora testi. [3.9.2. Index Entries]</a:documentation>
          <zeroOrMore>
             <ref name="tei_model.headLike"/>
          </zeroOrMore>
@@ -5497,7 +5505,7 @@ Suggested values include: 1] setting; 2] entrance; 3] exit; 4] business; 5] nove
          <ref name="tei_att.typed.attribute.subtype"/>
          <optional>
             <attribute name="type">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica quale tipo di partizione testuale generata (ad esempio indice, sommario, ecc.) apparirà
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">specifica quale tipo di partizione testuale generata (ad esempio indice, sommario, ecc.) apparirà.
 Sample values include: 1] index; 2] toc; 3] figlist; 4] tablist</a:documentation>
                <data type="token">
                   <param name="pattern">[^\p{C}\p{Z}]+</param>
@@ -5795,7 +5803,7 @@ Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7]
                   <value>free</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(free) il testo è disponibile gratuitamente.</a:documentation>
                   <value>unknown</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(unknown) la disponibilità del testo non è nota</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(unknown) la disponibilità del testo non è nota.</a:documentation>
                   <value>restricted</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(restricted) il testo non è disponibile gratuitamente.</a:documentation>
                </choice>
@@ -5996,7 +6004,7 @@ Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7]
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica il gradi di corrzione apportata al testo.</a:documentation>
                <choice>
                   <value>high</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">il testo è stato controllato accuratamente</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">il testo è stato controllato accuratamente.</a:documentation>
                   <value>medium</value>
                   <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">il testo è stato controllato almeno una volta.</a:documentation>
                   <value>low</value>
@@ -6048,7 +6056,7 @@ Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7]
    </define>
    <define name="tei_quotation">
       <element name="quotation">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(quotation) specifica le pratiche editoriali rispetto all'uso delle virgolette nell'originale [2.3.3. The Editorial Practices Declaration 16.3.2. Declarable Elements]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(quotation) specifica le pratiche editoriali rispetto all'uso delle virgolette nell'originale. [2.3.3. The Editorial Practices Declaration 16.3.2. Declarable Elements]</a:documentation>
          <zeroOrMore>
             <ref name="tei_model.pLike"/>
          </zeroOrMore>
@@ -6060,7 +6068,7 @@ Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7]
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:quotation">
                <sch:report test="not( @marks )  and  not( tei:p )">
-          On <sch:name/>, either the @marks attribute should be used, or a paragraph of description provided
+          On &lt;<sch:name/>&gt;, either the @marks attribute should be used, or a paragraph of description provided.
         </sch:report>
             </sch:rule>
          </pattern>
@@ -6071,11 +6079,11 @@ Suggested values include: 1] ISBN; 2] ISSN; 3] DOI; 4] URI; 5] VIAF; 6] ESTC; 7]
                <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(punti interrogativi) indica se le virglotette siano state mantenute o meno all'interno del testo.</a:documentation>
                <choice>
                   <value>none</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">le virgolette non sono state mantenute</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">le virgolette non sono state mantenute.</a:documentation>
                   <value>some</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">alcune virgolette sono state mantenute</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">alcune virgolette sono state mantenute.</a:documentation>
                   <value>all</value>
-                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">tutte le virgolette sono state mantenute</a:documentation>
+                  <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">tutte le virgolette sono state mantenute.</a:documentation>
                </choice>
             </attribute>
          </optional>
@@ -6343,7 +6351,7 @@ Sample values include: 1] first-line; 2] first-letter; 3] before; 4] after</a:do
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:citeStructure[not(parent::tei:citeStructure)]">
-               <sch:assert test="starts-with(@match,'/')">An XPath in @match on the outer <sch:name/> must start with '/'.</sch:assert>
+               <sch:assert test="starts-with(@match,'/')">An XPath in @match on the outer &lt;<sch:name/>&gt; must start with '/'.</sch:assert>
             </sch:rule>
          </pattern>
          <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -6353,7 +6361,7 @@ Sample values include: 1] first-line; 2] first-letter; 3] before; 4] after</a:do
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       xmlns:xi="http://www.w3.org/2001/XInclude"
                       context="tei:citeStructure[parent::tei:citeStructure]">
-               <sch:assert test="not(starts-with(@match,'/'))">An XPath in @match must not start with '/' except on the outer <sch:name/>.</sch:assert>
+               <sch:assert test="not(starts-with(@match,'/'))">An XPath in @match must not start with '/' except on the outer &lt;<sch:name/>&gt;.</sch:assert>
             </sch:rule>
          </pattern>
          <optional>
@@ -6481,6 +6489,7 @@ Sample values include: 1] book; 2] chapter; 3] entry; 4] poem; 5] letter; 6] lin
          <ref name="tei_att.datcat.attributes"/>
          <attribute name="xml:id">
             <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(identificatore) Identificatore univoco dell'asse (per esempio: func, risk, impact), impiegato come prefisso per la risoluzione dei puntatori nell'attributo @ana del testo primario.</a:documentation>
+            <data type="ID"/>
          </attribute>
          <empty/>
       </element>
@@ -6507,6 +6516,7 @@ Sample values include: 1] book; 2] chapter; 3] entry; 4] poem; 5] letter; 6] lin
          <ref name="tei_att.datcat.attributes"/>
          <attribute name="xml:id">
             <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(identificatore) Identificatore univoco della categoria (per esempio: risk-quietismo, operation-delimitazione).</a:documentation>
+            <data type="ID"/>
          </attribute>
          <empty/>
       </element>
@@ -6620,7 +6630,7 @@ Suggested values include: 1] WGS84 (World Geodetic System); 2] MGRS (Military Gr
    </define>
    <define name="tei_appInfo">
       <element name="appInfo">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(informazioni su applicazione) registra informazioni relative a un'applicazione che ha modificato il contenuto del file TEI [2.3.11. The Application Information Element]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(informazioni su applicazione) registra informazioni relative a un'applicazione che ha modificato il contenuto del file TEI. [2.3.11. The Application Information Element]</a:documentation>
          <oneOrMore>
             <ref name="tei_model.applicationLike"/>
          </oneOrMore>
@@ -6630,7 +6640,7 @@ Suggested values include: 1] WGS84 (World Geodetic System); 2] MGRS (Military Gr
    </define>
    <define name="tei_application">
       <element name="application">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">registra informazioni relative a un'applicazione che ha agito sul documento [2.3.11. The Application Information Element]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">registra informazioni relative a un'applicazione che ha agito sul documento. [2.3.11. The Application Information Element]</a:documentation>
          <group>
             <oneOrMore>
                <ref name="tei_model.labelLike"/>
@@ -6648,11 +6658,11 @@ Suggested values include: 1] WGS84 (World Geodetic System); 2] MGRS (Military Gr
          <ref name="tei_att.datable.attributes"/>
          <ref name="tei_att.typed.attributes"/>
          <attribute name="ident">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica un identificatore per l'applicazione, indipendentemente dal numero di versione o dal nome visualizzato</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica un identificatore per l'applicazione, indipendentemente dal numero di versione o dal nome visualizzato.</a:documentation>
             <data type="Name"/>
          </attribute>
          <attribute name="version">
-            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica un numero di versione per l'applicazione, indipendentemente dall'identificatore o dal nome visualizzato</a:documentation>
+            <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">indica un numero di versione per l'applicazione, indipendentemente dall'identificatore o dal nome visualizzato.</a:documentation>
             <data type="token">
                <param name="pattern">[\d]+[a-z]*[\d]*(\.[\d]+[a-z]*[\d]*){0,3}</param>
             </data>
@@ -6915,7 +6925,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_revisionDesc">
       <element name="revisionDesc">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(descirzione della revisione) sintetizza la storia delle revisioni di un file [2.6. The Revision Description 2.1.1. The TEI Header and Its Components]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(descirzione della revisione) sintetizza la storia delle revisioni di un file. [2.6. The Revision Description 2.1.1. The TEI Header and Its Components]</a:documentation>
          <choice>
             <oneOrMore>
                <ref name="tei_list"/>
@@ -7009,7 +7019,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
          <ref name="tei_att.typed.attributes"/>
          <optional>
             <attribute name="version">
-               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">versione dello schema TEI</a:documentation>
+               <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">la versione dello schema TEI.</a:documentation>
                <data type="token">
                   <param name="pattern">[\d]+(\.[\d]+){0,2}</param>
                </data>
@@ -7222,7 +7232,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_div">
       <element name="div">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale) contiene una suddivisione del peritesto iniziale, del corpo del testo, o del peritesto finale [4.1. Divisions of the Body]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale) contiene una suddivisione del peritesto iniziale, del corpo del testo, o del peritesto finale. [4.1. Divisions of the Body]</a:documentation>
          <group>
             <zeroOrMore>
                <choice>
@@ -7276,7 +7286,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:l//tei:div">
                <sch:assert test="ancestor::tei:floatingText">
-          Abstract model violation: Metrical lines may not contain higher-level structural elements such as div, unless div is a descendant of floatingText.
+          Abstract model violation: Metrical lines (&lt;l&gt; elements) may not contain higher-level structural elements such as &lt;div&gt;, unless &lt;div&gt; is a descendant of &lt;floatingText&gt;.
         </sch:assert>
             </sch:rule>
          </pattern>
@@ -7287,7 +7297,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
                       xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                       context="tei:div">
                <sch:report test="(ancestor::tei:p or ancestor::tei:ab) and not(ancestor::tei:floatingText)">
-          Abstract model violation: p and ab may not contain higher-level structural elements such as div, unless div is a descendant of floatingText.
+          Abstract model violation: &lt;p&gt; and &lt;ab&gt; may not contain higher-level structural elements such as &lt;div&gt;, unless &lt;div&gt; is a descendant of &lt;floatingText&gt;.
         </sch:report>
             </sch:rule>
          </pattern>
@@ -7358,7 +7368,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_div2">
       <element name="div2">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale di livello 2) contiene una sezione di secondo livello del peritesto iniziale, del corpo del testo, o del peritesto finale [4.1.2. Numbered Divisions]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale di livello 2) contiene una sezione di secondo livello del peritesto iniziale, del corpo del testo, o del peritesto finale. [4.1.2. Numbered Divisions]</a:documentation>
          <group>
             <zeroOrMore>
                <choice>
@@ -7470,7 +7480,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_div4">
       <element name="div4">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale di livello 4) contiene una sezione di quarto livello del peritesto iniziale, del corpo del testo, o del peritesto finale [4.1.2. Numbered Divisions]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale di livello 4) contiene una sezione di quarto livello del peritesto iniziale, del corpo del testo, o del peritesto finale. [4.1.2. Numbered Divisions]</a:documentation>
          <group>
             <zeroOrMore>
                <choice>
@@ -7526,7 +7536,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_div5">
       <element name="div5">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale di livello 5) contiene una sezione di quinto livello del peritesto iniziale, del corpo del testo, o del peritesto finale [4.1.2. Numbered Divisions]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale di livello 5) contiene una sezione di quinto livello del peritesto iniziale, del corpo del testo, o del peritesto finale. [4.1.2. Numbered Divisions]</a:documentation>
          <group>
             <zeroOrMore>
                <choice>
@@ -7582,7 +7592,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_div6">
       <element name="div6">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale di livello 6) contiene una sezione di sesto livello del peritesto iniziale, del corpo del testo, o del peritesto finale [4.1.2. Numbered Divisions]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(partizione testuale di livello 6) contiene una sezione di sesto livello del peritesto iniziale, del corpo del testo, o del peritesto finale. [4.1.2. Numbered Divisions]</a:documentation>
          <group>
             <zeroOrMore>
                <choice>
@@ -7694,7 +7704,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_byline">
       <element name="byline">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(byline) contiene la principale dichiarazione di responsabilità per un'opera così come appare sul corrispondente frontespizio oppure all'inizio o alla fine dell'opera stessa [4.2.2. Openers and Closers 4.5. Front Matter]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(byline) contiene la principale dichiarazione di responsabilità per un'opera così come appare sul corrispondente frontespizio oppure all'inizio o alla fine dell'opera stessa. [4.2.2. Openers and Closers 4.5. Front Matter]</a:documentation>
          <zeroOrMore>
             <choice>
                <text/>
@@ -7729,7 +7739,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_argument">
       <element name="argument">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(argument) lista formale o descrizione degli argomenti contenuti in una sezione di testo [4.2. Elements Common to All Divisions 4.6. Title Pages]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(argument) lista formale o descrizione degli argomenti contenuti in una sezione di testo. [4.2. Elements Common to All Divisions 4.6. Title Pages]</a:documentation>
          <group>
             <zeroOrMore>
                <choice>
@@ -7829,7 +7839,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_postscript">
       <element name="postscript">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">contiene un post scriptum, come nel caso di una lettera [4.2. Elements Common to All Divisions]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">contiene un post scriptum, come nel caso di una lettera. [4.2. Elements Common to All Divisions]</a:documentation>
          <group>
             <zeroOrMore>
                <choice>
@@ -7888,7 +7898,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_docTitle">
       <element name="docTitle">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(titolo del documento) contiene il titolo del documento in tutti i suoi elementi costitutivi, come specificato nel frontespizio [4.6. Title Pages]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(titolo del documento) contiene il titolo del documento in tutti i suoi elementi costitutivi, come specificato nel frontespizio. [4.6. Title Pages]</a:documentation>
          <group>
             <zeroOrMore>
                <ref name="tei_model.global"/>
@@ -7907,7 +7917,7 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
    </define>
    <define name="tei_titlePart">
       <element name="titlePart">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(title part) contiene una sezione o partizione del titolo di un'opera, come specificato nel frontespizio [4.6. Title Pages]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(title part) contiene una sezione o partizione del titolo di un'opera, come specificato nel frontespizio. [4.6. Title Pages]</a:documentation>
          <ref name="tei_macro.paraContent"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.typed.attribute.subtype"/>
@@ -7915,19 +7925,19 @@ Suggested values include: 1] sent; 2] received; 3] transmitted; 4] redirected; 5
             <attribute xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
                        name="type"
                        a:defaultValue="main">
-               <a:documentation>(type) specifica il ruolo di tale sezione o partizione all'interno del titolo
+               <a:documentation>(type) specifica il ruolo di tale sezione o partizione all'interno del titolo.
 Suggested values include: 1] main (main); 2] sub (subordinate); 3] alt (alternate); 4] short (short); 5] desc (descriptive)</a:documentation>
                <choice>
                   <value>main</value>
-                  <a:documentation>(main) titolo principale dell'opera</a:documentation>
+                  <a:documentation>(main) titolo principale dell'opera.</a:documentation>
                   <value>sub</value>
-                  <a:documentation>(subordinato) sottotitolo dell'opera</a:documentation>
+                  <a:documentation>(subordinato) sottotitolo dell'opera.</a:documentation>
                   <value>alt</value>
-                  <a:documentation>(alternativo) titolo alternativo dell'opera</a:documentation>
+                  <a:documentation>(alternativo) titolo alternativo dell'opera.</a:documentation>
                   <value>short</value>
-                  <a:documentation>(short) forma abbreviata del titolo</a:documentation>
+                  <a:documentation>(short) forma abbreviata del titolo.</a:documentation>
                   <value>desc</value>
-                  <a:documentation>(descrittivo) parafrasi descrittiva dell'opera</a:documentation>
+                  <a:documentation>(descrittivo) parafrasi descrittiva dell'opera.</a:documentation>
                   <data type="token">
                      <param name="pattern">[^\p{C}\p{Z}]+</param>
                   </data>
@@ -7939,7 +7949,7 @@ Suggested values include: 1] main (main); 2] sub (subordinate); 3] alt (alternat
    </define>
    <define name="tei_docAuthor">
       <element name="docAuthor">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(autore del documento) contiene il nome dell'autore del documento, come indicato nel frontespizio (spesso ma non sempre contenuto all'interno dell'elemento byline) [4.6. Title Pages]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(autore del documento) contiene il nome dell'autore del documento, come indicato nel frontespizio (spesso ma non sempre contenuto all'interno dell'elemento byline). [4.6. Title Pages]</a:documentation>
          <ref name="tei_macro.phraseSeq"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.canonical.attributes"/>
@@ -7957,7 +7967,7 @@ Suggested values include: 1] main (main); 2] sub (subordinate); 3] alt (alternat
    </define>
    <define name="tei_docEdition">
       <element name="docEdition">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(edizione del documento) contiene una dichiarazione editoriale così come riportata nel frontespizio di un documento [4.6. Title Pages]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(edizione del documento) contiene una dichiarazione editoriale così come riportata nel frontespizio di un documento. [4.6. Title Pages]</a:documentation>
          <ref name="tei_macro.paraContent"/>
          <ref name="tei_att.global.attributes"/>
          <empty/>
@@ -7965,7 +7975,7 @@ Suggested values include: 1] main (main); 2] sub (subordinate); 3] alt (alternat
    </define>
    <define name="tei_docImprint">
       <element name="docImprint">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(sigla editoriale del documento) contiene la dichiarazione di pubblicazione (luogo e data di pubblicazione, casa editrice) così come riportata di norma in fondo al frontespizio [4.6. Title Pages]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(sigla editoriale del documento) contiene la dichiarazione di pubblicazione (luogo e data di pubblicazione, casa editrice) così come riportata di norma in fondo al frontespizio. [4.6. Title Pages]</a:documentation>
          <zeroOrMore>
             <choice>
                <text/>
@@ -7983,7 +7993,7 @@ Suggested values include: 1] main (main); 2] sub (subordinate); 3] alt (alternat
    </define>
    <define name="tei_docDate">
       <element name="docDate">
-         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(data del documento) contiene la data del documento così come riportata di norma nel frontespizio [4.6. Title Pages]</a:documentation>
+         <a:documentation xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0">(data del documento) contiene la data del documento così come riportata di norma nel frontespizio. [4.6. Title Pages]</a:documentation>
          <ref name="tei_macro.phraseSeq"/>
          <ref name="tei_att.global.attributes"/>
          <ref name="tei_att.calendarSystem.attributes"/>
@@ -8139,7 +8149,7 @@ Suggested values include: 1] main (main); 2] sub (subordinate); 3] alt (alternat
       <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 context="tei:category">
-         <sch:assert role="error" test="tei:catDesc">Errore filologico: ogni &lt;category&gt; deve contenere un elemento &lt;catDesc&gt; per l'autodocumentazione semantica.</sch:assert>
+         <sch:assert test="tei:catDesc" role="error">Errore filologico: ogni &lt;category&gt; deve contenere un elemento &lt;catDesc&gt; per l'autodocumentazione semantica.</sch:assert>
       </sch:rule>
    </pattern>
    <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -8147,7 +8157,7 @@ Suggested values include: 1] main (main); 2] sub (subordinate); 3] alt (alternat
       <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
                 xmlns:sch="http://purl.oclc.org/dsdl/schematron"
                 context="tei:category">
-         <sch:assert role="error" test="normalize-space(string(tei:catDesc)) != ''">Assegnazione semantica fallita: il contenuto di &lt;catDesc&gt; non può essere vuoto.</sch:assert>
+         <sch:assert test="normalize-space(string(tei:catDesc)) != ''" role="error">Assegnazione semantica fallita: il contenuto di &lt;catDesc&gt; non può essere vuoto.</sch:assert>
       </sch:rule>
    </pattern>
    <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
@@ -8171,6 +8181,15 @@ Suggested values include: 1] main (main); 2] sub (subordinate); 3] alt (alternat
                                 Errore di unicità: l'attributo @xml:id ('<sch:value-of select="@xml:id"/>') di
                                 &lt;<sch:name/>&gt; non è univoco nel documento; è usato da almeno un altro elemento.
                             </sch:assert>
+      </sch:rule>
+   </pattern>
+   <pattern xmlns="http://purl.oclc.org/dsdl/schematron"
+            id="taxonomy-framework-func-branch-consistency-constraint-rule-33">
+      <sch:rule xmlns="http://www.tei-c.org/ns/1.0"
+                xmlns:sch="http://purl.oclc.org/dsdl/schematron"
+                context="tei:taxonomy[@xml:id='func']//tei:category">
+         <sch:assert role="error"
+                     test="@xml:id='legittimazione' or @xml:id='pedagogia' or @xml:id='rischio' or @xml:id='ethos' or starts-with(@xml:id,'legittimazione-') or starts-with(@xml:id,'pedagogia-') or starts-with(@xml:id,'rischio-') or starts-with(@xml:id,'ethos-')">Errore di coerenza del dato: sotto l'asse 'func' l'@xml:id (<sch:value-of select="@xml:id"/>) deve essere uno dei quattro rami (legittimazione, pedagogia, rischio, ethos) o iniziare con uno di essi seguìto da trattino.</sch:assert>
       </sch:rule>
    </pattern>
 </grammar>

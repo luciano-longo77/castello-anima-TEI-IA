@@ -342,25 +342,25 @@ il vincolo è **formalmente dichiarato ma non ancora codificato in Schematron** 
 
 ## 8. Validazione e setup ambientale
 ### 8.1 Configurazione oXygen XML Editor
-Per attivare la validazione automatica (strutturale e logica) durante l'editing del corpus TEI, il file corpus deve referenziare gli schemi locali inclusi nel pacchetto:
+Per attivare la validazione automatica (strutturale e logica) durante l'editing della tassonomia, `tassonomia-gh.xml` referenzia gli schemi locali inclusi nel pacchetto:
 
 ```xml
 <?xml-model
-href="../../tei/taxonomy/schema/taxonomy-rng.rng" type="application/xml"
+href="schema/taxonomy-rng.rng" type="application/xml"
 schematypens="http://relaxng.org/ns/structure/1.0"?>
-<?xml-model href="../../tei/taxonomy/schema/taxonomy-sch.sch" type="application/xml"
+<?xml-model href="schema/taxonomy-sch.sch" type="application/xml"
 schematypens="http://purl.oclc.org/dsdl/schematron"?>
 ```
 
-(Regolare il percorso relativo `href` in base alla posizione del corpus rispetto al directory `tei/taxonomy/schema/`.)
+Il percorso `href` è relativo a `tei/taxonomy/`. Il testo codificato usa altri schemi, dichiarati in `castello-anima-teiText.xml` e descritti in [`schema/README.md`](../../schema/README.md).
 
 ### 8.2 Vincoli Schematron (automatici)
 Il sistema impone controlli rigorosi via Schematron (definiti in `taxonomy-sch.sch`):
 
 *   **`category-catdesc-present`**: Ogni `<category>` deve contenere un `<catDesc>`.
 *   **`category-catdesc-not-empty`**: Il contenuto di ogni `<catDesc>` non può essere vuoto (solo spazi bianchi).
-*   **`category-prefix-consistency`**: Per tutte le tassonomie tranne `func`, le categorie con trattino rispettano il prefisso della tassonomia radice (es. `risk-*`, `operation-*`, `exposition-*`, etc.).
-*   **`taxonomy-category-xmlid-unique`**: Unicità globale di `@xml:id` su tutti gli elementi `<taxonomy>` e `<category>` (rete di sicurezza per bug RNG).
+*   **`category-prefix-consistency`**: Per tutte le tassonomie tranne `func`, ogni categoria inizia con il prefisso della tassonomia radice (es. `risk-*`, `operation-*`, `exposition-*`, etc.).
+*   **`taxonomy-category-xmlid-unique`**: Unicità globale di `@xml:id` su tutti gli elementi `<taxonomy>` e `<category>` (rete di sicurezza per i validatori RelaxNG che non controllano gli ID duplicati).
 *   **`func-branch-consistency`**: Nell'asse `func` (esente dalla prefissazione radice), ogni `<category>` deve appartenere a uno dei quattro rami — `legittimazione`, `pedagogia`, `rischio`, `ethos` — o iniziare con uno di essi seguìto da trattino.
 
 ### 8.3 Vincoli di annotazione — automatizzati e manuali

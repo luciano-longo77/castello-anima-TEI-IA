@@ -11,7 +11,7 @@
                 <author xml:id="p-longo">Luciano Longo</author>
             </titleStmt>
             <editionStmt>
-                <edition n="working">Versione di lavoro: modello ODD tassonomico; prima strutturazione del 30-03-2026; ultima revisione 18-07-2026.</edition>
+                <edition n="working">Versione di lavoro: modello ODD tassonomico; prima strutturazione del 30-03-2026; ultima revisione 29-12-2026.</edition>
             </editionStmt>
             <publicationStmt>
                 <publisher>Progetto TEI + IA controllata</publisher>
@@ -26,6 +26,7 @@
             </sourceDesc>
         </fileDesc>
         <revisionDesc>
+            <change when="2026-12-29" who="#p-longo">Datatype di @xml:id richiamato con dataRef/@name, così che la RNG porti il vincolo ID su <gi>taxonomy</gi> e <gi>category</gi>; prefisso dei pattern RNG (tei_) dichiarato in <gi>schemaSpec</gi>; messaggio di <code>func-branch-consistency</code> allineato al file Schematron; tolti gli esempi con impact-scale, categoria assente dalla tassonomia. RNG rigenerata con TEI P5 4.12.0: ora contiene anche <code>func-branch-consistency</code>, la quinta regola.</change>
             <change when="2026-07-18" who="#p-longo">Incorporate come <gi>constraintSpec</gi> Schematron le quattro regole di validazione: presenza di <gi>catDesc</gi>, non vacuità di <gi>catDesc</gi>, coerenza del prefisso di @xml:id con la tassonomia radice. Rimosso <gi>moduleRef</gi> "analysis" perché non utilizzato da alcun elemento dello <gi>schemaSpec</gi>. Regole spostate come figlie dirette di schemaSpec e racchiuse in sch:rule per evitare che extract-isosch.xsl le scarti silenziosamente.</change>
             <change when="2026-03-30" who="#p-longo">Prima strutturazione dell'ODD: ridefinizione di <gi>taxonomy</gi> e <gi>category</gi> con content model vincolato e @xml:id reso obbligatorio.</change>
         </revisionDesc>
@@ -33,7 +34,7 @@
     
     <text>
         <body>
-            <schemaSpec ident="taxonomy-framework" start="TEI" docLang="it">
+            <schemaSpec ident="taxonomy-framework" start="TEI" docLang="it" prefix="tei_">
                 
                 <desc>Questo schema restringe la classificazione TEI standard obbligando ogni categoria a dichiarare sempre una descrizione (<gi>catDesc</gi>) prima di eventuali sotto-categorie, così da garantire l'autodocumentazione semantica degli assi senza ridurre la flessibilità dei nodi foglia.</desc>
                 
@@ -53,7 +54,7 @@
                         <attDef ident="xml:id" mode="change" usage="req">
                             <desc>Identificatore univoco dell'asse (per esempio: func, risk, impact), impiegato come prefisso per la risoluzione dei puntatori nell'attributo @ana del testo primario.</desc>
                             <datatype>
-                                <dataRef key="ID"/>
+                                <dataRef name="ID"/>
                             </datatype>
                         </attDef>
                     </attList>
@@ -70,7 +71,7 @@
                         </egXML>
                     </exemplum>
                     <remarks>
-                        <p>Questa impostazione permette di inserire la documentazione metodologica globale dell'asse all'interno di una macro-categoria radice (per esempio: impact-scale), mantenendo l'albero pulito e privo di nodi testuali orfani.</p>
+                        <p>Questa impostazione permette di inserire la documentazione metodologica globale dell'asse all'interno di una macro-categoria radice, mantenendo l'albero pulito e privo di nodi testuali orfani.</p>
                     </remarks>
                 </elementSpec>
                 
@@ -88,7 +89,7 @@
                         <attDef ident="xml:id" mode="change" usage="req">
                             <desc>Identificatore univoco della categoria (per esempio: risk-quietismo, operation-delimitazione).</desc>
                             <datatype>
-                                <dataRef key="ID"/>
+                                <dataRef name="ID"/>
                             </datatype>
                         </attDef>
                     </attList>
@@ -128,7 +129,7 @@
                 </constraintSpec>
                 
                 <constraintSpec ident="category-prefix-consistency" scheme="schematron">
-                    <desc>L'identificatore di ogni <gi>category</gi> deve iniziare con il prefisso della tassonomia radice a cui appartiene, salvo l'asse "func", che è esplicitamente esente. Le sue categorie di primo livello — legittimazione, pedagogia, rischio, ethos — non seguono infatti la prefissazione per scelta redazionale. La verifica è condotta contro la tassonomia radice, non contro la <gi>category</gi> padre immediata: categorie annidate sotto un nodo-contenitore come impact-scale o risk-dottrinale possono quindi legittimamente tornare al prefisso di primo livello (per esempio: impact-high, non impact-scale-high). Non esiste più un'eccezione per ID privi di trattino, perché quella clausola permetteva a un ID spurio di eludere il controllo.</desc>
+                    <desc>L'identificatore di ogni <gi>category</gi> deve iniziare con il prefisso della tassonomia radice a cui appartiene, salvo l'asse "func", che è esplicitamente esente. Le sue categorie di primo livello — legittimazione, pedagogia, rischio, ethos — non seguono infatti la prefissazione per scelta redazionale. La verifica è condotta contro la tassonomia radice, non contro la <gi>category</gi> padre immediata: categorie annidate sotto un nodo-contenitore come risk-dottrinale possono quindi legittimamente tornare al prefisso di primo livello (per esempio: risk-quietismo, non risk-dottrinale-quietismo). Non esiste più un'eccezione per ID privi di trattino, perché quella clausola permetteva a un ID spurio di eludere il controllo.</desc>
                     <constraint>
                         <sch:rule context="tei:category">
                             <sch:let name="taxID" value="string(ancestor::tei:taxonomy[1]/@xml:id)"/>
@@ -141,14 +142,12 @@
                 </constraintSpec>
                 
                 <constraintSpec ident="taxonomy-category-xmlid-unique" scheme="schematron">
-                    <desc>Garantisce l'unicità di @xml:id su <gi>taxonomy</gi> e <gi>category</gi> in tutto il documento,
-                        indipendentemente dal fatto che il compilatore RNG (Roma) risolva correttamente il datatype ID
-                        per l'override locale di questi due elementi. È una rete di sicurezza: verificato che in una
-                        compilazione RNG l'attributo locale xml:id di taxonomy/category può risultare privo del vincolo
-                        <code>data type="ID"</code> presente invece nella dichiarazione standard TEI, il che permetterebbe
-                        ID duplicati non rilevati dalla sola validazione RelaxNG (18-07-2026, verificato con xmllint:
-                        un documento con due &lt;taxonomy xml:id="risk"/&gt; risultava "validates" nonostante il
-                        messaggio "ID risk already defined").</desc>
+                    <desc>Garantisce l'unicità di @xml:id su <gi>taxonomy</gi> e <gi>category</gi> in tutto il documento.
+                        È una rete di sicurezza per i validatori RelaxNG che non controllano l'unicità degli ID
+                        (18-07-2026, verificato con xmllint: un documento con due &lt;taxonomy xml:id="risk"/&gt;
+                        risultava "validates" nonostante il messaggio "ID risk already defined"). Il vincolo
+                        <code>data type="ID"</code> è nella RNG dal 29-12-2026, quando il datatype XSD è stato
+                        richiamato con dataRef/@name; con dataRef/@key la compilazione lo ometteva.</desc>
                     <constraint>
                         <sch:rule context="tei:category | tei:taxonomy">
                             <sch:assert role="error" test="count(//*[@xml:id = current()/@xml:id]) = 1">
@@ -164,7 +163,7 @@
                     <constraint>
                         <sch:rule context="tei:taxonomy[@xml:id='func']//tei:category">
                             <sch:assert role="error"
-                                test="@xml:id='legittimazione' or @xml:id='pedagogia' or @xml:id='rischio' or @xml:id='ethos' or starts-with(@xml:id,'legittimazione-') or starts-with(@xml:id,'pedagogia-') or starts-with(@xml:id,'rischio-') or starts-with(@xml:id,'ethos-')">Errore di coerenza del dato: sotto l'asse "func" l'@xml:id (<sch:value-of select="@xml:id"/>) deve essere uno dei quattro rami (legittimazione, pedagogia, rischio, ethos) o iniziare con uno di essi.</sch:assert>
+                                test="@xml:id='legittimazione' or @xml:id='pedagogia' or @xml:id='rischio' or @xml:id='ethos' or starts-with(@xml:id,'legittimazione-') or starts-with(@xml:id,'pedagogia-') or starts-with(@xml:id,'rischio-') or starts-with(@xml:id,'ethos-')">Errore di coerenza del dato: sotto l'asse 'func' l'@xml:id (<sch:value-of select="@xml:id"/>) deve essere uno dei quattro rami (legittimazione, pedagogia, rischio, ethos) o iniziare con uno di essi seguìto da trattino.</sch:assert>
                         </sch:rule>
                     </constraint>
                 </constraintSpec>

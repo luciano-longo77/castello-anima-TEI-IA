@@ -116,7 +116,7 @@ const NODI = [
       {
         nome: "taxonomy-category-xmlid-unique",
         context: "tei:category | tei:taxonomy",
-        spiegazione: "Rete di sicurezza indipendente dal datatype ID nativo, aggiunta perche' la ridefinizione locale di xml:id su taxonomy/category puo' non preservare il vincolo di unicita' in fase di compilazione Relax NG.",
+        spiegazione: "Rete di sicurezza indipendente dal datatype ID nativo, per i validatori Relax NG che non controllano l'unicita' degli ID.",
         test: "<sch:rule context=\"tei:category | tei:taxonomy\">\n  <sch:assert role=\"error\"\n    test=\"count(//*[@xml:id = current()/@xml:id]) = 1\">\n    L'attributo @xml:id non e' univoco nel documento.\n  </sch:assert>\n</sch:rule>"
       }
     ],

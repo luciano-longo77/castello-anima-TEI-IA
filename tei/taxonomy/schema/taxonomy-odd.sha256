@@ -1,0 +1,12 @@
+# Sincronia ODD -> RNG e Schematron della tassonomia
+# (verificata in CI da .github/workflows/scripts/odd_rng_sync_guard.py)
+#
+# Quando l'ODD cambia:
+#   1. rigenera taxonomy-rng.rng e taxonomy-sch.sch dall'ODD con i fogli di stile TEI (P5 4.12.0);
+#   2. aggiorna le impronte qui sotto con:  sha256sum taxonomy-odd.odd taxonomy-rng.rng taxonomy-sch.sch
+# Finche' le impronte non coincidono con i tre file attuali, la guardia (e la CI) falliscono.
+#
+# Formato: righe `sha256sum` (impronta + due spazi + nome file relativo a questa cartella).
+e64f46aa0a4d165235262554996c0e924478d8c562b4147c708484d21f8281e8  taxonomy-odd.odd
+eb1e6900a732c327f9db0badec5e84afd93e951d3b5157b335fb720cb0665fcc  taxonomy-rng.rng
+7f17ead49ccd1fcb630b5378047f70ccb4424ea2efcb9fae0c3e6539f8dafc84  taxonomy-sch.sch

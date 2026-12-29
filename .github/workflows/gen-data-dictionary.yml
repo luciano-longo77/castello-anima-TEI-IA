@@ -11,12 +11,14 @@ on:
     paths:
       - "tei/taxonomy/tassonomia-gh.xml"
       - "tools/gen_data_dictionary.py"
+      - "requirements-ci.txt"
       - ".github/workflows/gen-data-dictionary.yml"
   pull_request:
     branches: [main]
     paths:
       - "tei/taxonomy/tassonomia-gh.xml"
       - "tools/gen_data_dictionary.py"
+      - "requirements-ci.txt"
       - ".github/workflows/gen-data-dictionary.yml"
   workflow_dispatch:
 

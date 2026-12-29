@@ -2082,6 +2082,23 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-29" who="#editor" ana="#fase-quality-assurance"> Audit di coerenza
+                fra ODD, RNG e Schematron. taxonomy-odd.odd: datatype di xml:id richiamato con
+                dataRef/@name, messaggio di func-branch-consistency allineato a taxonomy-sch.sch,
+                tolti gli esempi con impact-scale, categoria assente dalla tassonomia.
+                taxonomy-rng.rng rigenerata con TEI P5 4.12.0: contiene ora la quinta regola,
+                func-branch-consistency, e il vincolo ID su taxonomy e category, che jing
+                applica respingendo un xml:id duplicato. La CI valida la tassonomia con lxml, che non
+                garantisce quel vincolo: main.yml controlla ora in modo esplicito che gli xml:id siano
+                univoci. odd_rng_sync_guard.py: teiText-odd.sha256 registra anche l'impronta di
+                castello-anima-teiText.rng, il nuovo taxonomy-odd.sha256 quelle di ODD, RNG e
+                Schematron della tassonomia, e le valList chiuse si confrontano attributo per
+                attributo. Test aggiunti per i nuovi controlli. Condizioni di avvio dei
+                workflow Validate Text, Validate Taxonomy, Vocab SKOS, Dizionario dati e Interventi editoriali
+                estese ai file da cui dipendono. Allineati i README di schema, tassonomia,
+                intestazione e CI, Sistema Tassonomico.md (par. 8.1 e 8.2) e le due pagine HTML della
+                tassonomia. Testo, tassonomia e annotazione invariati.
+            </change>
             <change when="2026-12-28" who="#editor" ana="#fase-quality-assurance"> Mani di III.7:
                 le tre glosse a margine seg-b3-c7p7-glossa-impeccabilita-consenso (c. 173v),
                 seg-b3-c7p17-glossa-fortezza-timore e seg-b3-c7p17-glossa-desiderio-temporaneo

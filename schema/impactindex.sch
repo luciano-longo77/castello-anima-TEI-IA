@@ -10,7 +10,7 @@
     </sch:rule>
   </sch:pattern>
   <sch:pattern id="indice-completezza">
-    <!-- ogni fs d'impatto: @corresp singolo #xml:id, i 6 campi, naming idx-, target seg con @ana -->
+    <!-- ogni fs d'impatto: @corresp singolo #xml:id, i 7 campi, naming idx-, target seg con @ana -->
     <sch:rule context="tei:fs[@corresp]">
       <sch:let name="sid" value="substring-after(@corresp,'#')"/>
       <sch:assert test="starts-with(@corresp,'#') and not(contains(normalize-space(@corresp),' '))

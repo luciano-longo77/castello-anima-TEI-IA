@@ -15,7 +15,7 @@ Questa cartella contiene gli schemi con cui si valida il **testo** dell'edizione
 
 Il teiText dichiara via `<?xml-model?>` `tei_all.rng`, la RNG derivata dall'ODD
 (`tei/text/schema/castello-anima-teiText.rng`) e `impactindex.sch`.
-Il `teiHeader` dichiara questi schemi via `<?xml-model?>` (→ `tei_all.rng` locale) e
+Il `teiHeader` dichiara `tei_all.rng` via `<?xml-model?>` e `impactindex.sch` via
 `<schemaRef type="schematron" url="../../schema/impactindex.sch"/>`.
 
 ## Dove trovare ODD, RNG e Schematron

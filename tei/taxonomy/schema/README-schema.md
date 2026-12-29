@@ -10,13 +10,14 @@
 
 Questa cartella contiene i file che governano la validazione formale del sistema tassonomico. Non contengono la tassonomia stessa (quella è in [`tassonomia-gh.xml`](../tassonomia-gh.xml)) — definiscono le regole a cui `tassonomia-gh.xml` deve conformarsi.
 
-## I tre file
+## I file
 
 | File | Ruolo | Origine |
 |---|---|---|
 | `taxonomy-odd.odd` | **Fonte normativa** — definizione astratta del modello, in linguaggio ODD (TEI) | Scritto a mano |
 | `taxonomy-rng.rng` | Schema RelaxNG — validazione strutturale | **Generato automaticamente** da `taxonomy-odd.odd` |
 | `taxonomy-sch.sch` | Regole Schematron — validazione semantica (5 regole: presenza `catDesc`, non-vacuità, coerenza prefisso, unicità `xml:id`, coerenza ramo `func`) | **Generato automaticamente** da `taxonomy-odd.odd` |
+| `taxonomy-odd.sha256` | Impronte SHA-256 dei tre file, controllate in CI | Aggiornato a ogni rigenerazione |
 
 ## ⚠️ Non modificare `.rng` e `.sch` a mano
 
@@ -27,11 +28,13 @@ Sono file generati. Qualsiasi modifica diretta viene persa al prossimo giro di r
 Con Roma (integrato in oXygen XML Editor):
 taxonomy-odd.odd → Roma → taxonomy-rng.rng + taxonomy-sch.sch
 
-Dopo la rigenerazione, entrambi i file vanno committati insieme alla modifica dell'ODD che li ha prodotti.
+Dopo la rigenerazione si aggiornano le impronte in `taxonomy-odd.sha256`, con `sha256sum taxonomy-odd.odd taxonomy-rng.rng taxonomy-sch.sch`; i quattro file vanno committati insieme.
 
 ## Validazione automatica
 
-Ogni push che tocca `tei/taxonomy/**` attiva il workflow [`main.yml`](../../../.github/workflows/main.yml), che valida `tassonomia-gh.xml` contro questi due schemi (più un controllo sui file in `esempio/`). Se `taxonomy-rng.rng` o `taxonomy-sch.sch` non sono presenti o non aggiornati, la CI fallisce.
+Ogni push o pull request verso `main` che tocca `tei/taxonomy/**` attiva il workflow [`main.yml`](../../../.github/workflows/main.yml) (elenco completo dei file che lo avviano nel [README dei workflow](../../../.github/workflows/README.md)), che valida `tassonomia-gh.xml` contro questi due schemi e verifica che gli `xml:id` siano univoci (più un controllo sui file in `esempio/`). Se `taxonomy-rng.rng` o `taxonomy-sch.sch` mancano, la CI fallisce.
+
+Il workflow [`validate-text.yml`](../../../.github/workflows/validate-text.yml) esegue la guardia di sincronia (`odd_rng_sync_guard.py`), che fallisce se l'ODD, la RNG o lo Schematron cambiano senza che le impronte siano aggiornate. La guardia non rigenera gli schemi: che siano davvero derivati dall'ODD attuale va verificato a ogni rigenerazione.
 
 ## Documentazione completa
 

@@ -11,12 +11,14 @@ on:
     paths:
       - "tei/text/castello-anima-teiText.xml"
       - "tools/estrattore_interventi.py"
+      - "requirements-ci.txt"
       - ".github/workflows/gen-interventi-editoriali.yml"
   pull_request:
     branches: [main]
     paths:
       - "tei/text/castello-anima-teiText.xml"
       - "tools/estrattore_interventi.py"
+      - "requirements-ci.txt"
       - ".github/workflows/gen-interventi-editoriali.yml"
   workflow_dispatch:
 

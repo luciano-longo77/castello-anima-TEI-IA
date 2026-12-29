@@ -6,11 +6,19 @@ on:
     paths:
       - "tei/taxonomy/**"
       - "tei/header/**"
+      - "schema/tei_all.rng"
+      - "requirements-ci.txt"
+      - ".github/workflows/main.yml"
+      - ".github/workflows/scripts/cooccurrence_guard.py"
   pull_request:
     branches: [main]
     paths:
       - "tei/taxonomy/**"
       - "tei/header/**"
+      - "schema/tei_all.rng"
+      - "requirements-ci.txt"
+      - ".github/workflows/main.yml"
+      - ".github/workflows/scripts/cooccurrence_guard.py"
   workflow_dispatch:
 
 jobs:
@@ -37,7 +45,7 @@ jobs:
           test -f tei/taxonomy/schema/taxonomy-sch.sch || { echo "::error::tei/taxonomy/schema/taxonomy-sch.sch non trovato"; exit 1; }
           echo "Tutti i file richiesti sono presenti."
 
-      - name: Run validation (well-formed, RelaxNG, Schematron, core taxonomies, @ana referenziale negli esempi)
+      - name: Run validation (well-formed, xml:id univoci, RelaxNG, Schematron, core taxonomies, @ana referenziale negli esempi)
         run: |
           cat > validate_taxonomy.py << 'PYEOF'
           import sys
@@ -60,10 +68,17 @@ jobs:
 
           # 1. Ben formato
           try:
-              doc = etree.parse(XML_PATH)
+              # collect_ids=False: l'esito sugli xml:id duplicati non dipende dalla versione di libxml2
+              doc = etree.parse(XML_PATH, etree.XMLParser(collect_ids=False))
           except etree.XMLSyntaxError as e:
               print(f"::error::{XML_PATH} non e' ben formato: {e}")
               sys.exit(1)
+
+          # 1b. xml:id univoci in tutto il file (il RelaxNG di lxml non garantisce il vincolo ID)
+          tutti_id = doc.xpath("//@xml:id")
+          doppi = sorted({i for i in tutti_id if tutti_id.count(i) > 1})
+          if doppi:
+              errors.append(f"xml:id duplicati: {', '.join(doppi)}")
 
           # 2. RelaxNG
           try:
@@ -127,7 +142,7 @@ jobs:
                   print(f"  - {err}")
               sys.exit(1)
 
-          print(f"Validazione superata: ben formato, RelaxNG OK, Schematron OK, tassonomie core presenti, "
+          print(f"Validazione superata: ben formato, xml:id univoci, RelaxNG OK, Schematron OK, tassonomie core presenti, "
                 f"{len(esempio_files)} file esempio verificati (@ana referenziale OK).")
           PYEOF
           python validate_taxonomy.py

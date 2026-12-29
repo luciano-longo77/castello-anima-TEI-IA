@@ -16,12 +16,12 @@ semantiche (Schematron), infine le **guardie** Python che impongono le invariant
 
 | File | Nome | Quando parte | Che cosa garantisce |
 |---|---|---|---|
-| `validate-text.yml` | **Validate Text** | modifiche a `tei/text/**`, `tei/header/**`, `tei/taxonomy/tassonomia-gh.xml`, `tei/taxonomy/esempio/**`, `schema/tei_all.rng`, `schema/impactindex.sch`, `docs/teiText-guida-codifica.md`, `docs/rubriche-D1-D3.md`, `logs/D1-D3.tsv`, `requirements-ci.txt`, al workflow, a `scripts/**` | il teiText è valido e coerente su tutti i piani |
-| `main.yml` | **Validate Taxonomy** | modifiche a `tei/taxonomy/**`, `tei/header/**` | la tassonomia è valida e la sua copia nell'header non diverge |
+| `validate-text.yml` | **Validate Text** | modifiche a `tei/text/**`, `tei/header/**`, `tei/taxonomy/tassonomia-gh.xml`, `tei/taxonomy/esempio/**`, `tei/taxonomy/schema/**`, `schema/tei_all.rng`, `schema/impactindex.sch`, `docs/teiText-guida-codifica.md`, `docs/rubriche-D1-D3.md`, `logs/D1-D3.tsv`, `requirements-ci.txt`, al workflow, a `scripts/**` | il teiText è valido e coerente su tutti i piani |
+| `main.yml` | **Validate Taxonomy** | modifiche a `tei/taxonomy/**`, `tei/header/**`, `schema/tei_all.rng`, `requirements-ci.txt`, a `cooccurrence_guard.py` o al workflow | la tassonomia è valida e la sua copia nell'header non diverge |
 | `validate-variants.yml` | **Validate Variants** | modifiche a `variants/*.xml`, `schema/tei_all.rng`, `tei/text/**`, `tei/header/**`, `logs/runs.tsv`, `requirements-ci.txt`, al workflow, a `scripts/**` | l'apparato esterno delle varianti IA è ben formato, NFC e valido TEI |
-| `vocab-skos.yml` | **Vocab SKOS** | modifiche alla tassonomia, al teiText, a `vocab/**`, al generatore SKOS, a `skos_guard.py` o al workflow | il `.ttl` è sincronizzato con la tassonomia e ogni `@ana`/banda risolve a un `skos:Concept` |
-| `gen-data-dictionary.yml` | **Genera data-dictionary** | modifiche a `tei/taxonomy/tassonomia-gh.xml`, al generatore o al workflow | rigenera `docs/data-dictionary.md` dalla tassonomia e fallisce se differisce dal file versionato |
-| `gen-interventi-editoriali.yml` | **Genera interventi-editoriali** | modifiche a `tei/text/castello-anima-teiText.xml`, all'estrattore o al workflow | rigenera `docs/interventi-editoriali.md` dal teiText e fallisce se differisce dal file versionato |
+| `vocab-skos.yml` | **Vocab SKOS** | modifiche alla tassonomia, al teiText, a `vocab/**`, al generatore SKOS, a `skos_guard.py`, a `requirements-ci.txt` o al workflow | il `.ttl` è sincronizzato con la tassonomia e ogni `@ana`/banda risolve a un `skos:Concept` |
+| `gen-data-dictionary.yml` | **Genera data-dictionary** | modifiche a `tei/taxonomy/tassonomia-gh.xml`, al generatore, a `requirements-ci.txt` o al workflow | rigenera `docs/data-dictionary.md` dalla tassonomia e fallisce se differisce dal file versionato |
+| `gen-interventi-editoriali.yml` | **Genera interventi-editoriali** | modifiche a `tei/text/castello-anima-teiText.xml`, all'estrattore, a `requirements-ci.txt` o al workflow | rigenera `docs/interventi-editoriali.md` dal teiText e fallisce se differisce dal file versionato |
 
 Tutti e sei accettano l'avvio manuale dalla scheda **Actions** (`workflow_dispatch`).
 
@@ -30,7 +30,7 @@ Sul file `tei/text/castello-anima-teiText.xml`, in sequenza (prima dei controlli
 1. **NFC** — tutti i file XML in forma Unicode NFC.
 2. **Ben formato + XInclude** (`xmllint --xinclude`) e composizione del documento risolto.
 3. **RelaxNG** (`jing schema/tei_all.rng`) sul documento risolto, poi la RNG derivata dall'ODD del modello (`tei/text/schema/castello-anima-teiText.rng`).
-4. **Guardia sincronia ODD↔RNG** (`odd_rng_sync_guard.py`) — l'impronta SHA-256 di `tei/text/schema/teiText-odd.odd` coincide con quella dichiarata in `teiText-odd.sha256`, e ogni `valList` chiusa e ogni `moduleRef` dell'ODD trovano corrispondenza in `castello-anima-teiText.rng`. Impedisce che l'ODD e la RNG derivata divergano senza rigenerazione (la RNG non si rigenera in CI: manca il toolchain TEI).
+4. **Guardia sincronia ODD↔RNG** (`odd_rng_sync_guard.py`) — le impronte SHA-256 di `tei/text/schema/teiText-odd.odd` e di `castello-anima-teiText.rng` coincidono con quelle dichiarate in `teiText-odd.sha256`; ogni `valList` chiusa dell'ODD ha gli stessi valori sullo stesso attributo della RNG, e ogni `moduleRef` vi trova il suo elemento-firma. Lo stesso controllo delle impronte vale per ODD, RNG e Schematron della tassonomia (`tei/taxonomy/schema/taxonomy-odd.sha256`). Segnala ogni modifica che non aggiorni le impronte (gli schemi non si rigenerano in CI: manca il toolchain TEI).
 5. **Guardia E2** — ogni token `@ana` risolve a una categoria della tassonomia; sugli `<span>` degli strati `<standOff>` è ammesso anche un `<interp>`/`<interpGrp>` del vocabolario locale.
 6. **Guardia co-occorrenza** — 1 `#impact-*`, 1 `#operation-*`, 1 fase base per `seg`; `#phase-critical` con base.
 7. **Guardia cit/glossa** — `cit` dentro `seg` con `quote`; `note type="glossa"`, dove presente, vuota in `add` (asse operation); nessuna `fs` verso cit/note.
@@ -46,7 +46,7 @@ Sul file `tei/text/castello-anima-teiText.xml`, in sequenza (prima dei controlli
 
 ### `main.yml` — Validate Taxonomy
 Due job:
-- **validate** — su `tei/taxonomy/tassonomia-gh.xml`: ben formato, **RelaxNG** (`tei/taxonomy/schema/taxonomy-rng.rng`), **Schematron** (`taxonomy-sch.sch`), presenza delle **tassonomie core**, `@ana` referenziale negli esempi (`tei/taxonomy/esempio/*.xml`), validazione strutturale degli esempi contro `tei_all.rng` e guardia di co-occorrenza sugli esempi.
+- **validate** — su `tei/taxonomy/tassonomia-gh.xml`: ben formato, **`xml:id` univoci**, **RelaxNG** (`tei/taxonomy/schema/taxonomy-rng.rng`), **Schematron** (`taxonomy-sch.sch`), presenza delle **tassonomie core**, `@ana` referenziale negli esempi (`tei/taxonomy/esempio/*.xml`), validazione strutturale degli esempi contro `tei_all.rng` e guardia di co-occorrenza sugli esempi.
 - **e1-guard** — **guardia E1**: le tassonomie interpretative copiate nel `classDecl` dell'header sono **identiche** alla fonte `tassonomia-gh.xml` (categorie e `catDesc`). Impedisce che header e fonte divergano.
 
 ### `validate-variants.yml` — Validate Variants
@@ -79,7 +79,7 @@ Script Python indipendenti, richiamati dai workflow ma eseguibili anche **in loc
 | `attr_values_guard.py` | valori degli attributi a vocabolario chiuso (tabella §2.1 della guida) |
 | `fig_area_guard.py` | risoluzione tipizzata di `#fig-*` e `#area-*` negli strati `<standOff>` |
 | `odd_consistency_guard.py` | coerenza dei vocabolari chiusi fra ODD, guida §2.1 e guardia dei valori d'attributo |
-| `odd_rng_sync_guard.py` | sincronia fra l'ODD del modello e la RNG derivata (impronta SHA-256 e corrispondenza strutturale) |
+| `odd_rng_sync_guard.py` | sincronia fra gli ODD e gli schemi derivati: impronte SHA-256 per testo e tassonomia, corrispondenza strutturale per il testo |
 | `rubriche_bands_guard.py` | bande D1/D3: quattro ancore a passo 0,25, allineate fra rubriche, teiHeader e `logs/D1-D3.tsv` |
 | `variants_crossref_guard.py` | apparato esterno: aggancio delle varianti al testo e a `logs/runs.tsv`; `lem/@wit` = `#txt-c` |
 | `skos_guard.py` | round-trip SKOS: ogni token `@ana` e ogni banda del testo risolve a uno `skos:Concept` |

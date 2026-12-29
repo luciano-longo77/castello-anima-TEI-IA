@@ -6,8 +6,9 @@
 #
 # Quando l'ODD cambia:
 #   1. rigenera castello-anima-teiText.rng dall'ODD con i fogli di stile TEI (P5 4.12.0);
-#   2. aggiorna l'impronta qui sotto con:  sha256sum teiText-odd.odd
-# Finche' l'impronta non coincide con l'ODD attuale, la guardia (e la CI) falliscono.
+#   2. aggiorna le impronte qui sotto con:  sha256sum teiText-odd.odd castello-anima-teiText.rng
+# Finche' le impronte non coincidono con i due file attuali, la guardia (e la CI) falliscono.
 #
-# Formato: una riga `sha256sum` (impronta + due spazi + nome file relativo a questa cartella).
+# Formato: due righe `sha256sum` (impronta + due spazi + nome file relativo a questa cartella).
 0ccfde6ae13e2ff3fd1bebbb96aed2caf0372502cdd38658afe02991f1ed0de0  teiText-odd.odd
+0f27067087ca5cb347035a73408093cf3302376fe5bf3a05169bccda9e51dfdb  castello-anima-teiText.rng
