@@ -19,8 +19,8 @@ Controlli (fallisce exit 1 su qualunque violazione):
   B. HEADER == RUBRICA - clarity_band coincide con le bande D1 della rubrica; doctrinal_stability
      con quelle D3 (stessi nomi, stesso numero).
   C. TSV nel vocabolario - ogni D1_lem/D1_rdg e' una banda D1 (o vuoto); ogni D3_lem/D3_rdg e'
-     una banda D3 (o vuoto). Righe con meno colonne dell'intestazione e TSV senza righe di dati
-     sono errori.
+     una banda D3 (o vuoto). Righe con meno colonne dell'intestazione, colonne ripetute
+     nell'intestazione e TSV senza righe di dati sono errori.
   D. ARITMETICA degli scarti - dove lem e rdg sono entrambi presenti, dD == ancora(rdg) - ancora(lem)
      (ciascuno multiplo di 0,25). Verifica che gli scarti registrati rispettino la griglia.
 
@@ -154,6 +154,9 @@ else:
     head = tsv[0].split("\t")
     col = {name: i for i, name in enumerate(head)}
     need = ["D1_lem", "D1_rdg", "dD1", "D3_lem", "D3_rdg", "dD3"]
+    if len(col) != len(head):
+        dup = sorted({h for h in head if head.count(h) > 1})
+        errors.append(f"[C] {D1D3}: colonne ripetute nell'intestazione {dup}")
     missing = [c for c in need if c not in col]
     if missing:
         errors.append(f"[C] {D1D3}: colonne mancanti {missing}")

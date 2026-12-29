@@ -32,7 +32,7 @@ La marcatura è stratificata in cinque livelli, dal più esterno (la struttura d
 
 ## 1. La struttura del testo
 
-Il testo è un autografo unico, articolato in **Libri** e **capitoli**: una gerarchia continua. Per questo la struttura si rende con `<div>` annidati (`@type` = `book` › `chapter`) e **non** con `<milestone>`, che segnerebbe confini senza contenere il testo. Le rubriche dei capitoli sono `<head>`; l'eventuale cappello che precede un capitolo è `<argument>` (elemento di struttura dedicato, non una `<note>`).
+Il testo è un autografo unico, articolato in **Libri** e **capitoli**: una gerarchia continua. Per questo la struttura si rende con `<div>` annidati (`@type` = `book` › `chapter`) e **non** con `<milestone>`, che segnerebbe confini senza contenere il testo. Le rubriche dei capitoli sono `<head>`; il sommario che apre un Libro (II e III) è `<argument>` (elemento di struttura dedicato, non una `<note>`).
 
 ```xml
 <div type="chapter" n="1" xml:id="III-cap1">
@@ -46,7 +46,7 @@ Il paragrafo è `<p>` (con `@n` come integrazione editoriale); `@n` non coincide
 L'unità portante dell'annotazione è **`<seg>`**, non `<ab>` né `<p>`: è l'unica che porta `@ana` (l'interpretazione) a granularità sub-paragrafo ed è governata dal `classDecl`. Ogni `seg` del corpo ha un `@xml:id` nel formato `seg-b<libro>-c<cap>p<par>-<label>` (`b<libro>` = numero del libro, es. `b1`, `b3`; es. `seg-b1-c2p6-nemico-demonio`, `seg-b3-c1p8-desiderio`), che diventa l'ancora per l'apparato e per l'indice d'impatto.
 
 ```xml
-<seg xml:id="seg-b3-c1p8-desiderio" ana="#rischio-precisatio #operation-precisatio #risk-quietismo #exposition-critical #phase-mediana #phase-critical #mystic_state-quiete #relation-mistica-passiva-quiete #impact-high hand="#ink_1">
+<seg xml:id="seg-b3-c1p8-desiderio" ana="#rischio-precisatio #operation-precisatio #risk-quietismo #exposition-critical #phase-mediana #phase-critical #mystic_state-quiete #relation-mistica-passiva-quiete #impact-high" hand="#ink_1">
   incomincia l'anima a perdire qualunque desiderio
 </seg>
 ```
@@ -134,6 +134,8 @@ L'**indice d'impatto** tiene distinta la *categoria discreta* dal *calcolo*. La 
   </fs>
 </standOff>
 ```
+
+Il `@cert` del `<seg>` e quello della sua `<fs>` di norma coincidono. Possono divergere quando l'incertezza riguarda le bande: il segmento è sicuro nella delimitazione e nell'interpretazione, mentre la scelta di `N_band` e `A_band` lo è meno. I casi sono tre, con `cert="high"` sul `<seg>` e `cert="medium"` sulla `<fs>`: `seg-b3-c19p24-rimando-metatestuale`, `seg-b3-c34p13-tentatione-agostino`, `seg-b3-c39p16-rubrica-insensibile`.
 
 Le **catene semantiche** raccolgono nello **`<standOff>`** i legami tematici e relazionali fra `<seg>`: nello `<standOff type="semantic-chains">` ogni `<linkGrp type="…" subtype="…">` contiene un `<link target="#seg-… #seg-…">` che unisce i segmenti che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). A differenza dell'indice d'impatto (una `<fs>` per seg) e del focus (una o più aree per seg), le catene sono **facoltative** e collegano *insiemi* di segmenti. Coprono **tutti e tre i libri**: 199 `<linkGrp>` in totale (Libro I 40, Libro II 46, Libro III 113).
 
@@ -255,7 +257,7 @@ Persone `#Anna-La-Longa` `#s-teresa` `#dio` `#esterno` `#p-avila` `#p-john` `#p-
 | **relation** | `#relation-mistica`(+4) · `#relation-intertesto(-biblico/-liturgico/-teresiano/-molinista)` |
 
 ## A5 · `#fig-*` — figure retoriche (`interpGrp` in un `<standOff type="rhetorical-figures">`)
-`#fig-metafora` `#fig-similitudine` `#fig-allegoria` `#fig-antitesi` `#fig-preterizione` `#fig-professio-fidei` *(dichiarate nell'`interpGrp`; estendibile alla bisogna)*
+`#fig-metafora` `#fig-similitudine` `#fig-allegoria` `#fig-antitesi` `#fig-preterizione` `#fig-professio-fidei` `#fig-anafora` `#fig-apostrofe` `#fig-exemplum` `#fig-interrogatio` *(dichiarate nell'`interpGrp`; estendibile alla bisogna)*
 
 ## A6 · `#area-*` — aree semantiche concettuali (`interpGrp type="area-concettuale"` in un `<standOff type="semantic-focus">`)
 

@@ -56,7 +56,7 @@ fianco); lo strumento compone l'`@ana` con i prefissi corretti (l'asse `func` se
 poi dal *Calcolatore*.
 
 Include un pannello **Controlli** che replica in tempo reale le guardie della CI: **E2** (ogni token risolve alla
-tassonomia), **co-occorrenza** (1 `#operation-*`, 1 fase base, `#phase-critical` sempre con una base), assenza di
+tassonomia), **co-occorrenza** (1 valore di `operation`, `risk` ed `exposition`, almeno 1 di `func`, 1 fase base, `#phase-critical` sempre con una base), assenza di
 duplicati, presenza di `impact`. Le categorie sono uno **snapshot** di **`tei/taxonomy/tassonomia-gh.xml`**.
 
 ### `2-calcolatore-indice.html` — Calcolatore indice d'impatto

@@ -28,7 +28,6 @@ TITLES = {
   "relation":     "`relation` - Relazioni intertestuali",
 }
 
-def trunc(d): return d if len(d)<=97 else d[:97]+"…"
 def desc(c):
     cd=c.find(T("catDesc"))
     return " ".join("".join(cd.itertext()).split()) if cd is not None else ""
@@ -40,7 +39,7 @@ def rows_for(axis):
             out=[]
             for c in tax.iter(T("category")):
                 cid=c.get(Q("id"))
-                if cid: out.append("| `%s` | `#%s` | %s |"%(cid,cid,trunc(desc(c))))
+                if cid: out.append("| `%s` | `#%s` | %s |"%(cid,cid,desc(c)))
             return out
     return []
 

@@ -112,7 +112,7 @@ Lista completa dei capitoli che rispondono ai criteri di:
 
 Il campione consta di **29 loci di selezione** (corrispondenti a **36 capitoli**, poiché `I.1–2`, `II.1–2` e `II.4–5` raggruppano più capitoli e i capitoli `III.2–5` sono inclusi per intero come raccordo), distribuiti nei tre libri: 5 loci nel Libro I, 9 nel Libro II, 15 nel Libro III.
 
-**Numerazione dei luoghi.** Nei documenti del progetto i luoghi indicati per capitolo e paragrafo (`III.XXXVIII,20`; `III.5 §19`) seguono la paragrafatura dell'edizione a stampa (Casapullo 2015), che non coincide con `p/@n` dell'XML: III.XXXVIII,20 corrisponde, per esempio, a `<p n="19">` del capitolo `III-cap38`. Gli `xml:id` dei `<seg>` (`seg-b<L>-cNpP-label`) seguono invece `p/@n`.
+**Numerazione dei luoghi.** Nei documenti del progetto i luoghi indicati per capitolo e paragrafo (`III.XXXVIII,20`; `III.5 §19`) seguono la paragrafatura dell'edizione a stampa (Casapullo 2015), che non coincide con `p/@n` dell'XML: III.XXXVIII,20 corrisponde, per esempio, a `<p n="19">` del capitolo `III-cap38`. Gli `xml:id` dei `<seg>` (`seg-b<L>-cNpP-label`) seguono invece `p/@n`, con due eccezioni: nei capitoli I.4 e I.5, divisi in due sezioni, il numero nell'identificativo continua dalla prima alla seconda, mentre `p/@n` riparte da 1 (I.4) o porta la lettera della sezione (`a.1`, `b.1` in I.5); `seg-b2-c9p24-anche-abbandonata` sta nel `<p n="21">` di II.9.
 
 ### 1.1. Libro I (Anime principianti)
 
@@ -349,7 +349,7 @@ Queste tipologie coincidono con i nodi a rischio riconosciuti dall'Inquisizione 
 
 - *Christus factus est pro nobis obediens usque ad mortem* — Phil 2,8 → chiave di volta del capitolo sull'obbedienza (I.6).
 - *Consummatum est* — Gv 19,30 → usata come citazione di ancoraggio nei passaggi di croce (III.XXXI, c. 241v; III.XXXVII, cc. 254v–255r; capitoli fuori campione).
-- *In manus tuas Domine, commendo spiritum meum* — Lc 23,46 → ancoraggio alla Passione per arginare l'annichilazione mistica (III.XXXII, cc. 241v–243v).
+- *In manus tuas Domine, commendo spiritum meum* — Lc 23,46 → ancoraggio alla Passione per arginare l'annichilazione mistica (III.XXXII, cc. 242r–243v).
 - *Sitio* — Gv 19,28 → tipica delle pene mistiche d'amore e dello stato sponsale.
 
 ### 4.3. Citazioni come marcatori di sofferenza / notte mistica

@@ -62,7 +62,7 @@ Il `teiHeader` è strutturato in cinque moduli operativi, concepiti per garantir
                              ┌──────────┴──────────┐
                              │    revisionDesc     │
                              ├─────────────────────┤
-                             │ • Audit Log (>70)   │
+                             │ • Audit Log (>100)  │
                              └─────────────────────┘
 ```
 
@@ -72,7 +72,7 @@ Il `teiHeader` è strutturato in cinque moduli operativi, concepiti per garantir
 | **`encodingDesc`** | **Modello formale ed ecdotico.** Contiene l'abstract del modello, i criteri editoriali (`projectDesc`, `refsDecl`, `editorialDecl`), il tagset dichiarato (`tagsDecl`), le tassonomie (`classDecl`) e il **`listPrefixDef`** che documenta il ponte fra i token `@ana` e gli URI SKOS dereferenziabili su w3id (`cav:` → `https://w3id.org/castello-anima-vocab/`). |
 | **`profileDesc`** | **Inquadramento storico e sociolinguistico.** Traccia il contesto di produzione del testo mistico secentesco: analisi sociolinguistica della lingua, prosopografia (`listPerson`) e istituzioni (`listOrg`: Carmelo, Inquisizione). |
 | **`xenoData` (×2)** | **Dati non-TEI e interoperabilità.** Ospita la specifica JSON del protocollo di simulazione IA e il puntatore ai metadati METS. |
-| **`revisionDesc`** | **Audit trail della lavorazione.** Log cronologico decrescente (>70 voci) che traccia ogni modifica, revisione e decisione editoriale. |
+| **`revisionDesc`** | **Audit trail della lavorazione.** Log cronologico decrescente (oltre 100 voci) che traccia ogni modifica, revisione e decisione editoriale. |
 
 ---
 
@@ -104,12 +104,12 @@ Il sistema si fonda su **12 tassonomie** (8+2+2): **8 interpretative** applicate
 
 ## 4. Dichiarazione del Tagset (`tagsDecl`)
 
-Il tagset disciplina **74 elementi TEI**, dichiarati nel `tagsDecl` in un unico ordinamento logico dal contenitore al dettaglio e qui raggruppati per macro-funzione (A–J). Il modello editoriale è la **trascrizione interpretativa** a normalizzazione grafica **silenziosa e dichiarata** ([`docs/criteri-trascrizione.md`](../../docs/criteri-trascrizione.md) + `editorialDecl`): alcuni elementi restano *dichiarati* nel tagset per compatibilità e riuso, ma **non compaiono** nel testo di lettura (vedi D–E).
+Il tagset disciplina **74 elementi TEI**, dichiarati nel `tagsDecl` in un unico ordinamento logico dal contenitore al dettaglio e qui raggruppati per macro-funzione (A–J). Il modello editoriale è la **trascrizione interpretativa** a normalizzazione grafica **silenziosa e dichiarata** ([`docs/criteri-trascrizione.md`](../../docs/criteri-trascrizione.md) + `editorialDecl`): diciassette elementi restano *dichiarati* nel tagset per compatibilità e riuso, ma **non compaiono** nel testo codificato: `abbr`, `expan`, `choice`, `orig`, `reg`, `sic`, `corr`, `foreign` (D), `restore`, `metamark` (E), `titlePage`, `titlePart`, `lb`, `anchor` (C), `ptr` (I), `persName`, `placeName` (J). Le persone e le istituzioni nominate nel testo sono marcate con `rs`.
 
 ### A. Struttura Radice e Metadati
 | Elemento | Uso Ecdotico / Computazionale |
 | :--- | :--- |
-| `TEI`, `teiHeader` | Radice della codifica e testata descrittiva del modulo. |
+| `TEI`, `teiHeader` | Radice della codifica e intestazione descrittiva del modulo. |
 | `fileDesc`, `sourceDesc` | Metadati editoriali e descrizione del manoscritto autografo. |
 
 ### B. Descrizione del Manoscritto

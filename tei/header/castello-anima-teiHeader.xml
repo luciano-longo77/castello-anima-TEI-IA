@@ -298,7 +298,7 @@
                                 <seg n="1" ana="#ethos-obbedienza"> Incomincio mio Dio, come sapete,
                                     questo terzo ed ultimo libro per santa obedienza, e per narrar
                                     l’opere nostre, questa sì miserabile creatura, e se nel secondo
-                                    libro domandano a noi mio Dio il nostro santo agiuto, più vi
+                                    libro domandavo a voi mio Dio il vostro santo agiuto, più vi
                                     soplico adesso a darmi la vostra infinita sapienza, poiché
                                     havendo io da trattare di materia più alta di che trattavo nel
                                     trascorso libro, mi vedo perciò più bisognosa della vostra
@@ -315,14 +315,14 @@
                                 <locus>c. 263r</locus>
                                 <seg ana="#ethos-obbedienza">E doppo s’adormenta di nuovo, vuolendo
                                     cossì Dio, e resta in un sonno, in una indiffirenza assai
-                                    grande, né può vuoler cosa che Dio non la vuole, né desiderar
+                                    grande, né può vuoler che Dio non la vuole, né desiderar
                                     cosa, che Dio non la muova a quel desiderio, onde viene a vivere
                                     nella medesima vita di Dio. Fornisco questo ultimo libro con
                                     dire che quanto ho detto in questi libri ho inteso dire secondo
                                     il senso della Santa Chiesa, e se vi fosse qualche cosa
-                                    malamente spiegata è stata la mia ignoran- za, e non per
-                                    malitia, rendo a Dio infinite gratie d’haver fatto quanto l’obe-
-                                    dienza m’ha comandato. Soli Deo honor, et gloria </seg>
+                                    malamente spiegata è stata la mia ignoranza, e non per
+                                    malitia, rendo a Dio infinite gratie d’haver fatto quanto l’obedienza
+                                    m’ha comandato. Soli Deo honor, et gloria </seg>
                             </explicit>
                             <textLang mainLang="it"/>
                             <textLang otherLangs="la"/>
@@ -730,13 +730,17 @@
                                 target="https://www.digitalhumanities.org/dhq/vol/17/3/000731/000731.html"
                                 >https://www.digitalhumanities.org/dhq/vol/17/3/000731/000731.html</ref>
                         </bibl>
-                        <bibl xml:id="piotrowski-2024">
+                        <bibl xml:id="piotrowski-2012">
                             <author>M. Piotrowski</author>
                             <title level="m">Natural language processing for historical
                                 texts</title>
-                            <publisher>Springer</publisher>
-                            <date when="2024">2024</date>
-                            <note type="descriptive">Edizione aggiornata.</note>
+                            <title level="s">Synthesis Lectures on Human Language
+                                Technologies</title>
+                            <biblScope unit="volume">17</biblScope>
+                            <publisher>Morgan &amp; Claypool</publisher>
+                            <date when="2012">2012</date>
+                            <ref target="https://doi.org/10.1007/978-3-031-02146-6"
+                                >https://doi.org/10.1007/978-3-031-02146-6</ref>
                         </bibl>
                         <bibl xml:id="puren-2025">
                             <author>M. Puren</author>
@@ -780,7 +784,7 @@
                     computabili le funzioni retoriche, i nodi dottrinali, gli stati mistici e le
                     operazioni prudenziali tipiche della scrittura tardo-seicentesca soggetta a
                     sorveglianza inquisitoriale. Il modello adotta una segmentazione granulare (div,
-                    p, seg) collegata ai facsimili e articolata secondo la progressione mistica dei
+                    p, seg) ancorata alle carte del testimone (pb) e articolata secondo la progressione mistica dei
                     tre Libri (incipientes, proficientes, perfectae). </seg>
                 <seg n="2"> Le normalizzazioni grafiche sono applicate silenziosamente e dichiarate
                     una volta per tutte; le sole varianti d'autrice sostanziali (aggiunte,
@@ -810,20 +814,21 @@
 
                 <p n="2" ana="#workflow"> L’encoding implementa un sistema di tassonomie
                     stratificate all’interno di @ana, strutturate per: (a) funzioni
-                    retorico-dottrinali (legittimazione, pedagogia, rischio, ethos-esperienza); (b)
-                    operazioni discorsive (delimitazione, attenuatio, precisatio, declaratio,
-                    riequilibrio); (c) parametri di rischio (risk-dottrinale, risk-quietismo,
-                    risk-ambiguita); (d) stati mistici (unione, purificazione, illuminazione); (e)
-                    relazioni semantiche (intertesto-biblico, intertesto-liturgico,
-                    intertesto-teresiano, intertesto-molinista). </p>
+                    retorico-dottrinali (legittimazione, pedagogia, rischio, ethos); (b) operazioni
+                    discorsive (delimitazione, attenuatio, precisatio, declaratio, riequilibrio); (c)
+                    classi di rischio (dottrinale, quietismo, panteismo, impeccabilità, ambiguità);
+                    (d) stati mistici (purificazione, illuminazione, quiete, otium, unione); (e)
+                    relazioni (mistica, intertesto); (f) livello di esposizione; (g) fase discorsiva;
+                    (h) classe d'impatto. </p>
 
                 <p n="3"> Nel presente modello, le tassonomie dichiarate in <code>classDecl</code>
                     sono concepite come assi semantici distinti ma non indipendenti. In particolare:
                     (1) i valori della tassonomia <gi>func</gi> che segmentano la gestione del
                     rischio dottrinale (es. <code>rischio-attenuatio</code>,
                         <code>rischio-precisatio</code>, <code>rischio-declaratio</code>) esprimono
-                    la finalità retorica del segmento e presuppongono sempre una corrispondente
-                    operazione discorsiva rappresentata nella tassonomia <gi>operation</gi>; (2) la
+                    la finalità retorica del segmento e presuppongono la corrispondente
+                    operazione discorsiva rappresentata nella tassonomia <gi>operation</gi>, salvo i
+                    sette segmenti elencati come eccezione in <code>Sistema Tassonomico.md</code>, §6.1; (2) la
                     tassonomia <gi>risk</gi> modella le condizioni storiche e dottrinali di
                     esposizione, mentre <gi>func</gi> modella le strategie discorsive adottate per
                     gestirle; (3) la tassonomia <gi>impact</gi> registra l'esito della
@@ -850,9 +855,8 @@
                         <code>div type="book"</code> → <code>div type="chapter"</code> →
                         <code>p</code> → <code>seg</code>, con relazioni interne espresse tramite
                     attributi quali @corresp e @target. Il collegamento alla posizione materiale del
-                    testimone è garantito dall'attributo @facs su <code>pb</code>, così da collegare
-                    posizione grafica, ductus, mano scrivente e successione degli interventi
-                    materiale‑testuali. </p>
+                    testimone è dato da <code>pb</code>, che porta in @n la carta, da @hand e dalla
+                    descrizione delle mani in <gi>handDesc</gi>. </p>
 
                 <p n="6" ana="#notes-for-castello-anima"> I livelli genetici Tb0–T3 rappresentano
                     fasi progressive della scrittura autografa e sono correlati in modo sistematico
@@ -877,15 +881,16 @@
                     tracciabile ma non riproducibile. </p>
 
                 <p n="8" ana="#AI_controllata"> Gli eventi sperimentali sono sottoposti a verifica
-                    expert-in-the-loop e successivamente reimportati nel TEI come letture
-                    alternative tramite <code>app</code>/<code>lem</code>/<code>rdg</code>, così da
+                    expert-in-the-loop e registrati come letture alternative nell'apparato esterno
+                    (<code>variants/castello-anima-variants.xml</code>) tramite <code>app</code>/<code>lem</code>/<code>rdg</code>, così da
                     consentire misurazioni comparative su: (D1) chiarezza argomentativa (incremento
                     o riduzione delle ambiguità), (D2) coesione strutturale (catene semantiche),
                     (D3) stabilità dottrinale percepita (oscillazioni della cornice teologica). </p>
 
                 <p n="9"> Il progetto implementa un workflow completo: definizione tassonomica →
                     annotazione semantica → estrazione computazionale → generazione eventi
-                    sperimentali → validazione specialistica → reintroduzione in TEI → analisi
+                    sperimentali → validazione specialistica → registrazione nell'apparato
+                    esterno → analisi
                     comparativa (pattern analysis, query strutturate, heatmap, distribuzioni
                     funzionali). Il modello risultante è interoperabile, FAIR‑compliant e
                     replicabile su altri corpora mistici post-tridentini prodotti in condizioni di
@@ -913,10 +918,11 @@
                         <code>pb</code> secondo la foliazione originale (es. “158r”, “158v”). I
                     riferimenti ai capitoli si basano su <code>div type="chapter"</code> e quelli ai
                     paragrafi su <code>p</code>, numerati editorialmente quando necessario. </p>
-                <p n="2"> La corrispondenza fra testo e immagini del manoscritto è dichiarata
-                    tramite l'attributo @facs su <code>pb</code>, mentre i rinvii interni utilizzano
-                    l'attributo @target per puntare a identificatori univoci all'interno del
-                    documento. </p>
+                <p n="2"> La corrispondenza fra testo e carte del manoscritto è
+                    data da @n su <code>pb</code>; l'attributo @facs non è valorizzato, perché le
+                    immagini sono consultabili solo presso l'ente conservatore. I rinvii interni
+                    utilizzano l'attributo @target per puntare a identificatori univoci all'interno
+                    del documento. </p>
 
             </refsDecl>
             <samplingDecl>
@@ -992,7 +998,7 @@
                     congetture sono resi con <code>supplied</code> (con <code>gap</code> per le
                     lettere illeggibili entro il guasto), corrispondenti alle parentesi quadre <hi
                         rend="italic">[ ]</hi> della Nota al testo. Il modello ODD abilita i moduli
-                    TEI P5 relativi a linking, analysis, transcription e textcrit. </p>
+                    TEI P5 relativi a linking, analysis, transcr e textcrit. </p>
 
                 <p n="4"> La numerazione dei paragrafi non è presente nel manoscritto: quando
                     introdotta, costituisce integrazione editoriale ed è resa tramite l'attributo
@@ -1091,7 +1097,7 @@
 
                     <!-- 1. STRUTTURA RADICE E METADATI -->
                     <tagUsage gi="TEI">Elemento radice della codifica TEI.</tagUsage>
-                    <tagUsage gi="teiHeader">Testata descrittiva del modulo di edizione.</tagUsage>
+                    <tagUsage gi="teiHeader">Intestazione descrittiva del modulo di edizione.</tagUsage>
                     <tagUsage gi="fileDesc">Metadati editoriali e di pubblicazione.</tagUsage>
                     <tagUsage gi="sourceDesc">Descrizione del manoscritto autografo.</tagUsage>
 
@@ -1113,8 +1119,7 @@
                     <tagUsage gi="body">Corpo del testo.</tagUsage>
                     <tagUsage gi="div">Struttura dell’opera (Libri, Capitoli).</tagUsage>
                     <tagUsage gi="head">Rubriche tematiche e titoli.</tagUsage>
-                    <tagUsage gi="argument">Sommario/rubrica argomentativa in apertura di
-                        capitolo.</tagUsage>
+                    <tagUsage gi="argument">Sommario in apertura dei Libri II e III.</tagUsage>
                     <tagUsage gi="title" occurs="4">Titolo di un'opera citata nel testo.</tagUsage>
                     <tagUsage gi="trailer" occurs="1">Formula di chiusura del Libro III.</tagUsage>
                     <tagUsage gi="milestone" occurs="5">Punto in cui il manoscritto ripete la rubrica
@@ -1208,7 +1213,7 @@
             <variantEncoding method="parallel-segmentation" location="internal"/>
             <variantEncoding method="location-referenced" location="external"/>
             <!--L’apparato critico è codificato secondo segmentazione parallela. Le varianti
-                d’autore (fasi Tb0–Tb3) sono rappresentate mediante <code>app</code>, <code>lem</code>,
+                d’autore (fasi Tb0–T3) sono rappresentate mediante <code>app</code>, <code>lem</code>,
                 <code>rdg</code> in situ nel testo di lettura (interno). Le varianti sperimentali
                 generate dalla pipeline IA controllata (Fase 2) NON sono integrate nel flusso
                 testuale: risiedono in un apparato standoff <code>esterno</code>
@@ -1219,7 +1224,7 @@
 
             <!-- Ponte @ana -> vocabolario SKOS dereferenziabile (w3id) -->
             <listPrefixDef>
-                <prefixDef ident="cav" matchPattern="([a-z0-9-]+)"
+                <prefixDef ident="cav" matchPattern="([A-Za-z0-9_-]+)"
                     replacementPattern="https://w3id.org/castello-anima-vocab/$1">
                     <p>I token interpretativi usati in <att>ana</att> — e le bande d'impatto — sono
                             <gi>category</gi> locali della tassonomia (<ref
@@ -1298,8 +1303,7 @@
                             "notte oscura" e perdita apparente del "libero arbitrio".</catDesc>
                         <category xml:id="rischio-attenuatio">
                             <catDesc>Glosse esplicative aggiunte per smorzare formulazioni
-                                rischiose, spesso tramite “cioè”, “intendo dire”, “mi dichiaro”, con
-                                cui l’autrice riduce ambiguità dottrinali.</catDesc>
+                                rischiose, con cui l’autrice riduce ambiguità dottrinali.</catDesc>
                         </category>
                         <category xml:id="rischio-precisatio">
                             <catDesc>Limitazioni semantiche che delimitano concetti radicali (come
@@ -1956,7 +1960,7 @@
                     <org xml:id="AI_controllata">
                         <name>Pipeline IA controllata</name>
                         <trait>
-                            <note type="role">Generazione eventi contrafattuali sotto vincoli
+                            <note type="role">Generazione di eventi sperimentali sotto vincoli
                                 filologici </note>
                         </trait>
                     </org>
@@ -1981,9 +1985,12 @@
                                 alla predicazione e alla promozione della devozione mariana, in
                                 particolare attraverso lo <term>Scapolare</term> e la diffusione del
                                 culto della Madonna del Carmelo. </p>
-                            <p> Nel <date when="1562">1562</date>, <persName ref="#p-avila">Santa
-                                    Teresa d’Ávila</persName> e <persName ref="#p-john">San Giovanni
-                                    della Croce</persName> riformarono l’Ordine, dando vita ai
+                            <p> Nel <date when="1562">1562</date>
+                                <persName ref="#p-avila">Santa Teresa d’Ávila</persName> avviò la
+                                riforma dell’Ordine, alla quale si unì nel <date when="1568"
+                                    >1568</date>
+                                <persName ref="#p-john">San Giovanni della Croce</persName>. La
+                                riforma diede vita ai
                                     <orgName>Carmelitani Scalzi</orgName> (o "Teresi"), con un focus
                                 sulla vita contemplativa, la povertà e la clausura. La riformata
                                     <term>Regola del Carmelo</term> (1581) enfatizzava l’orazione
@@ -1997,8 +2004,7 @@
                                 diffusione della mistica <term>teresiana</term> e
                                     <term>giovannista</term> tra <date notBefore="1600"
                                     notAfter="1750">XVII e XVIII secolo</date>, grazie a conventi
-                                come quello di <placeName ref="#Palermo">Palermo</placeName> (Casa
-                                Professa) e <placeName ref="#Caltanissetta"
+                                come quello di <placeName ref="#Palermo">Palermo</placeName> e <placeName ref="#Caltanissetta"
                                     >Caltanissetta</placeName>, dove Teresa visse tra il 1691 e il
                                 1693. L’Ordine promosse anche la <term>direzione spirituale</term>
                                 per terziari e laici, un contesto in cui l’autrice esercitò la sua
@@ -2082,6 +2088,40 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change when="2026-12-29" who="#editor" ana="#fase-quality-assurance"> Decisioni
+                dell'editore sull'audit. Categoria rischio-attenuatio: tolti dalla definizione i tre
+                esempi (cioè, intendo dire, mi dichiaro), due dei quali la scala F assegna ad altre
+                operazioni; definizione allineata in tassonomia, classDecl, vocabolario SKOS, dizionario
+                dati e strumenti, categoria e usi di @ana invariati. taxonomy-odd.odd: edizione 1.0,
+                stabile, con l'impronta aggiornata. tassonomia-gh.xml: data dell'edizione 1.0 (27 dicembre
+                2026) accanto alla prima pubblicazione; la tassonomia serve a istruire e controllare i
+                modelli di IA. teiHeader: Piotrowski, Natural language processing for historical texts,
+                riportato all'edizione del 2012 (xml:id piotrowski-2012); nota sul Carmelo corretta per
+                Palermo e per la riforma del 1562 e del 1568. AI-USE.md: si conservano i modelli di prompt,
+                le istanze sul singolo luogo no. README.md: nodi sensibili come in
+                base-dati_campionamento.md, par. 2.1. Guida di codifica: cert di seg e fs può divergere
+                quando l'incertezza riguarda le bande; i tre casi sono elencati. Testo e annotazione invariati.
+            </change>
+            <change when="2026-12-29" who="#editor" ana="#fase-quality-assurance"> Audit di coerenza
+                di tassonomia, intestazione, indice d'impatto, protocollo IA e documenti.
+                teiHeader: incipit ed explicit del Libro III conformi al teiText (domandavo a voi mio
+                Dio il vostro santo agiuto; né può vuoler che Dio non la vuole); prefixDef cav esteso a
+                maiuscole e trattino basso, presenti negli identificatori di stati mistici e bande; assi della
+                tassonomia elencati per intero in projectDesc, con il rinvio ai sette segmenti in eccezione
+                sulla corrispondenza fra rischio e operazione; dichiarato che @facs non è valorizzato e che
+                la posizione materiale è data da pb/@n; varianti sperimentali descritte come registrate
+                nell'apparato esterno. tassonomia-gh.xml: corretti la descrizione introduttiva e il nome
+                del file, categorie invariate. Strumento 1-assistente-ana.html: func obbligatorio e
+                multiplo, risk ed exposition obbligatori, come nella CI; definizioni intere, come nella
+                tassonomia, nell'assistente, nel visualizzatore d'esempio e in data-dictionary.md.
+                rubriche_bands_guard.py: errore se una colonna di D1-D3.tsv è ripetuta, con il test.
+                Documenti: Appendice A del protocollo IA ben formata; analisi di sensibilità completata con lo
+                scenario soglie +0.03 e con il nono segmento di frontiera; compiti dello script e degli
+                strumenti visuali distinti nel protocollo dell'indice; argument descritto come sommario di
+                Libro; dichiarata la numerazione dei seg di I.4 e I.5;
+                censimento delle aggiunte per +TEXTsub riallineato al testo (30 voci). Testo e annotazione
+                invariati.
+            </change>
             <change when="2026-12-29" who="#editor" ana="#fase-quality-assurance"> Audit di coerenza
                 fra ODD, RNG e Schematron. taxonomy-odd.odd: datatype di xml:id richiamato con
                 dataRef/@name, messaggio di func-branch-consistency allineato a taxonomy-sch.sch,

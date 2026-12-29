@@ -7,6 +7,6 @@
 # Finche' le impronte non coincidono con i tre file attuali, la guardia (e la CI) falliscono.
 #
 # Formato: righe `sha256sum` (impronta + due spazi + nome file relativo a questa cartella).
-e64f46aa0a4d165235262554996c0e924478d8c562b4147c708484d21f8281e8  taxonomy-odd.odd
+58dc01025d81fbb0523666aaf895fbfb6c1a4d55cb90b251db3524c1ac994a7a  taxonomy-odd.odd
 eb1e6900a732c327f9db0badec5e84afd93e951d3b5157b335fb720cb0665fcc  taxonomy-rng.rng
 7f17ead49ccd1fcb630b5378047f70ccb4424ea2efcb9fae0c3e6539f8dafc84  taxonomy-sch.sch

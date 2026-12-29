@@ -84,7 +84,7 @@ Il setup degli **URI permanenti** del vocabolario: la base `https://w3id.org/cas
 
 ### `/docs`
 
-Raccoglie tutta la documentazione del progetto. Ogni README o documento prodotto per le singole sezioni (header, tassonomia, schema) confluisce anche qui, come punto di accesso unico alla documentazione completa.
+Raccoglie la documentazione metodologica ed editoriale del progetto. I README e le guide delle singole sezioni (intestazione, tassonomia, schemi) stanno nelle rispettive cartelle; [`docs/README.md`](docs/README.md) li indica tutti e fa da punto di accesso.
 
 ### `/tools`
 
@@ -99,7 +99,7 @@ L'**apparato esterno** degli esiti sperimentali della pipeline IA (Fase 2): un `
 
 ### `/logs`
 
-Il **registro tracciabile** della pipeline IA e le **misure** del pilota. `runs.tsv` — una riga per run (modello, seed, hash di prompt/output, reviewer, esito) — rende ogni esperimento **rigenerabile** (le operazioni sottrattive) o **tracciabile** (il +CIT); accanto stanno i file derivati delle misure: `delta-I.tsv` (indice d'impatto, ΔI), `D1-D3.tsv` (chiarezza **D1** / stabilità dottrinale **D3**), `D2-pilot.tsv` (coesione strutturale, rigenerabile con `tools/delta_cohesion.py`) e `T10-aggregato.tsv` (join finale, fonte dei grafici del §4).
+Il **registro tracciabile** della pipeline IA e le **misure** del pilota. `runs.tsv` — una riga per run (modello, seed, hash di prompt/output, reviewer, esito) — rende ogni esperimento **tracciabile**; le operazioni sottrattive sono anche **deterministiche**, e `tools/verify_output_hash.py` ricalcola dai file 14 impronte su 16; accanto stanno i file derivati delle misure: `delta-I.tsv` (indice d'impatto, ΔI), `D1-D3.tsv` (chiarezza **D1** / stabilità dottrinale **D3**), `D2-pilot.tsv` (coesione strutturale, rigenerabile con `tools/delta_cohesion.py`) e `T10-aggregato.tsv` (join finale, fonte dei grafici del §4).
 ➡️ [Leggi il README di `logs/`](https://github.com/luciano-longo77/castello-anima-TEI-IA/blob/main/logs/README.md).
 
 ### `/.github/workflows`
@@ -107,7 +107,7 @@ Il **registro tracciabile** della pipeline IA e le **misure** del pilota. `runs.
 Sei workflow di GitHub Actions, attivi sui push e sulle pull request verso `main` che toccano i file di loro competenza (e avviabili a mano):
 
 - **Validate Text** — sul teiText: buona formazione, risoluzione `xi:include`, RelaxNG (TEI All, versione fissata), guardia **NFC**, guardia **E2** (ogni token `@ana` risolve a una categoria della tassonomia; sugli `<span>` anche al vocabolario locale di figure e aree), **co-occorrenza** degli assi, **cit/glossa**, **citazioni**, **commenti**, **interventi editoriali**, **regole-fissate** (retrace/naming/`@ana`-su-seg/sobrietà), **whitespace** (anti-corruzione: whitespace intra-parola in `subst`/`choice`), **note/@type**, **valori d'attributo**, **fig/area**, **coerenza ODD/guida/guardie**, **sincronia ODD↔RNG**, **bande D1/D3**, RelaxNG derivata dall'**ODD del modello** e **Schematron dell'indice d'impatto** (`impactindex.sch`).
-- **Validate Taxonomy** — sulla tassonomia: buona formazione, `xml:id` univoci, RelaxNG + Schematron dedicati, validazione degli esempi, e guardia **E1** (le tassonomie interpretative in `tassonomia-gh.xml` coincidono con la copia nel `classDecl` della testata).
+- **Validate Taxonomy** — sulla tassonomia: buona formazione, `xml:id` univoci, RelaxNG + Schematron dedicati, validazione degli esempi, e guardia **E1** (le tassonomie interpretative in `tassonomia-gh.xml` coincidono con la copia nel `classDecl` dell'intestazione).
 - **Validate Variants** — sull'apparato **esterno** degli esiti sperimentali IA (`variants/*.xml`): buona formazione, guardia **NFC**, RelaxNG (TEI All) e guardia **cross-file** (ogni variante aggancia un `seg` del testo e la sua riga di `logs/runs.tsv`). Tiene valido l'apparato sperimentale senza toccare il teiText (che ha la sua *Validate Text*).
 - **Vocab SKOS** — sul vocabolario: rigenera il `.ttl` dalla tassonomia e verifica **sync** (il file committato è byte-identico alla rigenerazione) e **round-trip** (ogni token `@ana` e ogni banda del teiText risolve a un `skos:Concept`).
 - **Genera data-dictionary** — esegue `tools/gen_data_dictionary.py` e fallisce se `docs/data-dictionary.md` versionato non corrisponde alla rigenerazione (sola lettura: il file si rigenera in locale e si committa nella pull request).
@@ -183,7 +183,7 @@ Il dataset è un **campione ragionato**: non trascrive l'intera opera, ma i capi
 
 I capitoli sono selezionati perché presentano:
 
-- nodi dottrinali sensibili (contemplazione, unione, sicurezza spirituale, discernimento),
+- nodi dottrinali sensibili (unione trasformante, sicurezza dell'anima, obbedienza, discernimento delle mozioni interiori),
 - elevata densità di citazioni o rimandi,
 - estensione comparabile fra i libri (comparabilità strutturale).
 

@@ -35,7 +35,7 @@ Il criterio di selezione è dichiarato nel `<samplingDecl>` dell'header e docume
 
 ## 2. Architettura del testo
 
-- **Gerarchia**: `<div type="book">` › `<div type="chapter">`; le rubriche sono `<head>`, il cappello di capitolo è `<argument>` (solo a livello di libro).
+- **Gerarchia**: `<div type="book">` › `<div type="chapter">`; le rubriche sono `<head>`, il sommario che apre un Libro è `<argument>` (Libri II e III, mai nei capitoli).
 - **Unità di annotazione**: **`<seg>`** (sub-paragrafo) — l'unica che porta l'`@ana` interpretativo. Il paragrafo è `<p n="…">`.
 - **Materialità**: `<pb n="158r"/>` (foliazione reale), `<fw>` (segnature/richiami), `<lb break="no"/>` (solo parola spezzata).
 - **Cifre del campione**: **944** `<seg>` · **833** `<p>` · **267** `<pb>` · **1788** `<term>` · **2205** `<rs>` · **37** `<cit>`/`<bibl>`.

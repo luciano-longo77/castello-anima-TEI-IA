@@ -50,10 +50,10 @@ Per **ogni** blocco: **① incolla il PROMPT → ② l'AI produce l'OUTPUT → �
 **Clausola comune a tutti i task** (formato operativo di «se non sai, chiedi» del §1): se manca un allegato, un id, una regola o un'evidenza sufficiente — token `@ana` sconosciuto, fonte non in anagrafe, testo illeggibile, due segmentazioni ugualmente plausibili, input incompleto — **non completare il task**: restituisci soltanto `BLOCCATO: <motivo> — serve <file/regola/decisione>` (nel linguaggio del prompt, per uniformità dei log).
 
 ### Task A — Segmentare un capitolo
-**PROMPT** (sostituisci `{N}`):
+**PROMPT** (sostituisci `{N}` e `{L}`):
 ```
-Segmenta il capitolo {N} del Libro III in <seg>, seguendo teiText-guida-codifica.md.
-- gerarchia: div[@type="chapter" n="{N}"] > (head, argument?) > p[@n] > seg
+Segmenta il capitolo {N} del Libro {L} in <seg>, seguendo teiText-guida-codifica.md.
+- gerarchia: div[@type="chapter" n="{N}"] > (head+, p[@n]+), con i seg dentro i p (argument solo in apertura di Libro)
 - un <seg> = un'unità di senso annotabile; rispetta i confini di paragrafo del testo
 - xml:id di ogni seg = seg-b{L}-c{N}p{P}-{label}  (b{L} = numero del libro: b1/b2/b3; label: parola-chiave italiana minuscola)
 - materialità dov'è: <pb n="…r/v"/>, <fw>, <lb break="no"/> solo su parola spezzata
@@ -124,7 +124,7 @@ Genera una variante **sperimentale** di un locus per misurarne l'effetto (ΔI, c
 
 | operazione | codice | famiglia | determinismo |
 | :--- | :--- | :--- | :--- |
-| rimozione di una citazione | **-CIT** | **sottrattiva** | deterministica: rimuove la citazione di legittimazione e la sua formula attributiva, **già presenti** nel testo (es. `seg-b2-c8p9-luce-tenebre`); nessuna generazione, nessun rischio di lezione inventata. Le guardie e le glosse aggiunte si tolgono con **+TEXTsub** |
+| rimozione di una citazione | **-CIT** | **sottrattiva** | deterministica: rimuove la citazione di legittimazione e la sua formula attributiva, **già presenti** nel testo (es. `seg-b2-c8p9-luce-tenebre`); nessuna generazione, nessun rischio di lezione inventata. In `seg-b3-c34p13-tentatione-agostino` la formula attributiva è rimasta (eccezione dichiarata in `variants/README.md`). Le guardie e le glosse aggiunte si tolgono con **+TEXTsub** |
 | ripristino pre-revisione | **+TEXTsub** | **sottrattiva** | deterministica, due sottotipi: *ripristino-cassatura* (ripristina una lezione **già presente** nel `<rdg wit="#txt-b0">`, cassata d'autrice) · *rimozione-aggiunta* (toglie una guardia tardiva a margine/interlinea, `#ink_3-dark` d'autrice o `#ink_4-external` di mano esterna) |
 | integrazione citazione | **+CIT** | **additiva** | **generativa** (l'unica operazione che produce testo): esplicita una citazione *allusa e attestata* (max 35 parole) → il motore adottato **non espone un parametro `seed`**, quindi il seed registrato è **nominale** e l'esito non è riproducibile: ne garantiscono la tracciabilità **modello+versione, prompt e `output_hash`** (generazione a `temperature 0.2`, `top_p 0.95`); la fonte deve esistere in `anagrafe-citazioni.md` — se non è attestata, il +CIT è **non-eseguibile** (niente riferimenti inventati) |
 
@@ -288,7 +288,7 @@ Questo protocollo attua la dichiarazione d'uso dell'IA del repository — [**AI-
     </sch:rule>
     <sch:rule context="tei:seg[@xml:id]">
       <sch:assert test="matches(@xml:id,'^seg-b\d+-(c\d+p\d+[a-z]?|pro-p\d+|tit)-')"
-        >R2: xml:id del seg fuori convenzione (seg-b<L>-cNpP-label | seg-b<L>-pro-pP-* | seg-b<L>-tit-*).</sch:assert>
+        >R2: xml:id del seg fuori convenzione (seg-b&lt;L&gt;-cNpP-label | seg-b&lt;L&gt;-pro-pP-* | seg-b&lt;L&gt;-tit-*).</sch:assert>
     </sch:rule>
     <sch:rule context="tei:cit[@ana] | tei:rs[@ana] | tei:term[@ana] | tei:quote[@ana]">
       <sch:assert test="false()">R3: @ana solo sul seg (mai su cit/rs/term/quote).</sch:assert>
@@ -438,10 +438,10 @@ For **every** block: **① paste the PROMPT → ② the AI yields the OUTPUT →
 **Clause common to all tasks** (the operational form of §1's "if unsure, ask"): if an attachment, id, rule or sufficient evidence is missing — unknown `@ana` token, source not in the anagrafe, illegible text, two equally plausible segmentations, incomplete input — **do not complete the task**: return only `BLOCKED: <reason> — needs <file/rule/decision>` (in the prompt's language, for log uniformity).
 
 ### Task A — Segment a chapter
-**PROMPT** (replace `{N}`):
+**PROMPT** (replace `{N}` and `{L}`):
 ```
-Segment chapter {N} of Book III into <seg>, following teiText-guida-codifica.md.
-- hierarchy: div[@type="chapter" n="{N}"] > (head, argument?) > p[@n] > seg
+Segment chapter {N} of Book {L} into <seg>, following teiText-guida-codifica.md.
+- hierarchy: div[@type="chapter" n="{N}"] > (head+, p[@n]+), with seg inside p (argument only at the opening of a Book)
 - one <seg> = one annotatable sense-unit; respect the text's paragraph boundaries
 - each seg xml:id = seg-b{L}-c{N}p{P}-{label}  (b{L} = book number: b1/b2/b3; label: lowercase Italian keyword)
 - materiality where it is: <pb n="…r/v"/>, <fw>, <lb break="no"/> only on a split word
@@ -507,12 +507,12 @@ Output: the XML fragment + the row to add to the anagrafe (ref + folios).
 ```
 **VERIFY**: `citazioni_guard.py` + `cit_glossa_guard.py`.
 
-### Task F — AI counterfactual variants (Phase 2)
-Generate a **counterfactual** variant of a locus to measure its effect (ΔI, cohesion, clarity, stability). Three operations, in **two families** with different determinism rules:
+### Task F — AI experimental variants (Phase 2)
+Generate an **experimental** variant of a locus to measure its effect (ΔI, cohesion, clarity, stability). Three operations, in **two families** with different determinism rules:
 
 | operation | code | family | determinism |
 | :--- | :--- | :--- | :--- |
-| citation removal | **-CIT** | **subtractive** | deterministic: removes the legitimising citation and its attributive formula, **already present** in the text (e.g. `seg-b2-c8p9-luce-tenebre`); no generation, no risk of an invented reading. Guards and added glosses are removed with **+TEXTsub** |
+| citation removal | **-CIT** | **subtractive** | deterministic: removes the legitimising citation and its attributive formula, **already present** in the text (e.g. `seg-b2-c8p9-luce-tenebre`); no generation, no risk of an invented reading. In `seg-b3-c34p13-tentatione-agostino` the attributive formula was kept (exception declared in `variants/README.md`). Guards and added glosses are removed with **+TEXTsub** |
 | pre-revision restoration | **+TEXTsub** | **subtractive** | deterministic, two subtypes: *ripristino-cassatura* (restores a reading **already present** in `<rdg wit="#txt-b0">`, an authorial cancellation) · *rimozione-aggiunta* (removes a late marginal/interlinear guard, `#ink_3-dark` authorial or `#ink_4-external` external hand) |
 | citation integration | **+CIT** | **additive** | **generative** (the only text-producing operation): spells out a citation *alluded to and attested* (max 35 words) → the adopted engine **exposes no `seed` parameter**, so the recorded seed is **nominal** and the result is not reproducible: **model+version, prompt and `output_hash`** make it traceable (generation at `temperature 0.2`, `top_p 0.95`); the source must exist in `anagrafe-citazioni.md` — if it is not attested, the +CIT is **non-executable** (no invented references) |
 
@@ -676,7 +676,7 @@ This runbook implements the repository's AI-use disclosure — [**AI-USE.md**](h
     </sch:rule>
     <sch:rule context="tei:seg[@xml:id]">
       <sch:assert test="matches(@xml:id,'^seg-b\d+-(c\d+p\d+[a-z]?|pro-p\d+|tit)-')"
-        >R2: seg xml:id off-convention (seg-b<L>-cNpP-label | seg-b<L>-pro-pP-* | seg-b<L>-tit-*).</sch:assert>
+        >R2: seg xml:id off-convention (seg-b&lt;L&gt;-cNpP-label | seg-b&lt;L&gt;-pro-pP-* | seg-b&lt;L&gt;-tit-*).</sch:assert>
     </sch:rule>
     <sch:rule context="tei:cit[@ana] | tei:rs[@ana] | tei:term[@ana] | tei:quote[@ana]">
       <sch:assert test="false()">R3: @ana only on the seg (never on cit/rs/term/quote).</sch:assert>

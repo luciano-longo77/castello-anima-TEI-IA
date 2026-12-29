@@ -42,7 +42,7 @@ L'IA è stata usata come **strumento di supporto** per:
 
 ### Tracciabilità e riproducibilità
 - Il contributo dell'IA è **assistivo e supervisionato**: è dichiarato in questo documento ed è ricostruibile dalla **cronologia dei commit** del repository, di cui l'autore è l'unico autore.
-- L'autore **conserva tutti i *prompt*** e i flussi di *prompt-engineering* impiegati, organizzati come ***skill* riutilizzabili** degli strumenti di IA e sottoposti a **revisione mensile**.
+- L'autore **conserva i modelli di *prompt*** e i flussi di *prompt-engineering* impiegati, organizzati come ***skill* riutilizzabili** degli strumenti di IA e sottoposti a **revisione mensile**. Le istanze dei *prompt* sul singolo luogo del testo non sono conservate: il registro ne riporta solo il codice `prompt_hash` ([`logs/README.md`](logs/README.md)).
 - Per la **codifica TEI assistita da AI**, il metodo operativo — ruolo dell'AI, prompt, cardinalità, guardie e verifica — è fissato nel [**protocollo operativo per la codifica assistita da AI**](docs/protocollo-IA-codifica.md), versionato col repository e verificabile in CI: attua in modo concreto i principi di trasparenza e sorveglianza umana dichiarati qui.
 
 ### Allineamento ai principi di *Trustworthy AI*
@@ -67,7 +67,7 @@ Not all listed tools are used at every stage; the **"Scope of use"** section spe
 ### Scope of use
 AI was used as a **supporting tool** for:
 - **TEI encoding** — technical and repetitive tasks (XML/TEI validity checks, markup consistency, drafts of verification scripts) and **testing of automated transcription protocols**;
-- **Controlled counterfactual experiments** (Phase 2) — generation of *experimental variants* of individual loci (citation removal `-CIT`, restoration of the state prior to an authorial or external-hand revision (a cancellation or an addition) `+TEXTsub`, integration of an alluded citation `+CIT`) **solely to measure their effect** on clarity, cohesion and doctrinal stability. Every variant is **editor-validated** (the AI *proposes, does not decide*; no invented sources — the citation must exist in the authority list), **traced** (model, seed, hash, outcome in `logs/runs.tsv`) and **never enters the constituted text**: it stays in an *external* apparatus (`variants/`), separate from the edition. Method in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
+- **Controlled experiments** (Phase 2) — generation of *experimental variants* of individual loci (citation removal `-CIT`, restoration of the state prior to an authorial or external-hand revision (a cancellation or an addition) `+TEXTsub`, integration of an alluded citation `+CIT`) **solely to measure their effect** on clarity, cohesion and doctrinal stability. Every variant is **editor-validated** (the AI *proposes, does not decide*; no invented sources — the citation must exist in the authority list), **traced** (model, seed, hash, outcome in `logs/runs.tsv`) and **never enters the constituted text**: it stays in an *external* apparatus (`variants/`), separate from the edition. Method in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
 - **Bibliographic reconnaissance** — finding, mapping and preliminary summarising of the literature (Elicit, Litmaps), always with the author's **direct verification** of every source and citation.
 
 ### Human oversight and responsibility
@@ -88,7 +88,7 @@ AI was used as a **supporting tool** for:
 
 ### Traceability and reproducibility
 - The AI contribution is **assistive and supervised**: it is disclosed in this document and reconstructable from the repository's **commit history**, of which the author is the sole author.
-- The author **keeps all *prompts*** and the *prompt-engineering* workflows used, organised as **reusable *skills*** for the AI tools and subject to **monthly review**.
+- The author **keeps the *prompt* templates** and the *prompt-engineering* workflows used, organised as **reusable *skills*** for the AI tools and subject to **monthly review**. The prompts instantiated on individual loci are not kept: the log records only their `prompt_hash` code ([`logs/README.md`](logs/README.md)).
 - For **AI-assisted TEI encoding**, the operational method — the AI's role, prompts, cardinalities, guards and verification — is fixed in the [**AI-assisted encoding protocol**](docs/protocollo-IA-codifica.md), versioned with the repository and CI-verifiable: it concretely implements the transparency and human-oversight principles declared here.
 
 ### Alignment with *Trustworthy AI* principles

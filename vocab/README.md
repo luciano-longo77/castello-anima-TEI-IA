@@ -35,7 +35,7 @@ La CI (`Vocab SKOS`) impone due invarianti a ogni push: **(1) sync** — il `.tt
 - `category` → `skos:Concept`; annidamento → `skos:broader`; radice d'asse → `skos:topConceptOf`; `skos:inScheme` sempre.
 - `skos:notation` = **token esatto come nel dato**: `#<id>` per gli assi di `@ana` (`func` compreso, senza prefisso d'asse), valore nudo (`critica`/`alta`/`media`/`bassa`) per le bande, che nel teiText compaiono come `<symbol value="…"/>` nelle `<fs>`.
 - `skos:prefLabel@it` (id umanizzato) · `skos:definition@it` (dal `catDesc`).
-- **Copertura**: 60 concetti (8/10 assi «pieni»). `#fig-*` (figure retoriche) e `#area-*` (aree semantiche) sono **esclusi**: dichiarati *inline* nel teiText, non in tassonomia — rinviati a consolidamento futuro.
+- **Copertura**: 60 concetti (53 negli 8 assi di `@ana`, 7 nelle 2 bande). `#fig-*` (figure retoriche) e `#area-*` (aree semantiche) sono **esclusi**: dichiarati *inline* nel teiText, non in tassonomia — rinviati a consolidamento futuro.
 
 ## URI e persistenza
 

@@ -11,7 +11,7 @@
                 <author xml:id="p-longo">Luciano Longo</author>
             </titleStmt>
             <editionStmt>
-                <edition n="working">Versione di lavoro: modello ODD tassonomico; prima strutturazione del 30-03-2026; ultima revisione 29-12-2026.</edition>
+                <edition n="1.0">Edizione 1.0, stabile: modello ODD tassonomico; prima strutturazione del 30-03-2026; ultima revisione 29-12-2026.</edition>
             </editionStmt>
             <publicationStmt>
                 <publisher>Progetto TEI + IA controllata</publisher>
@@ -26,6 +26,7 @@
             </sourceDesc>
         </fileDesc>
         <revisionDesc>
+            <change when="2026-12-29" who="#p-longo">Edizione 1.0, stabile, come tassonomia-gh.xml. Regole e modelli di contenuto invariati.</change>
             <change when="2026-12-29" who="#p-longo">Datatype di @xml:id richiamato con dataRef/@name, così che la RNG porti il vincolo ID su <gi>taxonomy</gi> e <gi>category</gi>; prefisso dei pattern RNG (tei_) dichiarato in <gi>schemaSpec</gi>; messaggio di <code>func-branch-consistency</code> allineato al file Schematron; tolti gli esempi con impact-scale, categoria assente dalla tassonomia. RNG rigenerata con TEI P5 4.12.0: ora contiene anche <code>func-branch-consistency</code>, la quinta regola.</change>
             <change when="2026-07-18" who="#p-longo">Incorporate come <gi>constraintSpec</gi> Schematron le quattro regole di validazione: presenza di <gi>catDesc</gi>, non vacuità di <gi>catDesc</gi>, coerenza del prefisso di @xml:id con la tassonomia radice. Rimosso <gi>moduleRef</gi> "analysis" perché non utilizzato da alcun elemento dello <gi>schemaSpec</gi>. Regole spostate come figlie dirette di schemaSpec e racchiuse in sch:rule per evitare che extract-isosch.xsl le scarti silenziosamente.</change>
             <change when="2026-03-30" who="#p-longo">Prima strutturazione dell'ODD: ridefinizione di <gi>taxonomy</gi> e <gi>category</gi> con content model vincolato e @xml:id reso obbligatorio.</change>

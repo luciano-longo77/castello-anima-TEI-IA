@@ -21,7 +21,8 @@ Le righe **✅** sono già codificate nel pilota (`castello-anima-variants.xml`)
 | high | quietismo | margin | #ink_3-dark (#s-teresa) | `seg-b3-c10p6-precisazione-volonta` | cioè non ha sensi, e passioni tanto vive che impediscano il suo vuolere |
 | high | impeccabilita | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c6p8-innocenza-guardia` | però sappiasi che siemo in via, tememo, poiché siano a tempi le potemo |
 | high | quietismo | margin-left | #ink_2 (#s-teresa) | `seg-b3-c7p17-glossa-desiderio-temporaneo` | cioè per qualche tempo dura il desider niente |
-| medium | ambiguita | margin | #ink_3-dark (#s-teresa) | `seg-b3-c8p4-riequilibrio-vita` | sì bene lo crederabbe che crederabbe che che sempre vi remane qualche colore sofficiente n… |
+| high | dottrinale | supralinear | #ink_1 (#s-teresa) | `seg-b2-c7p33-certezza-salvatione` | intervallo di |
+| medium | ambiguita | inline | #ink_3-dark (#s-teresa) | `seg-b3-c8p4-riequilibrio-vita` | sì bene lo crederabbe che crederabbe che che sempre vi remane qualche colore sofficiente n… |
 | medium | dottrinale | supralinear | #ink_1 (#s-teresa) | `seg-b1-c5p23-conformita-volere` | da esser |
 | low | ambiguita | margin-right | #ink_1 (#s-teresa) | `seg-b3-c40p3-sonno-corpo` | S'intende però che il spirituali rsi corpo ed ere con l'hore grandissimi del corpo med no … |
 | low | ambiguita | margin-left | #ink_1 (#s-teresa) | `seg-b3-c5p9-non-desiderar-morte` | Ciò s'intende per non tempo dirà questo stato d'indiffirenza, che doppo verrà tempo bramer… |
@@ -39,7 +40,7 @@ Le righe **✅** sono già codificate nel pilota (`castello-anima-variants.xml`)
 | low | ambiguita | supralinear | #ink_3-dark (#s-teresa) | `seg-b3-c2p3-comparatione-teresa` | adacquar |
 | low | quietismo | supralinear | #ink_1 (#s-teresa) | `seg-b3-c3p3-raccoglimento` | silentio |
 
-**Totale aggiunte sostanziali censite: 29** (di cui 11 `high`, 1 `critical`).
+**Totale aggiunte sostanziali censite: 30** (di cui 12 `high`, 1 `critical`). Una sola, `seg-b3-c8p4-riequilibrio-vita`, sta nello specchio di scrittura (`@place="inline"`): è un'aggiunta tardiva `#ink_3-dark`, tenuta nel censimento fuori dal criterio di posizione.
 
 > Nota sulle **mani**: `#ink_2` = seconda fase autografa (strato tardivo non accertato);
 > `#ink_3-dark` = strato prudenziale tardivo T3 (d'autrice);

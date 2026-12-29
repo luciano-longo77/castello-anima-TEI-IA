@@ -76,7 +76,7 @@
     skos:broader <https://w3id.org/castello-anima-vocab/rischio> ;
     skos:notation "#rischio-attenuatio" ;
     skos:prefLabel "rischio attenuatio"@it ;
-    skos:definition "Glosse esplicative aggiunte per smorzare formulazioni rischiose, spesso tramite “cioè”, “intendo dire”, “mi dichiaro”, con cui l’autrice riduce ambiguità dottrinali."@it .
+    skos:definition "Glosse esplicative aggiunte per smorzare formulazioni rischiose, con cui l’autrice riduce ambiguità dottrinali."@it .
 
 <https://w3id.org/castello-anima-vocab/rischio-precisatio> a skos:Concept ;
     skos:inScheme <https://w3id.org/castello-anima-vocab/func> ;

@@ -18,7 +18,7 @@
                         Teresa di San Geronimo.</title>
                 </title>
                 <respStmt>
-                    <resp>Progettazione del modello tassonomico (taxonomy.xml)</resp>
+                    <resp>Progettazione del modello tassonomico (tassonomia-gh.xml)</resp>
                     <name xml:id="p-longo">Luciano Longo</name>
                 </respStmt>
             </titleStmt>
@@ -33,7 +33,8 @@
             <publicationStmt>
                 <publisher>Progetto TEI + IA controllata</publisher>
                 <idno type="filename">tassonomia-gh.xml</idno>
-                <date when="2026-03-30">30 marzo 2026</date>
+                <date when="2026-03-30">30 marzo 2026: prima pubblicazione</date>
+                <date when="2026-12-27">27 dicembre 2026: edizione 1.0</date>
                 <availability>
                     <licence target="https://creativecommons.org/licenses/by/4.0/"> CC‑BY 4.0 – Open Access </licence>
                 </availability>
@@ -149,8 +150,7 @@
 
                         <category xml:id="rischio-attenuatio">
                             <catDesc>Glosse esplicative aggiunte per smorzare formulazioni rischiose,
-                                spesso tramite “cioè”, “intendo dire”, “mi dichiaro”, con cui
-                                l’autrice riduce ambiguità dottrinali.</catDesc>
+                                con cui l’autrice riduce ambiguità dottrinali.</catDesc>
                         </category>
 
                         <category xml:id="rischio-precisatio">
@@ -445,13 +445,13 @@
     <text>
         <body>
             <p n="1">Il presente schema definisce una tassonomia per l’annotazione TEI controllata del
-                manoscritto "Castello dell’anima", utilizzata per l’addestramento e la supervisione
-                di modelli di IA applicati alla codifica del testo. Ogni categoria identifica un
+                manoscritto "Castello dell’anima", utilizzata per istruire e controllare
+                i modelli di IA applicati alla codifica del testo. Ogni categoria identifica un
                 nodo concettuale specifico relativo agli stati mistici, ai rischi dottrinali e alle
                 operazioni di riequilibrio testuale rilevate nel manoscritto di suor Teresa di San
                 Geronimo.</p>
             
-            <p n="2">Il modello è multiassiale: le otto tassonomie dichiarate in questo file (func,
+            <p n="2">Il modello è multiassiale: le otto tassonomie interpretative dichiarate in questo file (func,
                 impact, risk, mystic_state, operation, exposition, phase, relation) descrivono
                 dimensioni indipendenti dello stesso fenomeno testuale — rispettivamente contenuto
                 retorico (func), peso interpretativo calcolato (impact), pericolo dottrinale (risk),
@@ -460,14 +460,15 @@
                 con altri passaggi o fonti (relation). Ogni asse è concettualmente autonomo dagli
                 altri: nessuna categoria di una tassonomia duplica o presuppone necessariamente una
                 categoria di un’altra, salvo dove esplicitamente dichiarato nelle singole catDesc
-                (es. la relazione tra func:rischio-attenuatio e operation:attenuatio, o tra
+                (es. la relazione tra rischio-attenuatio e operation-attenuatio, o tra
                 phase-critical e le fasi posizionali).</p>
             
             <p n="3">Una stessa occorrenza testuale riceve normalmente più etichette contemporaneamente,
                 una per ciascun asse pertinente, combinate nello stesso attributo @ana. All’interno
-                di ciascuna tassonomia, salvo indicazione contraria nella catDesc della categoria
-                (come nel caso di phase-critical, dichiarato marcatore trasversale non esclusivo),
-                si assegna un solo valore per asse: l’annotatore sceglie la categoria più specifica
+                di ciascuna tassonomia si assegna un solo valore per asse, con tre eccezioni: func ammette
+                più valori quando il passo svolge più funzioni retoriche, relation è libera (nessuno,
+                uno o più valori) e phase-critical, marcatore trasversale, si affianca a una fase
+                posizionale. L’asse mystic_state è facoltativo. Negli altri casi l’annotatore sceglie la categoria più specifica
                 applicabile, non la combinazione di più categorie dello stesso asse sulla stessa
                 occorrenza. Il criterio guida per la scelta resta l’iperonimia: dove il fenomeno
                 osservato non trova una categoria esistente con sufficiente precisione, si preferisce
@@ -475,7 +476,7 @@
                 sottocategoria, per preservare la replicabilità dell’annotazione.</p>
             
             <p n="4">Un esempio di applicazione pratica di queste categorie a un’occorrenza reale del
-                manoscritto è disponibile in <ref target="esempio/taxonomy-text-model.xml">taxonomy/esempio.xml</ref>,
+                manoscritto è disponibile in <ref target="esempio/taxonomy-text-model.xml">esempio/taxonomy-text-model.xml</ref>,
                 dove le categorie qui definite sono applicate come valori dell’attributo @ana su
                 segmenti TEI completi, mostrando la combinazione multiassiale descritta sopra su
                 casi concreti del testo.</p>

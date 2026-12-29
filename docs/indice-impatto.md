@@ -198,7 +198,7 @@ I non si digita, si calcola. Confine netto fra ciò che resta umano e ciò che �
 **Il resto è automatico:** lettura di F dall'asse `operation`, `Fnorm = F/3`, conversione
 delle bande nei valori-ancora, calcolo di I, assegnazione della banda `impact-*`, checklist di
 validazione. (La *scrittura* della `<fs>` nel documento è affidata agli strumenti visuali —
-Calcolatore e Annotatore in `tools/` —; lo script calcola, verifica e rende auditabile.)
+Calcolatore e Assistente `@ana` in `tools/` —; lo script calcola, verifica e rende auditabile.)
 
 Due modalità:
 

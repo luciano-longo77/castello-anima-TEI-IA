@@ -8,7 +8,7 @@ vede solo i <seg> di contenuto, non gli esempi del teiHeader).
 Verifica:
   R1  <retrace> = ritracciatura, strato bruno T0->T1: hand="#ink_1" (mai #ink_3-dark);
       e mai annidato dentro <add> (il testo aggiunto non e' una ritracciatura).
-  R2  xml:id dei <seg>: seg-cNpP-label | seg-pro-pP-label | seg-tit-*.
+  R2  xml:id dei <seg>: seg-b<L>-cNpP-label | seg-b<L>-pro-pP-label | seg-b<L>-tit-*.
   R3  @ana interpretativo solo sul <seg> (in standOff sul <span>): mai su cit/rs/term/quote.
   R5  sobrieta: #phase-critical mai su #impact-low, e solo con operazione-guardia
       (precisatio/attenuatio/riequilibrio/declaratio) o rischio caldo
@@ -48,7 +48,7 @@ for rr in R.iter(T("retrace")):
 for s in R.iter(T("seg")):
     sid = s.get(XMLID)
     if sid and not SEG_ID.match(sid):
-        errors.append("R2 seg xml:id fuori convenzione (seg-cNpP-label / seg-pro-pP-* / seg-tit-*): %s" % sid)
+        errors.append("R2 seg xml:id fuori convenzione (seg-b<L>-cNpP-label / seg-b<L>-pro-pP-* / seg-b<L>-tit-*): %s" % sid)
 
 # R3 - @ana interpretativo solo sul seg (span in standOff), mai su cit/rs/term/quote
 for el in R.iter():

@@ -30,7 +30,7 @@ Le frecce piene vanno dal file di partenza a quello che se ne ricava. La freccia
 flowchart LR
   subgraph F["Fonti"]
     T["tei/text<br/>testo codificato"]
-    H["tei/header<br/>testata"]
+    H["tei/header<br/>intestazione"]
     X["tei/taxonomy<br/>tassonomia"]
   end
   subgraph C["Controlli"]
@@ -75,12 +75,12 @@ flowchart LR
 
 ## 3. Fonti e controlli
 
-La testata entra nel testo con `xi:include`; la guardia **E1** verifica che la `classDecl` della testata coincida con la tassonomia. Il testo è validato da *Validate Text*, la tassonomia da *Validate Taxonomy*. L'elenco delle guardie e il loro numero sono nel [README](../README.md#githubworkflows); la marcatura è descritta nella [guida alla codifica](teiText-guida-codifica.md).
+L'intestazione entra nel testo con `xi:include`; la guardia **E1** verifica che la `classDecl` dell'intestazione coincida con la tassonomia. Il testo è validato da *Validate Text*, la tassonomia da *Validate Taxonomy*. L'elenco delle guardie e il loro numero sono nel [README](../README.md#githubworkflows); la marcatura è descritta nella [guida alla codifica](teiText-guida-codifica.md).
 
 ```mermaid
 flowchart LR
   X["<b>Tassonomia</b><br/>tei/taxonomy/tassonomia-gh.xml"]
-  H["<b>Testata</b><br/>tei/header/castello-anima-teiHeader.xml"]
+  H["<b>Intestazione</b><br/>tei/header/castello-anima-teiHeader.xml"]
   T["<b>Testo</b><br/>tei/text/castello-anima-teiText.xml<br/>seg con @ana · apparato · strati standOff"]
   VX["<b>Validate Taxonomy</b><br/>RelaxNG · Schematron · guardia E1"]
   VT["<b>Validate Text</b><br/>RelaxNG TEI All e ODD<br/>Schematron · guardie Python"]

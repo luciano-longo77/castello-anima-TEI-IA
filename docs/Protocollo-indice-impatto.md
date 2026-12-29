@@ -31,13 +31,13 @@
 
 L'intera procedura si regge su una distinzione. La prima metà è **giudizio filologico**:
 assegni N e A, e leggi F. La seconda metà è **meccanica**: il calcolo, la discretizzazione, la
-codifica e la validazione non richiedono alcun giudizio e sono affidati a uno script
-(`impact_index.py`). Il confine tra le due metà è ciò che rende l'indice riproducibile: se un
+codifica e la validazione non richiedono alcun giudizio: `impact_index.py` calcola e valida, gli
+strumenti visuali di `tools/` (Assistente e Calcolatore) compongono la codifica. Il confine tra le due metà è ciò che rende l'indice riproducibile: se un
 numero che dovrebbe uscire dalla formula viene immesso manualmente, il confine è violato — è
 esattamente l'errore che affliggeva la versione precedente (137 valori su 182 non tornavano).
 
 > **Regola d'oro.** Tu scegli le **bande** di N e A e leggi F; lo script converte le bande nei
-> valori-ancora, calcola I, assegna la classe, scrive la codifica e la valida. **I non si
+> valori-ancora, calcola I, assegna la classe e valida la codifica. **I non si
 > digita: lo calcola lo script.**
 
 ## Passo 0 - Perimetro: a che cosa si applica

@@ -127,15 +127,16 @@ L'attributo `@ana` può contenere **valori multipli**, separati da spazi bianchi
 ana="#pedagogia
   #relation-mistica-attiva-meditazione
     #risk-dottrinale
-      #operation-delimitazione
-        #impact-high
-          #phase-mediana">
+      #operation-precisatio
+        #exposition-high
+          #phase-mediana
+            #impact-high">
 Testo annotato del manoscritto...
 </seg>
 ```
 
 ### 4.1 Regole sui prefissi
-**Regola generale**: per tutte le tassonomie, le categorie che portano il trattino (`-`) devono iniziare con il prefisso della tassonomia radice a cui appartengono.
+**Regola generale**: in tutte le tassonomie tranne `func`, l'identificatore di ogni categoria inizia con il prefisso della tassonomia radice a cui appartiene.
 
 **Esempio**:
 - Tassonomia `risk`
@@ -156,7 +157,7 @@ Le loro sottocategorie seguono la gerarchia naturale e il prefisso della categor
 - ✅ `ethos-umilta`, `ethos-esperienza`, `ethos-obbedienza`
 
 **Implementazione**:
-il vincolo è **enforced dal file `taxonomy-sch.sch`** mediante la regola Schematron `category-prefix-consistency`.
+il vincolo è **imposto dal file `taxonomy-sch.sch`** mediante la regola Schematron `category-prefix-consistency`; per i rami di `func` vale la regola `func-branch-consistency` (§8.2).
 
 ### 4.2 Marcatori trasversali: `phase-critical`
 La categoria `phase-critical` della tassonomia `phase` è un **marcatore trasversale**, non posizionale.
@@ -168,7 +169,7 @@ La categoria `phase-critical` della tassonomia `phase` è un **marcatore trasver
 - `#phase-mediana` (se il passaggio critico si trova in sezione centrale)
 - `#phase-conclusive` (se il passaggio critico si trova in conclusione)
 
-**Esempio corretto**:
+**Esempio corretto** (sono mostrati i soli token pertinenti; un segmento reale porta anche gli altri assi obbligatori, §8.3):
 
 ```xml
 <seg
@@ -251,7 +252,7 @@ formula è dichiarata **una sola volta** nell'`editorialDecl`, non ripetuta.
 Oltre a `impact-index`, il modello impiega altri tre strati `<standOff>` fratelli di `<text>`: `rhetorical-figures` (figure retoriche), `semantic-focus` (aree `#area-*`) e `semantic-chains` (catene tematiche e relazioni rischio↔operazione/intertesto, via `<link>`/`<linkGrp>`). Le catene semantiche coprono **tutti e tre i libri**: 199 `<linkGrp>` in totale (Libro I 40, Libro II 46, Libro III 113).
 
 ### 5.4 Robustezza
-Ricalcolo con pesi alternativi (analisi di sensibilità): la quota di segmenti che cambiano banda viene pubblicata come misura di robustezza.
+Ricalcolo con pesi alternativi (analisi di sensibilità): la quota di segmenti che cambiano banda è pubblicata come misura di robustezza in [`docs/sensitivity-indice-impatto.md`](../../docs/sensitivity-indice-impatto.md).
 
 ## 6. Vincoli semantici cross-assiali
 Alcuni vincoli collegano categorie provenienti da assi diversi. Di seguito sono elencati i vincoli **cross-assiali** principali.
@@ -286,7 +287,7 @@ In sette segmenti di `castello-anima-teiText.xml` l'operazione non corrisponde a
 | `seg-b3-c16p36-indifferenza-lode` | `rischio-declaratio` | `operation-precisatio` |
 | `seg-b3-c16p38-cautela-scrittura` | `rischio-declaratio` | `operation-precisatio` |
 
-**Esempio corretto**:
+**Esempio corretto** (sono mostrati i soli token pertinenti):
 
 ```xml
 <seg
@@ -316,7 +317,7 @@ il vincolo è **formalmente dichiarato ma non ancora codificato in Schematron** 
 ## 7. Querying (XPath/XQuery – esempi)
 >**Nota:** le query presuppongono che il namespace TEI (`xmlns:tei="http://www.tei-c.org/ns/1.0"`) sia correttamente dichiarato nel processore XPath/XQuery e che `@ana` contenga **pointer** (fragment identifier con `#`).
 
-### Segmenti ad alto rischio con operazione attenuativa
+### Segmenti a rischio dottrinale non specificato con operazione attenuativa
 
 ```xpath
 //tei:seg[matches(@ana, '#risk-dottrinale') and matches(@ana, '#operation-attenuatio')]
@@ -337,7 +338,9 @@ il vincolo è **formalmente dichiarato ma non ancora codificato in Schematron** 
 ### Tutti i segmenti che violano il vincolo `rischio-*` ↔ `operation-*` (per validazione manuale; attese solo le eccezioni del §6.1)
 
 ```xpath
-//tei:seg[matches(@ana, '#rischio-attenuatio') and not(matches(@ana, '#operation-attenuatio'))]
+//tei:seg[(matches(@ana, '#rischio-attenuatio') and not(matches(@ana, '#operation-attenuatio')))
+  or (matches(@ana, '#rischio-precisatio') and not(matches(@ana, '#operation-precisatio')))
+  or (matches(@ana, '#rischio-declaratio') and not(matches(@ana, '#operation-declaratio')))]
 ```
 
 ## 8. Validazione e setup ambientale
@@ -370,6 +373,7 @@ Parte di questi vincoli è oggi **imposta automaticamente dalla CI**; resta manu
 **Automatizzati in CI (bloccanti):**
 
 - **Coerenza `@ana` → categorie** — ogni token `@ana` punta a una categoria di `tassonomia-gh.xml`: guardia **E2** (`e2_guard.py`, workflow *Validate Text*).
+- **Cardinalità degli assi** — ogni `<seg>` annotato porta un solo valore di `operation`, `risk`, `exposition` e `impact`, almeno uno di `func`, al più uno di `mystic_state`, una sola fase posizionale; `relation` è libera: **guardia di co-occorrenza** (`cooccurrence_guard.py`).
 - **Compatibilità `phase-critical`** (vedi §4.2) — `#phase-critical` sempre con una e una sola fase posizionale (`#phase-introduction`/`#phase-mediana`/`#phase-conclusive`): **guardia di co-occorrenza** (`cooccurrence_guard.py`).
 - **Coerenza dell'indice `impact-index`** (vedi §5.3) — vocabolario delle bande, valori-ancora, `I` = formula e classe `#impact-*` = banda di `I`: **Schematron `impactindex.sch`** (workflow *Validate Text*).
 
@@ -402,7 +406,7 @@ Se utilizzi questo sistema tassonomico o i file di validazione nella tua ricerca
 Ogni modifica al sistema tassonomico deve avvenire tramite **Pull Request** e includere:
 
 1. **Aggiornamento di `tei/taxonomy/tassonomia-gh.xml`**: aggiunta/modifica di categorie o descrizioni.
-2. **Rigenerazione dello schema** (se necessario): usare Roma (oXygen) per generare `taxonomy-rng.rng` e `taxonomy-sch.sch` a partire da `tei/taxonomy/schema/taxonomy-odd.odd`. Includere entrambi i file generati nella PR.
+2. **Rigenerazione dello schema** (se necessario): usare Roma (oXygen) per generare `taxonomy-rng.rng` e `taxonomy-sch.sch` a partire da `tei/taxonomy/schema/taxonomy-odd.odd`. Aggiornare poi le impronte in `tei/taxonomy/schema/taxonomy-odd.sha256`, che la CI confronta con i tre file, e includere nella PR l'ODD, i due file generati e le impronte.
 3. **Aggiornamento del presente documento (`Sistema Tassonomico.md`)** per riflettere i nuovi assi, categorie, o vincoli, inclusi eventuali aggiornamenti alla mappatura a tre assi interpretativi (§2) se una nuova tassonomia viene introdotta.
 
 ## 11. Materiali della cartella

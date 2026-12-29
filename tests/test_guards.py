@@ -148,6 +148,13 @@ def test_rubriche_riga_corta_nel_tsv(repo):
     fails_with(RUB, repo, "riga con 6 colonne")
 
 
+def test_rubriche_colonna_ripetuta_nel_tsv(repo):
+    s = (repo / TSV).read_text(encoding="utf-8").splitlines()
+    (repo / TSV).write_text("".join(f"{l}\t{'dD1' if i == 0 else '+9.00'}\n" for i, l in enumerate(s)),
+                            encoding="utf-8", newline="")
+    fails_with(RUB, repo, "colonne ripetute", "'dD1'")
+
+
 def test_rubriche_tsv_solo_intestazione(repo):
     lines = (repo / TSV).read_text(encoding="utf-8").splitlines(True)
     (repo / TSV).write_text(lines[0], encoding="utf-8", newline="")
