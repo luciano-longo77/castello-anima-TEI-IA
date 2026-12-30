@@ -9,13 +9,18 @@ Le righe **✅** sono già codificate nel pilota (`castello-anima-variants.xml`)
 
 | impatto | rischio | place | mano (resp) | locus | aggiunta |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| critical | quietismo | inline | #ink_3-dark (#s-teresa) | `seg-b2-c21p36-protesta` | Qui faccio una protesta, ed è che tutti questi stati che si scriveno tanto in questo seco… |
+| critical | impeccabilita | margin | #ink_2 (#s-teresa) | `seg-b2-c21p9-resta-il-male` | non però si può dire che venghino a morire, ma mortificate, essendo supeditate delle virt… |
+| critical | impeccabilita | margin | #ink_3-dark (#s-teresa) | `seg-b2-c21p10-quattro-passioni` ✅ | Mi dichiaro però che resta nell'anima passiva capacetà ad essere contrariata dalle passion… |
 | critical | impeccabilita | margin-left | #ink_2 (#s-teresa) | `seg-b3-c7p7-glossa-impeccabilita-consenso` | questo s'intende per quan |
 | high | impeccabilita | margin-left | #ink_3-dark (#s-teresa) | `seg-b3-c6p15-adamo-guardia` | pe padre mio se dato sapere che non tutti tempi dura questa quiete di passioni, anzi che v… |
 | high | dottrinale | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c24p16-glossa-humanita` ✅ | cioè non che la passione di G Christo Signor nostro sii impedimento, essendo ella scola, m… |
 | high | impeccabilita | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c6p2-trasformazione-fomite` | More alli mali habiti dell'inperfettione, ma questo non s'intende che non possono di nuovo… |
 | high | impeccabilita | margin-bottom | #ink_3-dark (#s-teresa) | `seg-b3-c6p4-fomite-peccato` ✅ | in questi tempi viene tanto supeditato di questa divina ne che quasi non s'ha l'anima inte… |
-| high | impeccabilita | margin | #ink_4-external (#esterno) | `seg-b2-c21p10-quattro-passioni` ✅ | Mi dichiarò però che resta nell'anima passiva capacetà ad essere contrariata dalle passion… |
 | high | impeccabilita | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c6p4-fomite-peccato` ✅ | ciò perché l'annichilazione che fece in Dio, ma non perché in lei non resti il fomito del … |
+| high | quietismo | margin-left | #ink_1 (#s-teresa) | `seg-b2-c2p1-definizione-acquisita` | cioè non sta l'intelletto in otio, ma sta amando tutto Dio, e senza specolatione di esso;… |
+| high | quietismo | margin-left | #ink_1 (#s-teresa) | `seg-b2-c3p14-restrizione-assorbimento` | intendo dire che perde queste affettioni a quanto prima intendeva non in tutti i tempi, m… |
+| high | quietismo | margin-right | #ink_1 (#s-teresa) | `seg-b2-c5p5-timor-di-dio` | non intendo circa il timor di Dio, ma che non si curano dei impedimenti che li potevano d… |
 | high | quietismo | margin-left | #ink_2 (#s-teresa) | `seg-b3-c7p17-glossa-fortezza-timore` | cioè per la fortezza che intende in sé di Dio, che quanto sta lacciuto suo deve temere |
 | high | quietismo | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c8p27-continua-oratione` | sì bene i sensi non donano in desordene, anzi son corretti del centro dell'oratione |
 | high | quietismo | inline | #ink_3-dark (#s-teresa) | `seg-b3-c10p6-precisazione-volonta` | cioè non ha sensi, e passioni tanto vive che impediscano il suo vuolere |
@@ -23,6 +28,7 @@ Le righe **✅** sono già codificate nel pilota (`castello-anima-variants.xml`)
 | high | quietismo | margin-left | #ink_2 (#s-teresa) | `seg-b3-c7p17-glossa-desiderio-temporaneo` | cioè per qualche tempo dura il desider niente |
 | high | dottrinale | supralinear | #ink_1 (#s-teresa) | `seg-b2-c7p33-certezza-salvatione` | intervallo di |
 | medium | ambiguita | inline | #ink_3-dark (#s-teresa) | `seg-b3-c8p4-riequilibrio-vita` | sì bene lo crederabbe che crederabbe che che sempre vi remane qualche colore sofficiente n… |
+| medium | ambiguita | margin-left | #ink_2 (#s-teresa) | `seg-b2-c3p8-proibir-lettura` | di legere libri, e discorrere con qualche faciltà di cose di spirito, si però Dio li darà… |
 | medium | dottrinale | supralinear | #ink_1 (#s-teresa) | `seg-b1-c5p23-conformita-volere` | da esser |
 | low | ambiguita | margin-right | #ink_1 (#s-teresa) | `seg-b3-c40p3-sonno-corpo` | S'intende però che il spirituali rsi corpo ed ere con l'hore grandissimi del corpo med no … |
 | low | ambiguita | margin-left | #ink_1 (#s-teresa) | `seg-b3-c5p9-non-desiderar-morte` | Ciò s'intende per non tempo dirà questo stato d'indiffirenza, che doppo verrà tempo bramer… |
@@ -33,15 +39,19 @@ Le righe **✅** sono già codificate nel pilota (`castello-anima-variants.xml`)
 | low | ambiguita | margin | #ink_1 (#s-teresa) | `seg-b1-c4p47-san-paolo-vocatione` | Domine, quid vis me facere? |
 | low | ambiguita | margin-left | #ink_1 (#s-teresa) | `seg-b1-c11p58-carita-cura` | li deve la carità |
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b3-c34p7-effetti-taciuti` | la gratia di Dio |
+| low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b2-c20p6-fatica-salti` | certa fatica |
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b1-c11p28-amor-proprio-cella` | più piccole |
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b3-c6p22-fiamma-estasi` | alle volte |
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b1-c6p5-obedienza-penitenza` | obedienza |
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b3-c34p6-mutatione-oscuro` | habituale |
+| low | ambiguita | margin-right | #ink_1 (#s-teresa) | `seg-b2-c7p39-guide-ignoranti` | devertita |
 | low | quietismo | supralinear | #ink_1 (#s-teresa) | `seg-b3-c3p3-raccoglimento` | silentio |
+| low | ambiguita | margin-right | #ink_1 (#s-teresa) | `seg-b2-c7p35-effetti-falsi` | medesimo |
 
-**Totale aggiunte sostanziali censite: 29** (di cui 12 `high`, 1 `critical`). Due, `seg-b3-c8p4-riequilibrio-vita` e `seg-b3-c10p6-precisazione-volonta`, stanno nello specchio di scrittura (`@place="inline"`): sono aggiunte tardive `#ink_3-dark`, tenute nel censimento fuori dal criterio di posizione.
+**Totale aggiunte sostanziali censite: 38** (di cui 14 `high`, 4 `critical`). Tre, `seg-b3-c8p4-riequilibrio-vita`, `seg-b3-c10p6-precisazione-volonta` e `seg-b2-c21p36-protesta`, stanno nello specchio di scrittura (`@place="inline"`): sono aggiunte tardive `#ink_3-dark`, tenute nel censimento fuori dal criterio di posizione.
 
 > Nota sulle **mani**: `#ink_2` = seconda fase autografa (strato tardivo non accertato);
-> `#ink_3-dark` = strato prudenziale tardivo T3 (d'autrice);
-> `#ink_4-external` / `resp=#esterno` = intervento di **mano esterna** (sorveglianza
-> non autoriale) — il +TEXTsub su questi loci misura l'effetto di una *correzione esterna*.
+> `#ink_3-dark` = strato prudenziale tardivo T3 (d'autrice).
+> Tutte le aggiunte censite sono d'autrice: nel testo dei capitoli codificati non c'è nessun
+> intervento di mano esterna (`#ink_4-external`); di altra grafia è soltanto la rubrica «Libro primero» di I.1. La guardia di `seg-b2-c21p10-quattro-passioni`, prima attribuita a mano
+> esterna, è autografa per riscontro dell'editore sul manoscritto (30/12/2026).

@@ -22,7 +22,7 @@ Per ogni scenario lo script ricalcola `I` da `N_band`, `A_band`, `F` (le bande s
 
 ## Risultati
 
-Baseline: **720 low · 93 medium · 115 high · 16 critical**.
+Baseline: **720 low · 93 medium · 113 high · 18 critical**.
 
 | perturbazione | seg che cambiano banda |
 |---|---|
@@ -30,12 +30,12 @@ Baseline: **720 low · 93 medium · 115 high · 16 critical**.
 | pesi 4:3:1 | 1 (0.1%) |
 | pesi 4:2:2 | 6 (0.6%) |
 | pesi 5:2:1 | 8 (0.8%) |
-| pesi 1:1:1 (equipeso) | 9 (1.0%) |
+| pesi 1:1:1 (equipeso) | 11 (1.2%) |
 | pesi 4:1:1 | 10 (1.1%) |
 | ancore ±0.05 | 1–8 (≤0.8%) |
 | soglie ±0.02 | 1–8 (≤0.8%) |
 | soglie +0.03 | 8 (0.8%) |
-| **ancore ±0.10** (perturbazione grande) | 105 (11.1%) |
+| **ancore ±0.10** (perturbazione grande) | 103–105 (≤11.1%) |
 | **soglie −0.03** (perturbazione grande) | 82 (8.7%) |
 
 **Massimo su tutti gli scenari: 11.1%.**
@@ -48,8 +48,8 @@ Le guardie forti restano ferme **in 13 scenari su 15**. Le toccano solo le due p
 
 | scenario | seg che cambiano banda | di cui high/critical | transizione |
 |---|---|---|---|
-| **pesi 1:1:1** (equipeso) | 9 | **3** | `critical → high` |
-| **ancore −0.10** | 105 | **97** | `high → medium` |
+| **pesi 1:1:1** (equipeso) | 11 | **5** | `critical → high` |
+| **ancore −0.10** | 103 | **95** | `high → medium` |
 | *(gli altri 13 scenari)* | 0–105 | **0** | — |
 
 In **nessuno** scenario un seg `high`/`critical` scende a `low`: le uniche transizioni possibili sono `critical→high` e `high→medium` (attenuazione di **una sola banda**).
@@ -57,7 +57,7 @@ In **nessuno** scenario un seg `high`/`critical` scende a `low`: le uniche trans
 ## Lettura
 
 1. **Robustezza alta.** Sotto perturbazioni *ragionevoli* (qualunque schema di pesi sensato; ancore ±0.05; soglie ±0.02) **≤1.1% dei seg cambia banda**. Le tarature non sono arbitrarie nei loro effetti: l'ordinamento è stabile.
-2. **Le guardie forti reggono, e non si spengono mai.** Nessun seg `high` o `critical` è **di frontiera** (nessuno entro 0.02 da una soglia), e sotto ogni perturbazione *ragionevole* (qualsiasi schema di pesi tranne l'equipeso totale; ancore ±0.05; soglie ±0.02) **nessuna guardia forte cambia banda**. Solo due perturbazioni *estreme* le toccano: l'equipeso `1:1:1`, che azzera il primato di `F` (**3 `critical` → `high`**, i seg `F=3 declaratio`), e il collasso di **tutte** le ancore di −0.10 (**97 `high` → `medium`**). Ma in nessuno scenario — nemmeno estremo — un seg `high`/`critical` scende a `low`: la sorveglianza dove conta, sotto un rimodellamento sostanziale, **si attenua al massimo di una banda, non si spegne**.
+2. **Le guardie forti reggono, e non si spengono mai.** Nessun seg `high` o `critical` è **di frontiera** (nessuno entro 0.02 da una soglia), e sotto ogni perturbazione *ragionevole* (qualsiasi schema di pesi tranne l'equipeso totale; ancore ±0.05; soglie ±0.02) **nessuna guardia forte cambia banda**. Solo due perturbazioni *estreme* le toccano: l'equipeso `1:1:1`, che azzera il primato di `F` (**5 `critical` → `high`**, i seg `F=3 declaratio`), e il collasso di **tutte** le ancore di −0.10 (**95 `high` → `medium`**). Ma in nessuno scenario — nemmeno estremo — un seg `high`/`critical` scende a `low`: la sorveglianza dove conta, sotto un rimodellamento sostanziale, **si attenua al massimo di una banda, non si spegne**.
 3. **La (lieve) sensibilità è al confine low↔medium.** Otto dei nove seg *di frontiera* sono seg *narrativi/di guardia lieve* attorno a `I≈0.50` — la distinzione meno consequente del modello; il nono (`seg-b3-c3p9-impeccabilita-affermata`, `I=0.652`) sta al confine medium↔high.
 4. **Perturbazioni grandi = grandi.** Uno shift di ±0.10 su *tutte* le ancore (10 punti) o −0.03 su *tutte* le soglie è un cambio di modello sostanziale; che perfino così solo ~1 seg su 9 cambi banda — e che le guardie forti al più scendano di una banda, mai a `low` — conferma la tenuta.
 

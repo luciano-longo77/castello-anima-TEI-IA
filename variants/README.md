@@ -25,7 +25,7 @@ Per ogni **locus × operazione** una variante generata sotto controllo:
 | operazione | codice | tipo | cosa fa |
 | :--- | :--- | :--- | :--- |
 | rimozione citazione | **-CIT** | sottrattiva | toglie dal segmento la citazione (`<cit>`) di legittimazione, con la sua formula attributiva |
-| ripristino pre-revisione | **+TEXTsub** | sottrattiva | riporta il testo allo stato **pre-revisione**, in due sottotipi: **`ripristino-cassatura`** (recupera una lezione cassata d'autrice, dal `<rdg wit="#txt-b0">`) e **`rimozione-aggiunta`** (toglie una glossa/guardia **aggiunta** a margine o interlinea — strato tardivo T3 `#ink_3-dark` d'autrice o mano esterna `#ink_4-external`), per misurare da cosa la guardia proteggeva |
+| ripristino pre-revisione | **+TEXTsub** | sottrattiva | riporta il testo allo stato **pre-revisione**, in due sottotipi: **`ripristino-cassatura`** (recupera una lezione cassata d'autrice, dal `<rdg wit="#txt-b0">`) e **`rimozione-aggiunta`** (toglie una glossa/guardia **aggiunta** a margine o interlinea — strato tardivo T3 `#ink_3-dark` d'autrice; la mano esterna `#ink_4-external` è prevista dal modello, ma nel testo dei capitoli codificati non c'è nessun intervento di mano esterna; di altra grafia è soltanto la rubrica «Libro primero» di I.1), per misurare da cosa la guardia proteggeva |
 | integrazione citazione | **+CIT** | additiva | restituisce una citazione *richiamata ma non esplicitata* (max 35 parole) |
 
 **Eccezione.** Nella prova -CIT di III.34 §14 (`seg-b3-c34p13-tentatione-agostino`) la rimozione ha tolto la sentenza attribuita ad Agostino e conservato la formula attributiva («dice il mio Padre Santo Agostino»).

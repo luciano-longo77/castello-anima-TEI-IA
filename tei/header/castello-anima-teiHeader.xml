@@ -384,7 +384,7 @@
                             <!-- mano originale #2 -->
                             <handNote xml:id="ink_2" scribe="s-teresa" script="cursive"
                                 medium="brown-ink" scope="minor" scribeRef="#s-teresa">
-                                <p n="1"> Nel terzo libro è attestata una seconda fase di
+                                <p n="1"> Nel terzo libro, e in cinque aggiunte del secondo, è attestata una seconda fase di
                                     intervento, ancora autografa, realizzata a inchiostro. Tali
                                     aggiunte (<ref target="#txt-1">T1</ref>, <ref target="#txt-2"
                                         >T2</ref>) consistono in glosse marginali, precisazioni
@@ -411,13 +411,17 @@
                             <!-- mano esterna (?) #4 -->
                             <handNote xml:id="ink_4-external" scribe="uncertain" script="cursive"
                                 medium="ink" scope="major" scribeRef="#esterno">
-                                <p n="1"> In alcune carte, soprattutto nel terzo libro, compaiono
-                                    note marginali o foglietti intercalati attribuibili a mano non
+                                <p n="1"> Nei fogli intercalati fra c. 258v e c. 259r, fuori dal
+                                    campione, compaiono interventi attribuibili a mano non
                                     riconducibile con certezza a Teresa (<ref target="#txt-4">
                                         interventi esterni</ref>). Tali annotazioni, seppure
                                     marginali, partecipano al processo di chiarificazione dottrinale
                                     e presentano un ductus più regolare e disteso, con differenze
-                                    sensibili rispetto alla scrittura autografa. </p>
+                                    sensibili rispetto alla scrittura autografa. Nel testo
+                                    dei capitoli codificati non c'è nessun intervento di mano
+                                    esterna; di altra grafia è soltanto la rubrica «Libro primero»
+                                    di I.1 (nota materiale; l'edizione la dà «con inch. e grafia
+                                    diversi»). </p>
                             </handNote>
 
                             <!-- mano autografa a matita #5 -->
@@ -768,7 +772,7 @@
                     <witness xml:id="txt-m" resp="#s-teresa">Tm, interventi autografi a
                         matita</witness>
                     <witness xml:id="txt-4" resp="#esterno">T4, interventi glossativi
-                        esterni</witness>
+                        esterni; nessun intervento nel testo dei capitoli codificati</witness>
                     <witness xml:id="txt-c" resp="#editor">Tc, Edizione critica.</witness>
                 </listWit>
             </sourceDesc>
@@ -1053,6 +1057,13 @@
                             <code>app</code>/<code>rdg</code> (§2); altrimenti sono documentati
                         nella Nota al testo. Restano marcate e certificate le sole integrazioni
                         congetturali (<code>supplied</code>). </p>
+                    <p n="2"> La fonte dell'apparato d'autrice del Libro II è la trascrizione
+                        diplomatica dell'editore (castelloI_II.doc), confrontata con l'apparato di
+                        pagina della trascrizione interpretativa. Dove le due divergono vale
+                        l'interpretativa; fanno eccezione i luoghi riscontrati dall'editore
+                        sull'autografo il 30/12/2026 (II.21 § 10, II.10 § 14, II.3 c. 69v, II.21 §
+                        25). Le regole sono in <ref
+                            target="../../docs/criteri-trascrizione.md">Nota al testo, §2.2</ref>. </p>
                 </correction>
 
                 <interpretation xml:id="imp-idx">
@@ -1909,7 +1920,7 @@
                         <persName type="uncertain" ref="#esterno">Mano esterna</persName>
                         <trait>
                             <note type="critical" ana="#ink_4-external">Annotatore non identificato;
-                                note marginali Libro III </note>
+                                nessun intervento nel testo dei capitoli codificati </note>
                         </trait>
                     </person>
 
@@ -2091,6 +2102,31 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change xml:id="rev-2026-12-30-apparato-l2" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> Apparato
+                d'autrice del Libro II codificato dalla diplomatica dell'editore (castelloI_II.doc) e
+                confrontato con l'apparato di pagina dell'interpretativa, nei capitoli II.1-5, II.7-10, II.20 e
+                II.21. Dove le due fonti divergono vale l'interpretativa, salvo i luoghi riscontrati
+                dall'editore sull'autografo il 30/12/2026: II.21 § 10, II.10 § 14, II.3 c. 69v, II.21 § 25.
+                Interventi, 144: 60 aggiunte, 46 cassature, 14 sostituzioni, 1 aggiunta poi cassata, 1
+                cassatura con aggiunta (122 app) e 22 parole ricalcate (retrace). L'aggiunta in margine di
+                II.21 § 10, prima data a mano esterna, è di Teresa (#ink_3-dark, cert="medium") e si legge
+                «Mi dichiaro»: nel testo dei capitoli codificati non c'è nessun intervento di mano
+                esterna; di altra grafia è soltanto la rubrica «Libro primero» di I.1. I fogli di altra mano,
+                intercalati fra c. 258v e c. 259r, sono fuori dal campione. In II.10 § 14
+                «cose» è cassato; in II.21 § 25 si legge «inferminità». Inchiostro detto solo «diverso»:
+                #ink_2 con cert="medium". Con cert="low" sono 25: le 22 parole ricalcate e 3 integrazioni
+                marginali che solo la diplomatica segnala. Fuori dall'apparato le correzioni di singole
+                lettere e le false partenze. La protesta di II.21 § 36, aggiunta in un secondo momento con
+                inchiostro più scuro, è #ink_3-dark e il suo seg porta la stessa mano. Il testo di lettura
+                cambia nei tre luoghi detti. II.21 § 9 e § 10, che contengono «mi dichiaro», passano da
+                precisatio a declaratio (F=3, I da 0.692 a 0.882, da impact-high a impact-critical), perché dove
+                dichiarazione e precisazione convivono si assegna la dichiarazione; negli altri seg bande, F, I
+                e @ana sono invariati. Classi ora: low 720, medium 93, high 113, critical 18; operazioni:
+                delimitazione 730, precisatio 160, riequilibrio 31, declaratio 18, attenuatio 5. I 95 seg interessati portano change
+                con il rinvio a questa voce. Regole e fonte dichiarate in docs/criteri-trascrizione.md §2.2.
+                Conteggi ora: app 306, del 179, add 166, subst 31, retrace 73, change 127; aggiornati nei
+                documenti. Censimento delle aggiunte: 38. docs/interventi-editoriali.md rigenerato.
+            </change>
             <change xml:id="rev-2026-12-30-apparato" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> Correzioni
                 testuali dei Libri I, II e III e apparato d'autrice dei Libri I e III, dall'audit di
                 collazione con le trascrizioni dell'editore. Testo, 16 interventi secondo l'interpretativa:

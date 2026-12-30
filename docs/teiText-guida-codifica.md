@@ -69,7 +69,7 @@ Il **latino citazionale** non si marca come lingua straniera ma come citazione: 
 
 ## 3. La genetica d'autrice (nell'apparato)
 
-Il *lavoro dell'autrice sul foglio* — le varianti **sostanziali**: ripensamenti, aggiunte, cassature, sostituzioni teologicamente o filologicamente rilevanti — si registra **dentro l'apparato** (`app`/`rdg`, §4), non inline nel testo di lettura. Gli elementi `<add>` (aggiunta, con `@hand`, di norma `@place` topografico e, in 27 casi su 89, `@type` = natura dell'atto), `<del>` (cassatura, con `@rend` = *come* è cassata) e `<subst>` (quando cassatura e aggiunta sono **un solo atto sostitutivo**; la guardia `interventi_guard.py` esige che `subst` contenga almeno un `add` e un `del`) compaiono quindi **entro l'`<app>`**: `<subst>` e, salvo due casi, `<del>` stanno nel `<rdg>`; l'`<add>` accolta nel testo costituito sta nel `<lem>`, con un `<rdg>` vuoto per lo stato anteriore, mentre l'`<add>` che fa parte di una correzione sta nel `<rdg>`.
+Il *lavoro dell'autrice sul foglio* — le varianti **sostanziali**: ripensamenti, aggiunte, cassature, sostituzioni teologicamente o filologicamente rilevanti — si registra **dentro l'apparato** (`app`/`rdg`, §4), non inline nel testo di lettura. Gli elementi `<add>` (aggiunta, con `@hand`, di norma `@place` topografico e, in 41 casi su 166, `@type` = natura dell'atto), `<del>` (cassatura, con `@rend` = *come* è cassata) e `<subst>` (quando cassatura e aggiunta sono **un solo atto sostitutivo**; la guardia `interventi_guard.py` esige che `subst` contenga almeno un `add` e un `del`) compaiono quindi **entro l'`<app>`**: `<subst>` e, salvo due casi, `<del>` stanno nel `<rdg>`; l'`<add>` accolta nel testo costituito sta nel `<lem>`, con un `<rdg>` vuoto per lo stato anteriore, mentre l'`<add>` che fa parte di una correzione sta nel `<rdg>`.
 
 ```xml
 <rdg wit="#txt-b0">
@@ -78,7 +78,7 @@ Il *lavoro dell'autrice sul foglio* — le varianti **sostanziali**: ripensament
 ```
 
 Le correzioni puramente **grafiche** — lettera-su-lettera, refusi di copia, regolarizzazioni — rientrano nella **normalizzazione silenziosa** (§2) e **non si marcano**. Restano invece inline, perché non sono varianti di lezione:
-- il **ripasso** del tratto (rinforzo, non variante) è `<retrace hand="#ink_1">`: la ritracciatura bruna T0→T1, in tutti i 51 casi del campione; lo strato prudenziale tardivo a inchiostro scuro (T3) è invece `<add hand="#ink_3-dark">`;
+- il **ripasso** del tratto (rinforzo, non variante) è `<retrace hand="#ink_1">`: la ritracciatura T0→T1, in tutti i 73 casi del campione (nel Libro II i 22 ripassi che la diplomatica dice «ricalcati con inchiostro più scuro» hanno `cert="low"`); lo strato prudenziale tardivo a inchiostro scuro (T3) è invece `<add hand="#ink_3-dark">`;
 - il ripristino d'autore è `<restore>`; il segno di richiamo o spostamento — che *non è testo* — è `<metamark>`.
 
 Due assi vanno tenuti **distinti** e **non confusi**:
@@ -119,7 +119,7 @@ L'annotazione interpretativa si àncora al testo tramite **`@ana` sul `seg`**, c
 
 Le **figure retoriche** si annotano nello **`<standOff>`** con `<span>`/`<spanGrp>`: il tratto di testo che realizza la figura si àncora per riferimento e si classifica con `@ana` su un vocabolario retorico locale (`#fig-metafora`, `#fig-similitudine`…), tenuto nel file del testo come `interpGrp`. Così l'annotazione retorica non spezza il flusso testuale e resta governata da un vocabolario, senza gravare sulla tassonomia normativa. Le relazioni esplicite fra loci (rischio↔operazione, intertesto) sono `<link>`/`<linkGrp>`; il referente generico è `<rs>`; il termine tecnico-mistico è `<term>`; la glossa autoriale è resa da `<add>` (vedi sotto).
 
-La glossa autoriale si codifica come **aggiunta materiale `<add>`** — con la collocazione grafica in `@place` (`margin`, `margin-left`, `margin-right`, `margin-bottom`, `bottom`, `inline`, `supralinear`, `infralinear`), la mano in `@hand` e la responsabilità in `@resp` — accolta nel `<lem>` di un `<app>` e collocata **dentro il `<seg>`** che glossa (restano fuori da ogni `<seg>` le due aggiunte in rubrica: «fa» in III.7, c. 173r, e «per quanto può stare in via» in III.39, c. 259r).. L'unica `<add>` fuori da `<app>` è l'aggiunta di mano esterna di `seg-b2-c21p10-quattro-passioni` (`@hand="#ink_4-external"`, `@resp="#esterno"`), figlia diretta del `<seg>`. La funzione prudenziale della glossa (asse `operation`) è dichiarata dall'`@ana` del `<seg>`. In quattro casi l'`<add>` è chiusa anche da una **`<note type="glossa">` vuota**, il cui `@ana` dichiara la funzione della sola glossa. Il contenimento nel segmento sostituisce il puntatore; `@corresp` resta riservato al solo legame `<fs>`-indice → `seg`.
+La glossa autoriale si codifica come **aggiunta materiale `<add>`** — con la collocazione grafica in `@place` (`margin`, `margin-left`, `margin-right`, `margin-bottom`, `bottom`, `inline`, `supralinear`, `infralinear`), la mano in `@hand` e la responsabilità in `@resp` — accolta nel `<lem>` di un `<app>` e collocata **dentro il `<seg>`** che glossa (restano fuori da ogni `<seg>` le due aggiunte in rubrica: «fa» in III.7, c. 173r, e «per quanto può stare in via» in III.39, c. 259r). Nessuna `<add>` sta fuori da un `<app>`. La funzione prudenziale della glossa (asse `operation`) è dichiarata dall'`@ana` del `<seg>`. In quattro casi l'`<add>` è chiusa anche da una **`<note type="glossa">` vuota**, il cui `@ana` dichiara la funzione della sola glossa. Il contenimento nel segmento sostituisce il puntatore; `@corresp` resta riservato al solo legame `<fs>`-indice → `seg`.
 
 L'**indice d'impatto** tiene distinta la *categoria discreta* dal *calcolo*. La categoria (`#impact-*`) sta in `@ana` sul `seg`; il fascio numerico sta in un `<fs>` (feature structure) in uno strato `<standOff type="impact-index">`, fratello di `<text>` nello stesso documento, collegato via `@corresp`. Si usa `fs`, **non `<val>`** (non ammesso in `seg`). La formula AHP — `I = (4·Fnorm + 2·N + 1·A)/7` con `F` dal rango dell'asse `operation` — è dichiarata **una volta** in `editorialDecl`; il valore `I` è prodotto dallo script, mai digitato a mano.
 
@@ -180,7 +180,7 @@ Questi attributi ammettono **solo** i valori elencati.
 
 > `supplied/@unit`, `app/@type`, `rdg/@type` e `rdg/@cause` sono **previsti dal modello e non ancora attestati** nel campione codificato: i loro valori restano ammessi per i capitoli da codificare.
 
-> Gli elementi `add`/`del`/`subst` compaiono **solo dentro `app`**, nel `lem` o nel `rdg` (§3–4), salvo l'`add` di mano esterna di `seg-b2-c21p10-quattro-passioni` (§5). Gli elementi diplomatici di normalizzazione (`choice`, `orig`/`reg`, `sic`/`corr`, `abbr`/`expan`) **non sono usati** nel modello interpretativo: la normalizzazione è silenziosa e dichiarata (§2).
+> Gli elementi `add`/`del`/`subst` compaiono **solo dentro `app`**, nel `lem` o nel `rdg` (§3–4). Gli elementi diplomatici di normalizzazione (`choice`, `orig`/`reg`, `sic`/`corr`, `abbr`/`expan`) **non sono usati** nel modello interpretativo: la normalizzazione è silenziosa e dichiarata (§2).
 
 ### Vocabolari aperti
 
@@ -236,9 +236,9 @@ Valori **chiusi**, letti dai file costruiti. Usare solo questi.
 | `#ink_2` | autografa, 2ª fase: aggiunte in inchiostro diverso dalla stesura, quando lo strato tardivo `#ink_3-dark` non è accertato. Per tutte le mani: un `<seg>` che coincide per intero con un'unica aggiunta porta in `@hand` la mano dell'aggiunta | brown-ink |
 | `#ink_3-dark` | autografa, aggiunte e glosse tardive | dark-ink |
 | `#pencil_1` | autografa, correzioni/meditazioni a matita | pencil |
-| `#ink_4-external` | mano **esterna** (mai a `lem`) | ink |
+| `#ink_4-external` | mano **esterna** (mai a `lem`); nel testo dei capitoli codificati non c'è nessun intervento di mano esterna; di altra grafia è soltanto la rubrica «Libro primero» di I.1 | ink |
 
-I primi casi di `#ink_2` sono tre glosse a margine di III.7, che l'apparato dell'edizione dà «con inch. diverso»: `seg-b3-c7p7-glossa-impeccabilita-consenso` (c. 173v), `seg-b3-c7p17-glossa-fortezza-timore` e `seg-b3-c7p17-glossa-desiderio-temporaneo` (c. 174v). L'`<add>` porta `cert="medium"`, perché l'attribuzione alla seconda fase non è certa.
+I casi di `#ink_2` sono otto. Tre sono glosse a margine di III.7, che l'apparato dell'edizione dà «con inch. diverso»: `seg-b3-c7p7-glossa-impeccabilita-consenso` (c. 173v), `seg-b3-c7p17-glossa-fortezza-timore` e `seg-b3-c7p17-glossa-desiderio-temporaneo` (c. 174v). L'`<add>` porta `cert="medium"`, perché l'attribuzione alla seconda fase non è certa. Gli altri cinque sono aggiunte del Libro II che la fonte dice di inchiostro «diverso»: `seg-b2-c3p1-castello-segni` (c. 69r), `seg-b2-c3p8-proibir-lettura` e `seg-b2-c3p9-cieca-sole` (c. 70v), `seg-b2-c8p4-difesa-camino` (c. 88v) e `seg-b2-c21p9-resta-il-male` (c. 145v).
 
 ## A2 · `@wit` — gli 8 testimoni/fasi (ordine per `@varSeq`)
 `#txt-b0` (1) · `#txt-b1` (2) · `#txt-1` (3) · `#txt-2` (4) · `#txt-3` (5) · `#txt-m` (6) · `#txt-4` (esterno) · `#txt-c` (edizione critica → solo a `lem`)

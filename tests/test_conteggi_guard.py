@@ -19,3 +19,9 @@ def test_segmento_discontinuo_conta_una_volta():
 
 def test_parte_f_sganciata_resta_contata():
     assert unita(prev="#g") == 3 and unita(nxt="#g") == 3
+
+
+def test_conta_i_valori_di_un_asse():
+    r = etree.fromstring('<p xmlns="http://www.tei-c.org/ns/1.0"><seg ana="#impact-low #operation-declaratio"/>'
+                         '<seg ana="#impact-low"/><span ana="#impact-high"/><seg/></p>')
+    assert cg.count_ana(r, "impact") == {"low": 2} and cg.count_ana(r, "operation") == {"declaratio": 1}

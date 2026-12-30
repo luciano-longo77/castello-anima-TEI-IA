@@ -50,7 +50,7 @@ Per capire *dov'è* e *com'è codificato* un passo, si usa la guida del testo ([
  │     ├── <langUsage> · <textClass>
  │     └── <particDesc>              ← <listPerson> / <listOrg>: agenti e riferimenti
  ├── <xenoData> ×2                  ← ★ protocollo IA (JSON) + puntatore METS
- └── <revisionDesc>                 ← ★ 126 <change>: il diario editoriale datato
+ └── <revisionDesc>                 ← ★ 127 <change>: il diario editoriale datato
 ```
 
 I tre nodi contrassegnati con ★ — `classDecl`, `xenoData`, `revisionDesc` — sono quelli che il `teiText` richiama continuamente: le categorie di `@ana`, il protocollo di simulazione IA e la cronologia delle fasi/operazioni.
@@ -109,7 +109,7 @@ INTERPRETATIVE (via @ana)        AUSILIARIE (nei symbol delle fs)   DI PROCESSO 
 | `#ink_1` | inchiostro bruno | T0/T1 | mano **principale autografa** di Teresa; grafia di base |
 | `#ink_2` | inchiostro bruno | T1, T2 | seconda fase autografa: glosse e interventi marginali |
 | `#ink_3-dark` | inchiostro scuro | T3 | intervento autografo **tardivo** (margini, righe bianche) |
-| `#ink_4-external` | inchiostro | T4 | **mano esterna** non identificata; note marginali/foglietti (Libro III) |
+| `#ink_4-external` | inchiostro | T4 | **mano esterna** non identificata; fogli intercalati fra c. 258v e c. 259r, fuori dal campione; nel testo dei capitoli codificati non c'è nessun intervento di mano esterna; di altra grafia è soltanto la rubrica «Libro primero» di I.1 |
 | `#pencil_1` | matita | Tm | strato autografo a matita: correzioni e brevi annotazioni |
 
 **Testimoni** (`listWit/witness`) — gli strati redazionali che l'apparato mette a confronto:
@@ -122,10 +122,10 @@ INTERPRETATIVE (via @ana)        AUSILIARIE (nei symbol delle fs)   DI PROCESSO 
 | `#txt-2` | T2 | interventi correttivi-glossativi |
 | `#txt-3` | T3 | interventi correttivi-glossativi successivi (medium diverso) |
 | `#txt-m` | Tm | interventi autografi a matita |
-| `#txt-4` | T4 | interventi glossativi esterni |
+| `#txt-4` | T4 | interventi glossativi esterni; nel testo dei capitoli codificati non c'è nessun intervento di mano esterna; di altra grafia è soltanto la rubrica «Libro primero» di I.1 |
 | `#txt-c` | Tc | **edizione critica** — il `<lem>` dell'apparato, l'*ultima volontà* |
 
-Non tutte le mani e tutti i testimoni compaiono nel campione codificato: il modello dichiara la stratigrafia **completa** del manoscritto, mentre il `teiText` usa (via `@hand` / `@wit`) il sottoinsieme effettivamente attestato nei loci trattati (tipicamente `#ink_1`, `#ink_2`, `#ink_3-dark`, `#ink_4-external`; `#txt-b0`, `#txt-c`).
+Non tutte le mani e tutti i testimoni compaiono nel campione codificato: il modello dichiara la stratigrafia **completa** del manoscritto, mentre il `teiText` usa (via `@hand` / `@wit`) il sottoinsieme effettivamente attestato nei loci trattati (tipicamente `#ink_1`, `#ink_2`, `#ink_3-dark`; `#txt-b0`, `#txt-c`).
 
 ## 6. Responsabilità e agenti
 
@@ -138,7 +138,7 @@ Nel `particDesc` sono dichiarati gli agenti (bersaglio di `@resp` nel testo/appa
 | `#editor` | person | Luciano Longo, responsabile dell'edizione critica |
 | `#QA` | person | Quality Assurance: controllo strutturale e tassonomico TEI |
 | `#s-teresa` | person | l'autrice autografa (interventi d'autrice) |
-| `#esterno` | person | mano esterna non identificata (note marginali, Libro III) |
+| `#esterno` | person | mano esterna non identificata; nel testo dei capitoli codificati non c'è nessun intervento di mano esterna; di altra grafia è soltanto la rubrica «Libro primero» di I.1 |
 | `#AI_controllata` | org | pipeline IA controllata: generazione eventi sperimentali sotto vincolo |
 
 **Riferimenti** — chi/che cosa il testo *evoca*: `#Anna-La-Longa` (identità civile dell'autrice), `#dio` (referente divino), `#p-avila`, `#p-john`, `#p-molinos`, `#CelestinoSanNicolo` (guide dottrinali/spirituali), e le istituzioni `#Carmelo`, `#Inquisizione`, `#BCP` (Biblioteca Comunale di Palermo, luogo di conservazione).
@@ -157,7 +157,7 @@ Il secondo `<xenoData type="mets">` contiene il puntatore METS (`mets.xml`). Il 
 
 ## 8. Il diario editoriale (revisionDesc)
 
-Il `revisionDesc` raccoglie **126 `<change>`** datati e attribuiti. Ogni voce ha:
+Il `revisionDesc` raccoglie **127 `<change>`** datati e attribuiti. Ogni voce ha:
 
 - `@when` — la data;
 - `@who` — l'agente (`#editor`, `#QA`, `#AI_controllata`);

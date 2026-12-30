@@ -58,6 +58,12 @@ EXPECTED = {
 # in main.yml (validate_taxonomy, validate_esempi, e1_guard); 6 file di workflow.
 EXPECTED_GUARDS = {"script": 16, "inline_main": 3, "totale": 19, "workflow": 6}
 
+# classi d'impatto e operazioni: token #impact-* e #operation-* dell'@ana, uno per unita'
+EXPECTED_ANA = {
+    "impact":    {"low": 720, "medium": 93, "high": 113, "critical": 18},
+    "operation": {"delimitazione": 730, "precisatio": 160, "riequilibrio": 31, "declaratio": 18, "attenuatio": 5},
+}
+
 # catene per libro (Libro I / II / III), desunte dal prefisso seg-b<L> dei membri
 EXPECTED_CHAINS_BY_BOOK = {"1": 40, "2": 46, "3": 113}
 
@@ -65,12 +71,12 @@ EXPECTED_CHAINS_BY_BOOK = {"1": 40, "2": 46, "3": 113}
 # <rdg>, <del>, standOff e commenti; rubriche <head> TENUTE). Conteggio LESSICALE,
 # criterio dichiarato (paper §3.1.3/§4.2): cioè = tutte le forme (incl. 4 senza
 # accento); s'intende = SOLA FORMULA s'intende/non s'intende (presente indic.);
-# mi dichiaro = performativa. Verificato sul teiText: 150 / 56 (9) / 3.
+# mi dichiaro = performativa. Verificato sul teiText: 150 / 56 (9) / 4.
 EXPECTED_SERIAL = {
     "cioe":             150,   # \bcio[èée]\b
     "s_intende":         56,   # \bs[''’]intende\b   (sola formula)
     "s_intende_negate":   9,   # \bnon\s+s['’]intende\b
-    "mi_dichiaro":        3,   # \bmi\s+dichiaro\b
+    "mi_dichiaro":        4,   # \bmi\s+dichiaro\b
 }
 
 
@@ -124,6 +130,12 @@ def count_serial(root):
     }
 
 
+def count_ana(root, asse):
+    """Occorrenze dei valori di un asse (#impact-*, #operation-*) nell'@ana dei <seg>."""
+    return Counter(t[len(asse) + 2:] for e in root.iter() if isinstance(e.tag, str) and ln(e) == "seg"
+                   for t in (e.get("ana") or "").split() if t.startswith(f"#{asse}-"))
+
+
 def main(argv):
     path = argv[1] if len(argv) > 1 else "tei/text/castello-anima-teiText.xml"
     try:
@@ -173,6 +185,11 @@ def main(argv):
         obs = observed[k]
         if obs != exp:
             errors.append(f"{k}: atteso {exp}, osservato {obs}")
+
+    for asse, exp in EXPECTED_ANA.items():
+        obs = dict(count_ana(root, asse))
+        if obs != exp:
+            errors.append(f"{asse}: atteso {exp}, osservato {obs}")
 
     # 1:1 unita' <-> fs (invariante forte del modello)
     if observed["unita"] != observed["fs"]:

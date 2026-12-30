@@ -87,6 +87,26 @@ resi con l'apparato in segmentazione parallela `app`/`lem`/`rdg` (il `lem` è l'
 Le cassature all'interno delle lezioni si trascrivono, nell'apparato, entro parentesi
 uncinate `< >`. **Nessun altro elemento diplomatico** è marcato inline nel testo di lettura.
 
+**Fonte dell'apparato del Libro II.** L'apparato d'autrice dei capitoli II.1-5, II.7-10, II.20 e
+II.21 è ricavato dalla trascrizione diplomatica dell'editore (`castelloI_II.doc`, Libri I e II) e
+confrontato con l'apparato di pagina della sua trascrizione interpretativa. Il testo di lettura
+resta quello dell'interpretativa. In questo libro valgono le regole seguenti:
+- dove la diplomatica e l'interpretativa divergono, vale l'interpretativa, che coincide con
+  l'edizione: se leggono l'intervento in modo diverso, si codifica la lettura dell'interpretativa; se
+  lo registra solo la diplomatica e l'interpretativa tace, l'intervento non entra in apparato;
+- fanno eccezione i luoghi che l'editore ha riscontrato sull'autografo il 30/12/2026: II.21 § 10
+  (c. 146r), II.10 § 14 (c. 110v), II.3 (c. 69v) e II.21 § 25 (c. 150v);
+- per decisione dell'editore restano in apparato anche le quattro integrazioni marginali che solo la
+  diplomatica segnala come tali: II.2 § 1 (c. 64r), II.3 § 8 (c. 70v), II.3 § 14 (c. 71v) e II.5 § 5
+  (c. 75r). Portano `cert="low"`, salvo II.3 § 8, che segue la regola dell'inchiostro «diverso»;
+- se le fonti concordano sull'intervento e solo la diplomatica ne precisa l'inchiostro più scuro,
+  `cert="medium"`;
+- inchiostro più scuro → `#ink_3-dark`; inchiostro detto soltanto «diverso» → `#ink_2` con
+  `cert="medium"`, come le glosse di III.7; inchiostro più chiaro → `#ink_1`, perché nessuna mano dichiarata gli corrisponde;
+- parola ricalcata con inchiostro più scuro, a testo invariato → `<retrace hand="#ink_1" cert="low">`;
+- restano fuori dall'apparato le correzioni di singole lettere, le false partenze, le virgole
+  cassate, le parole di richiamo a piè di pagina, i segni e le macchie.
+
 ### 2.3 Convenzioni di supporto
 - `/` (nel testo-fonte) = fine di ogni carta → in TEI `<pb n="…"/>`.
 - Numero di carta tra parentesi tonde `( )` → in TEI l'attributo `@n` su `<pb>`.
