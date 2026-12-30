@@ -962,7 +962,9 @@
                         I</term> (proemio più I.1, I.2, I.4, I.5, I.6, I.11) e il campione del
                         <term>Libro II</term> (II.1, II.2, II.3, II.4, II.5, II.7, II.8, II.9,
                     II.10, II.20, II.21, per <num value="11">11</num> capitoli), per un totale di
-                        <num value="944">944</num> segmenti. Le lacune di numerazione fra i capitoli
+                        <num value="944">944</num> segmenti. I capitoli del Libro II compresi nel
+                    campione sono dati per intero; di II.20 il campione comprende la seconda parte, che
+                    ha rubrica propria. Le lacune di numerazione fra i capitoli
                     per tutti e tre i libri non sono omissioni ma capitoli non compresi nel
                     campione. </p>
             </samplingDecl>
@@ -2088,6 +2090,23 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change xml:id="rev-2026-12-30-libro-II" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> Testo
+                del Libro II reintegrato dall'interpretativa dell'editore. teiText: ripristinate in 122
+                luoghi le parole mancanti di II.1, II.7, II.8, II.9, II.10, II.20 e II.21; tolti tre raccordi
+                non attestati (due in II.8, uno in II.10). Le rubriche di II.8, II.9 e II.10 sono rese con
+                head, e le parti che introducono con div di tipo section, come in II.7. Cambi di carta: 92v, 98v,
+                99r, 105r, 107r, 110v, 138r e 144v portati nel punto dato dalla trascrizione, aggiunti 87r e
+                137v. Codificate tre citazioni (Amor con amor si paga; O speranza del cielo; Ps 114,3), con
+                #relation-intertesto-teresiano su seg-b2-c9p8-gelosia e #relation-intertesto-biblico su
+                seg-b2-c20p3-artefice-fuoco; aggiunti quattro supplied per buchi in II.21; aggiornati la nota d'apertura di II.20 e tre commenti. I seg e le
+                rubriche interessati portano change con il rinvio a questa voce. Bande, F, I e gli altri
+                valori di @ana invariati: la codifica interpretativa dei tratti reintegrati e l'apparato d'autrice del
+                Libro II sono da completare. samplingDecl e docs/criteri-trascrizione.md, par. 2.3,
+                aggiornati; logs/README.md: l'impronta registrata per seg-b2-c8p9-luce-tenebre si riferisce al
+                testo precedente. Conteggi ora: cit 40 (33 latine, 7 volgari), pb 269, rs 2202, supplied 207,
+                cioè 150, s'intende 56 (9 negate), etichette @ana 6944, change 125; aggiornati nei documenti,
+                in Figura1 e in tools/conteggi_guard.py. docs/interventi-editoriali.md rigenerato.
+            </change>
             <change when="2026-12-29" who="#editor" ana="#fase-quality-assurance"> Decisioni
                 dell'editore sull'audit. Categoria rischio-attenuatio: tolti dalla definizione i tre
                 esempi (cioè, intendo dire, mi dichiaro), due dei quali la scala F assegna ad altre

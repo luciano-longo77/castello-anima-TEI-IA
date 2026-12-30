@@ -38,7 +38,7 @@ Il criterio di selezione è dichiarato nel `<samplingDecl>` dell'header e docume
 - **Gerarchia**: `<div type="book">` › `<div type="chapter">`; le rubriche sono `<head>`, il sommario che apre un Libro è `<argument>` (Libri II e III, mai nei capitoli).
 - **Unità di annotazione**: **`<seg>`** (sub-paragrafo) — l'unica che porta l'`@ana` interpretativo. Il paragrafo è `<p n="…">`.
 - **Materialità**: `<pb n="158r"/>` (foliazione reale), `<fw>` (segnature/richiami), `<lb break="no"/>` (solo parola spezzata).
-- **Cifre del campione**: **944** `<seg>` · **833** `<p>` · **267** `<pb>` · **1788** `<term>` · **2205** `<rs>` · **37** `<cit>`/`<bibl>`.
+- **Cifre del campione**: **944** `<seg>` · **833** `<p>` · **269** `<pb>` · **1788** `<term>` · **2202** `<rs>` · **40** `<cit>`/`<bibl>`.
 
 ## 3. I piani della codifica
 
@@ -49,9 +49,9 @@ Il testo è dato nella forma **interpretativa** costituita, a **normalizzazione 
 | **Normalizzazione grafica** | *(nessun elemento inline)* | applicata **silenziosamente** e dichiarata una volta per tutte; nel testo di lettura non compaiono `choice`/`orig`/`reg`, `sic`/`corr`, `abbr`/`expan` (**0 `choice`**) |
 | **Apparato sostanziale** | `<app>`/`<lem>`/`<rdg>` | **151 `app`**; `lem` = ultima volontà (`@wit="#txt-c"`), `rdg` = stato genetico (`@wit="#txt-b0"`). Le varianti d'autrice — aggiunte, cassature, sostituzioni — vivono **solo dentro l'apparato**: 98 `del` · 70 `add` (48 nel `lem`, 22 nel `rdg`) · 16 `subst` entro `app` (più 1 `add` marginale di mano esterna, `#ink_4-external`) |
 | **Ritracciature** | `<retrace>` | **51 `retrace` tutti `#ink_1`** (ritracciatura bruna T0→T1); lo strato scuro tardivo prudenziale è `<add hand="#ink_3-dark">` (T3) |
-| **Integrazioni editoriali** | `<gap>` `<unclear>` `<supplied>` | 67 `gap` · 6 `unclear` · **203 `supplied`** (`@reason` prevalente `hole`, poi `damage`/`stain`/`omitted`/`editorial`/`illegible`/`heading-omitted`; `@resp="#editor"`, `@cert`) — le parentesi quadre `[ ]` della Nota al testo |
+| **Integrazioni editoriali** | `<gap>` `<unclear>` `<supplied>` | 67 `gap` · 6 `unclear` · **207 `supplied`** (`@reason` prevalente `hole`, poi `damage`/`stain`/`omitted`/`editorial`/`illegible`/`heading-omitted`; `@resp="#editor"`, `@cert`) — le parentesi quadre `[ ]` della Nota al testo |
 | **Interpretativo** | `@ana` sul `<seg>` (8 assi) | governato dal `classDecl`; **1 valore per asse**, con eccezioni: `func` 1..n · `mystic_state` 0..1 · `relation` 0..n; `#phase-critical` è un modificatore della fase, non un asse. Cardinalità imposte da `cooccurrence_guard.py` |
-| **Intertesto** | `<cit>`/`<quote xml:lang="la">`/`<bibl>` | **37** citazioni (di cui **32** latine), registrate anche in [`docs/anagrafe-citazioni.md`](../../docs/anagrafe-citazioni.md) |
+| **Intertesto** | `<cit>`/`<quote xml:lang="la">`/`<bibl>` | **40** citazioni (di cui **33** latine), registrate anche in [`docs/anagrafe-citazioni.md`](../../docs/anagrafe-citazioni.md) |
 
 ## 4. I quattro strati `<standOff>`
 

@@ -18,7 +18,7 @@ Repertorio delle citazioni latine (bibliche, patristiche, scolastiche, liturgich
 |--:|---|---|---|
 | 1 | biblica | Ps 118,32 · Vias mandatorum tuorum cucurri | 78r |
 | 2 | biblica | Ps 88,2 · Misericordias Domini in aeternum | 91v (II.8), 203r (III.16) |
-| 3 | biblica | Ps 114,3 · Circumdederunt me dolores mortis | 137v, 213r |
+| 3 | biblica | Ps 114,3 · Circumdederunt me dolores mortis | 137v (II.20), 213r |
 | 4 | biblica | Ps 70,1 · In te Domine speravi, non confundar in aeternum | 220v (III.24), 221r |
 | 5 | biblica | Ps 30,2 · In te Domine speravi, non confundar in aeternum *(= versetto finale del Te Deum)* | 13r (I.5) |
 | 6 | biblica | Ps 68,2-3 · Salvum me fac Deus | 236r |
@@ -51,6 +51,6 @@ Repertorio delle citazioni latine (bibliche, patristiche, scolastiche, liturgich
 
 **Totali**: 26 bibliche + 3 patristiche + 1 scolastica + 2 liturgiche = **32 citazioni distinte**.
 
-> **Occorrenze vs fonti.** Questo repertorio conta le **fonti distinte** (**32**). Nel `teiText` le medesime fonti ricorrono in **37 occorrenze** di `<cit>` — alcune ripetute (p. es. *Mc 15,34* ×3, *Lc 23,34* ×2, *Lc 23,46* ×2, *Is 24,16* ×4). Le due cifre misurano cose diverse — *fonti* qui, *occorrenze* nel testo e nel paper — e **non vanno confuse**. Delle **37** occorrenze, **32 sono latine** (`xml:lang="la"`, in questo repertorio) e **5 volgari** (`xml:lang="it"`: *Gen 1,26*, *Giovanni della Croce* e tre sentenze mistiche in volgare), fuori da un'anagrafe *delle citazioni latine*.
+> **Occorrenze vs fonti.** Questo repertorio conta le **fonti distinte** (**32**). Nel `teiText` le medesime fonti ricorrono in **40 occorrenze** di `<cit>` — alcune ripetute (p. es. *Mc 15,34* ×3, *Lc 23,34* ×2, *Lc 23,46* ×2, *Is 24,16* ×4). Le due cifre misurano cose diverse — *fonti* qui, *occorrenze* nel testo e nel paper — e **non vanno confuse**. Delle **40** occorrenze, **33 sono latine** (`xml:lang="la"`, in questo repertorio) e **7 volgari** (`xml:lang="it"`: *Gen 1,26*, due riprese di *Giovanni della Croce* e quattro sentenze mistiche in volgare, tra cui *Amor con amor si paga* ×2), fuori da un'anagrafe *delle citazioni latine*.
 
 > **Nota su «In te Domine speravi…».** L'incipit è comune a Ps 30,2, a Ps 70,1 e al versetto finale del *Te Deum*. Nel testo costituito la ricorrenza di **c. 13r (I.5)** è ricondotta a **Ps 30,2 / Te Deum**, quella di **c. 220v (III.24)** a **Ps 70,1**.

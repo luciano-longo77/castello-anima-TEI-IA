@@ -52,11 +52,11 @@
   <header>
     <span class="fig-label">Figura 1</span>
     <h1>Grafo intertestuale — <em>Il Castello dell'anima</em></h1>
-    <p class="subtitle">Rete delle 199 catene semantiche &lt;linkGrp&gt; e dei 37 &lt;cit&gt; estratti dal TEI (ms. 2 Qq E 29, BCP) · dati rigenerati dal repo</p>
+    <p class="subtitle">Rete delle 199 catene semantiche &lt;linkGrp&gt; e dei 40 &lt;cit&gt; estratti dal TEI (ms. 2 Qq E 29, BCP) · dati rigenerati dal repo</p>
   </header>
 
   <div class="legend-row">
-    <div class="legend-item"><div class="legend-dot" style="background:#1a3a6b;border:2px solid #0d2247"></div> Scrittura (hub, 37 &lt;cit&gt;)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1a3a6b;border:2px solid #0d2247"></div> Scrittura (hub, 40 &lt;cit&gt;)</div>
     <div class="legend-item"><div class="legend-dot" style="background:#2d6b3a;border:2px solid #1a4a25"></div> Catene per famiglia (tema/stato/metafora/allegoria)</div>
     <div class="legend-item"><div class="legend-dot" style="background:#4a7a9b;border:2px solid #2a5a7b"></div> Liturgia · Patristica · Mistica</div>
     <div class="legend-item"><div class="legend-dot" style="background:#b8600a;border:2px solid #884000"></div> Asse di rischio dottrinale</div>
@@ -68,7 +68,7 @@
 
   <div class="caption">
     <strong>Metodo:</strong> i nodi e i loro valori sono ricavati dal TEI. Al centro la Scrittura come polo delle
-    trentasette citazioni (<code>//cit</code>); attorno, le quattro famiglie in cui si ripartiscono le
+    quaranta citazioni (<code>//cit</code>); attorno, le quattro famiglie in cui si ripartiscono le
     <strong>199 catene semantiche</strong> (<code>//linkGrp/@type</code>: <em>tema</em> 181, <em>stato</em> 11,
     <em>metafora</em> 6, <em>allegoria</em> 1), i grumi citazionali reali (Passione, <em>secretum meum mihi</em>,
     obbedienza, unione/sponsale, deificazione) e i cinque assi di rischio (<code>#risk-*</code>). Gli archi sono una
@@ -84,7 +84,7 @@
     <a href="../../tei/text/castello-anima-teiText.xml">castello-anima-teiText.xml</a>.
   </div>
   <div class="method-note">
-    TEI query: //linkGrp/@type (199) · //cit + //bibl (37) · #risk-* {ambiguità 773 · quietismo 62 · impeccabilità 43 · dottrinale 36 · panteismo 30}
+    TEI query: //linkGrp/@type (199) · //cit + //bibl (40) · #risk-* {ambiguità 773 · quietismo 62 · impeccabilità 43 · dottrinale 36 · panteismo 30}
     · #mystic_state-* {purificazione 391 · unione 285 · quiete 110 · otium 82 · illuminazione 50} · indice I = (4·Fnorm + 2·N + A)/7
   </div>
 
@@ -99,7 +99,7 @@ const CX = 530, CY = 305;
 const nodes = [
   // Central hub — Scripture
   { id:'scrittura', label:'Scrittura', x:CX, y:CY, r:40, color:'#1a3a6b', stroke:'#0d2247', strokeW:3,
-    info:'37 &lt;cit&gt; totali · 4 (Libro I) · 10 (Libro II) · 23 (Libro III) · polo di legittimazione, rischio e sponsalitas', risk:false },
+    info:'40 &lt;cit&gt; totali · 4 (Libro I) · 13 (Libro II) · 23 (Libro III) · polo di legittimazione, rischio e sponsalitas', risk:false },
 
   // Chain families (green) — sized by count
   { id:'tema', label:'catene\\ntema', x:CX-330, y:CY-150, r:34, color:'#2d6b3a', stroke:'#1a4a25', strokeW:2,
@@ -133,7 +133,7 @@ const nodes = [
 
   // Risk axes (ochre / crimson)
   { id:'risk-ambiguita', label:'#risk\\nambiguità', x:CX+250, y:CY+90, r:22, color:'#b8600a', stroke:'#884000', strokeW:2,
-    info:'773 occorrenze #risk-ambiguita · l\'asse dominante: presidiato dai marcatori seriali cioè / s\'intende (144 / 54 nel testo di lettura, esclusi rdg e del; cioè in tutte le grafie; s\'intende solo nella forma s\'intende, affermativa o negata, di cui 9 «non s\'intende», escluse le altre forme del verbo come s\'intenda o s\'intendeva; criterio di tools/conteggi_guard.py)', risk:true },
+    info:'773 occorrenze #risk-ambiguita · l\'asse dominante: presidiato dai marcatori seriali cioè / s\'intende (150 / 56 nel testo di lettura, esclusi rdg e del; cioè in tutte le grafie; s\'intende solo nella forma s\'intende, affermativa o negata, di cui 9 «non s\'intende», escluse le altre forme del verbo come s\'intenda o s\'intendeva; criterio di tools/conteggi_guard.py)', risk:true },
   { id:'risk-dottr', label:'#risk\\ndottrinale', x:CX+420, y:CY+30, r:15, color:'#8b1a1a', stroke:'#5a0808', strokeW:2,
     info:'quietismo 62 · impeccabilità 43 · dottrinale 36 · panteismo 30 · presidiati dalle guardie tardive T3 (III.39) e dalle 3 declaratio «mi dichiaro»', risk:true },
 ];

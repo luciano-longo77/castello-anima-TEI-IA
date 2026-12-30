@@ -90,7 +90,7 @@ uncinate `< >`. **Nessun altro elemento diplomatico** è marcato inline nel test
 ### 2.3 Convenzioni di supporto
 - `/` (nel testo-fonte) = fine di ogni carta → in TEI `<pb n="…"/>`.
 - Numero di carta tra parentesi tonde `( )` → in TEI l'attributo `@n` su `<pb>`.
-- Se il cambio di carta cade in un tratto che il campione non comprende, il `<pb>` sta all'inizio del primo testo codificato di quella carta (98v e 99r in II.8; 105r e 107r in II.9; 110v in II.10; 144v in II.21).
+- Se il cambio di carta cade in un tratto che il campione non comprende, il `<pb>` sta all'inizio del primo testo codificato di quella carta. I capitoli del Libro II compresi nel campione sono dati per intero, con i cambi di carta nel punto della trascrizione; la regola vi si applica solo a 137v, all'inizio di II.20, di cui il campione comprende la seconda parte.
 - Note filologico-linguistiche e note di commento **unificate**.
 
 ---

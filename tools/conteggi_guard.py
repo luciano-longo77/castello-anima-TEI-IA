@@ -4,7 +4,7 @@
 Guardia dei conteggi - i numeri canonici del corpus, verificati in macchina.
 
 La documentazione e il paper affermano in prosa una serie di numeri-chiave
-(«944 <seg>», «944 <fs>», «37 <cit>», «199 <linkGrp>: Libro I 40, II 46, III 113»,
+(«944 <seg>», «944 <fs>», «40 <cit>», «199 <linkGrp>: Libro I 40, II 46, III 113»,
 «409 figure retoriche», «1011 fuochi semantici»). Sono affermazioni VERE oggi, ma
 scritte a mano: nulla impedisce che una modifica al corpus le faccia divergere
 SENZA far fallire la pipeline (ne' RelaxNG ne' Schematron contano gli elementi).
@@ -48,7 +48,7 @@ XMLID = "{http://www.w3.org/XML/1998/namespace}id"
 EXPECTED = {
     "seg":                944,   # segmenti con xml:id
     "fs":                 944,   # feature-structure dell'indice d'impatto (1:1 con seg)
-    "cit":                 37,   # citazioni (32 latine + 5 volgari)
+    "cit":                 40,   # citazioni (33 latine + 7 volgari)
     "linkGrp":            199,   # catene semantiche (totale)
     "span_rhetorical":    409,   # figure retoriche (standOff rhetorical-figures)
     "span_semantic":     1011,   # fuochi semantici (standOff semantic-focus)
@@ -64,10 +64,10 @@ EXPECTED_CHAINS_BY_BOOK = {"1": 40, "2": 46, "3": 113}
 # <rdg>, <del>, standOff e commenti; rubriche <head> TENUTE). Conteggio LESSICALE,
 # criterio dichiarato (paper §3.1.3/§4.2): cioè = tutte le forme (incl. 4 senza
 # accento); s'intende = SOLA FORMULA s'intende/non s'intende (presente indic.);
-# mi dichiaro = performativa. Verificato sul teiText: 144 / 54 (9) / 3.
+# mi dichiaro = performativa. Verificato sul teiText: 150 / 56 (9) / 3.
 EXPECTED_SERIAL = {
-    "cioe":             144,   # \bcio[èée]\b
-    "s_intende":         54,   # \bs[''’]intende\b   (sola formula)
+    "cioe":             150,   # \bcio[èée]\b
+    "s_intende":         56,   # \bs[''’]intende\b   (sola formula)
     "s_intende_negate":   9,   # \bnon\s+s['’]intende\b
     "mi_dichiaro":        3,   # \bmi\s+dichiaro\b
 }
