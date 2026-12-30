@@ -962,7 +962,8 @@
                         I</term> (proemio più I.1, I.2, I.4, I.5, I.6, I.11) e il campione del
                         <term>Libro II</term> (II.1, II.2, II.3, II.4, II.5, II.7, II.8, II.9,
                     II.10, II.20, II.21, per <num value="11">11</num> capitoli), per un totale di
-                        <num value="944">944</num> segmenti. I capitoli del Libro II compresi nel
+                        <num value="944">944</num> segmenti (<num value="946">946</num> elementi seg: due
+                    segmenti sono discontinui, in due parti). I capitoli del Libro II compresi nel
                     campione sono dati per intero; di II.20 il campione comprende la seconda parte, che
                     ha rubrica propria. Le lacune di numerazione fra i capitoli
                     per tutti e tre i libri non sono omissioni ma capitoli non compresi nel
@@ -2090,6 +2091,26 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change xml:id="rev-2026-12-30-apparato" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> Correzioni
+                testuali dei Libri I, II e III e apparato d'autrice dei Libri I e III, dall'audit di
+                collazione con le trascrizioni dell'editore. Testo, 16 interventi secondo l'interpretativa:
+                11 parole diverse (I.5, II.9 e III.3), 1 emendazione tacita («che come», III.14), 4
+                luoghi riportati nell'ordine delle fonti (III.1 e III.32, «luce divina» e «divina luce»;
+                glosse di III.7, c. 174v, e III.24, c. 221r). Il seg del passo che ciascuna delle due
+                glosse interrompe è ora un segmento discontinuo, in due parti con part="I" e part="F" legate
+                da next e prev: gli elementi seg sono 946, le unità 944. Apparato,
+                33 app nuovi: 17 aggiunte nell'interlinea e 16 cassature; 7 luoghi già codificati corretti
+                (I.1, I.11, due in III.2, III.3, III.10, III.38). «le» di III.6 e «fa» di III.7 sono codificati
+                dove li danno le note della diplomatica (c6p9 e rubrica). cert="low" dove la nota non basta:
+                l'ordine di «queste» e «quante» in I.1, la lettura «ne» in I.4, l'inchiostro di tre aggiunte
+                in III.4, III.6 e III.10. Le 50 unità (52 seg) e la rubrica interessati portano change con il rinvio a
+                questa voce. Bande, F, I e @ana invariati. Conteggi ora: app 184, del 116, add 89, subst 17,
+                change 126; aggiornati nei documenti. tools/verify_output_hash.py confronta anche la lezione a
+                testo senza rdg, con prova dedicata; impronte storiche invariate. tools/conteggi_guard.py,
+                tools/impact_index.py e tools/3-visualizzatore-indice.html contano il segmento discontinuo una
+                volta sola, con prove dedicate per i due script.
+                docs/interventi-editoriali.md rigenerato.
+            </change>
             <change xml:id="rev-2026-12-30-libro-II" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> Testo
                 del Libro II reintegrato dall'interpretativa dell'editore. teiText: ripristinate in 122
                 luoghi le parole mancanti di II.1, II.7, II.8, II.9, II.10, II.20 e II.21; tolti tre raccordi

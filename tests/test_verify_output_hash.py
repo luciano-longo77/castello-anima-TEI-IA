@@ -52,3 +52,5 @@ def test_testo_esclude_note_editoriali():
     voh = importlib.util.module_from_spec(spec); spec.loader.exec_module(voh)
     seg = etree.fromstring('<seg xmlns="http://www.tei-c.org/ns/1.0">a <cit>b</cit><note type="editorial">X</note>. c<!-- k --> d</seg>')
     assert voh.testo(seg) == "a b. c d"
+    app = etree.fromstring('<seg xmlns="http://www.tei-c.org/ns/1.0">a<app><lem/><rdg><del>x</del></rdg></app> b</seg>')
+    assert voh.testo(app) == "ax b" and voh.testo(app, rdg=False) == "a b"

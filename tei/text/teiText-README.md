@@ -38,7 +38,7 @@ Il criterio di selezione è dichiarato nel `<samplingDecl>` dell'header e docume
 - **Gerarchia**: `<div type="book">` › `<div type="chapter">`; le rubriche sono `<head>`, il sommario che apre un Libro è `<argument>` (Libri II e III, mai nei capitoli).
 - **Unità di annotazione**: **`<seg>`** (sub-paragrafo) — l'unica che porta l'`@ana` interpretativo. Il paragrafo è `<p n="…">`.
 - **Materialità**: `<pb n="158r"/>` (foliazione reale), `<fw>` (segnature/richiami), `<lb break="no"/>` (solo parola spezzata).
-- **Cifre del campione**: **944** `<seg>` · **833** `<p>` · **269** `<pb>` · **1788** `<term>` · **2202** `<rs>` · **40** `<cit>`/`<bibl>`.
+- **Cifre del campione**: **946** `<seg>`, per **944** unità (due segmenti sono discontinui, in due parti con `@part`) · **833** `<p>` · **269** `<pb>` · **1788** `<term>` · **2202** `<rs>` · **40** `<cit>`/`<bibl>`.
 
 ## 3. I piani della codifica
 
@@ -47,7 +47,7 @@ Il testo è dato nella forma **interpretativa** costituita, a **normalizzazione 
 | piano | elementi | note |
 |---|---|---|
 | **Normalizzazione grafica** | *(nessun elemento inline)* | applicata **silenziosamente** e dichiarata una volta per tutte; nel testo di lettura non compaiono `choice`/`orig`/`reg`, `sic`/`corr`, `abbr`/`expan` (**0 `choice`**) |
-| **Apparato sostanziale** | `<app>`/`<lem>`/`<rdg>` | **151 `app`**; `lem` = ultima volontà (`@wit="#txt-c"`), `rdg` = stato genetico (`@wit="#txt-b0"`). Le varianti d'autrice — aggiunte, cassature, sostituzioni — vivono **solo dentro l'apparato**: 98 `del` · 70 `add` (48 nel `lem`, 22 nel `rdg`) · 16 `subst` entro `app` (più 1 `add` marginale di mano esterna, `#ink_4-external`) |
+| **Apparato sostanziale** | `<app>`/`<lem>`/`<rdg>` | **184 `app`**; `lem` = ultima volontà (`@wit="#txt-c"`), `rdg` = stato genetico (`@wit="#txt-b0"`). Le varianti d'autrice — aggiunte, cassature, sostituzioni — vivono **solo dentro l'apparato**: 116 `del` · 88 `add` (65 nel `lem`, 23 nel `rdg`) · 17 `subst` entro `app` (più 1 `add` marginale di mano esterna, `#ink_4-external`) |
 | **Ritracciature** | `<retrace>` | **51 `retrace` tutti `#ink_1`** (ritracciatura bruna T0→T1); lo strato scuro tardivo prudenziale è `<add hand="#ink_3-dark">` (T3) |
 | **Integrazioni editoriali** | `<gap>` `<unclear>` `<supplied>` | 67 `gap` · 6 `unclear` · **207 `supplied`** (`@reason` prevalente `hole`, poi `damage`/`stain`/`omitted`/`editorial`/`illegible`/`heading-omitted`; `@resp="#editor"`, `@cert`) — le parentesi quadre `[ ]` della Nota al testo |
 | **Interpretativo** | `@ana` sul `<seg>` (8 assi) | governato dal `classDecl`; **1 valore per asse**, con eccezioni: `func` 1..n · `mystic_state` 0..1 · `relation` 0..n; `#phase-critical` è un modificatore della fase, non un asse. Cardinalità imposte da `cooccurrence_guard.py` |
@@ -57,9 +57,9 @@ Il testo è dato nella forma **interpretativa** costituita, a **normalizzazione 
 
 Fratelli di `<text>`, ancorati al testo per `@corresp`/`@from`/`@target`:
 
-1. **`impact-index`** — una `<fs>` per `<seg>` (**944**) con i 7 campi dell'indice d'impatto (N_band, A_band, N, A, F, Fnorm, I).
+1. **`impact-index`** — una `<fs>` per unità (**944**) con i 7 campi dell'indice d'impatto (N_band, A_band, N, A, F, Fnorm, I).
 2. **`rhetorical-figures`** — `<span>` che classificano le figure (`#fig-metafora`, `#fig-similitudine`…) su un `interpGrp` locale.
-3. **`semantic-focus`** — **almeno** un'area (`#area-*`) per ogni `<seg>`: 944 seg coperti da 1011 `<span>` (un seg può avere più aree).
+3. **`semantic-focus`** — **almeno** un'area (`#area-*`) per ogni unità: 944 unità coperte da 1011 `<span>` (un'unità può avere più aree).
 4. **`semantic-chains`** — **199 `<linkGrp>`** che raggruppano catene tematiche e relazioni (rischio↔operazione, intertesto), su **tutti e tre i libri** (Libro I 40, Libro II 46, Libro III 113).
 
 Gli `interpGrp` dei vocabolari `fig-*`/`area-*` sono dichiarati **una volta** nel file del testo.

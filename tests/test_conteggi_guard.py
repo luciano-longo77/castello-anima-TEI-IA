@@ -1,0 +1,21 @@
+"""Prove di tools/conteggi_guard.py: un segmento discontinuo vale una sola unita'."""
+import importlib.util
+from pathlib import Path
+from lxml import etree
+
+spec = importlib.util.spec_from_file_location("cg", Path(__file__).resolve().parents[1] / "tools/conteggi_guard.py")
+cg = importlib.util.module_from_spec(spec); spec.loader.exec_module(cg)
+
+
+def unita(nxt="#a-F", prev="#a"):
+    return cg.count_units(etree.fromstring(
+        f'<p xmlns="http://www.tei-c.org/ns/1.0"><seg xml:id="a" part="I" next="{nxt}">x</seg>'
+        f'<seg xml:id="g">y</seg><seg xml:id="a-F" part="F" prev="{prev}">z</seg></p>'))
+
+
+def test_segmento_discontinuo_conta_una_volta():
+    assert unita() == 2
+
+
+def test_parte_f_sganciata_resta_contata():
+    assert unita(prev="#g") == 3 and unita(nxt="#g") == 3

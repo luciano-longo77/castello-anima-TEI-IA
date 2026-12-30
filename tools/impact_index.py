@@ -82,7 +82,8 @@ def collect(tree):
         if i: ids.add(i)
     for s in local_iter(root, "seg"):
         i = s.get(XMLID)
-        if i: segs[i] = dict(id=i, operation=operation_of(s), impact=impact_of(s))
+        if i and s.get("part") != "F":       # la parte F di un segmento discontinuo sta sotto la parte I
+            segs[i] = dict(id=i, operation=operation_of(s), impact=impact_of(s))
     for k, fs in enumerate(local_iter(root, "fs"), 1):
         fid = fs.get(XMLID) or f"(fs n.{k} senza xml:id)"   # chiave unica: niente sovrascritture
         vals = {}

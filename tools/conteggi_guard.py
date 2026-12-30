@@ -4,7 +4,7 @@
 Guardia dei conteggi - i numeri canonici del corpus, verificati in macchina.
 
 La documentazione e il paper affermano in prosa una serie di numeri-chiave
-(«944 <seg>», «944 <fs>», «40 <cit>», «199 <linkGrp>: Libro I 40, II 46, III 113»,
+(«946 <seg>», «944 unita'», «944 <fs>», «40 <cit>», «199 <linkGrp>: Libro I 40, II 46, III 113»,
 «409 figure retoriche», «1011 fuochi semantici»). Sono affermazioni VERE oggi, ma
 scritte a mano: nulla impedisce che una modifica al corpus le faccia divergere
 SENZA far fallire la pipeline (ne' RelaxNG ne' Schematron contano gli elementi).
@@ -46,8 +46,9 @@ XMLID = "{http://www.w3.org/XML/1998/namespace}id"
 # Aggiornare QUI e nella prosa (docs + paper) solo a fronte di un cambiamento
 # VOLUTO del corpus. La guardia esiste per impedire che divergano di nascosto.
 EXPECTED = {
-    "seg":                944,   # segmenti con xml:id
-    "fs":                 944,   # feature-structure dell'indice d'impatto (1:1 con seg)
+    "seg":                946,   # elementi <seg> con xml:id
+    "unita":              944,   # unita': un segmento discontinuo (@part="I" + @part="F") conta una volta
+    "fs":                 944,   # feature-structure dell'indice d'impatto (1:1 con le unita')
     "cit":                 40,   # citazioni (33 latine + 7 volgari)
     "linkGrp":            199,   # catene semantiche (totale)
     "span_rhetorical":    409,   # figure retoriche (standOff rhetorical-figures)
@@ -100,6 +101,18 @@ def reading_text(root):
     return re.sub(r"\s+", " ", "".join(b.itertext()))
 
 
+def count_units(root):
+    """Unita' di segmentazione: i <seg> con xml:id meno le parti F agganciate alla loro parte I
+    (id + "-F", @next/@prev reciproci). Una parte F sganciata resta contata, e il totale non torna."""
+    segs = {e.get(XMLID): e for e in root.iter()
+            if isinstance(e.tag, str) and ln(e) == "seg" and e.get(XMLID)}
+    def coda(i, e):
+        p = segs.get((e.get("prev") or "").lstrip("#"))
+        return (e.get("part") == "F" and p is not None and p.get("part") == "I"
+                and i == p.get(XMLID) + "-F" and p.get("next") == "#" + i)
+    return sum(not coda(i, e) for i, e in segs.items())
+
+
 def count_serial(root):
     t = reading_text(root)
     AP = "['’]"
@@ -125,6 +138,7 @@ def main(argv):
     observed = {
         "seg":             sum(1 for e in root.iter()
                                if isinstance(e.tag, str) and ln(e) == "seg" and e.get(XMLID)),
+        "unita":           count_units(root),
         "fs":              sum(1 for e in root.iter()
                                if isinstance(e.tag, str) and ln(e) == "fs"),
         "cit":             sum(1 for e in root.iter()
@@ -160,9 +174,9 @@ def main(argv):
         if obs != exp:
             errors.append(f"{k}: atteso {exp}, osservato {obs}")
 
-    # 1:1 seg <-> fs (invariante forte del modello)
-    if observed["seg"] != observed["fs"]:
-        errors.append(f"seg/fs: la corrispondenza 1:1 e' rotta ({observed['seg']} seg vs {observed['fs']} fs)")
+    # 1:1 unita' <-> fs (invariante forte del modello)
+    if observed["unita"] != observed["fs"]:
+        errors.append(f"unita'/fs: la corrispondenza 1:1 e' rotta ({observed['unita']} unita' vs {observed['fs']} fs)")
 
     for book, exp in EXPECTED_CHAINS_BY_BOOK.items():
         obs = chains_by_book.get(book, 0)
@@ -202,10 +216,10 @@ def main(argv):
             print(f"  - {e}")
         return 1
 
-    print("Guardia conteggi superata: %d seg = %d fs (1:1), %d cit, %d linkGrp "
+    print("Guardia conteggi superata: %d seg, %d unita' = %d fs (1:1), %d cit, %d linkGrp "
           "(Libro I %d · II %d · III %d), %d figure retoriche, %d fuochi semantici, "
           "%d guardie in %d workflow — tutti i numeri canonici combaciano con docs e paper." % (
-              observed["seg"], observed["fs"], observed["cit"], observed["linkGrp"],
+              observed["seg"], observed["unita"], observed["fs"], observed["cit"], observed["linkGrp"],
               chains_by_book.get("1", 0), chains_by_book.get("2", 0), chains_by_book.get("3", 0),
               observed["span_rhetorical"], observed["span_semantic"],
               n_script + n_inline, n_wf))

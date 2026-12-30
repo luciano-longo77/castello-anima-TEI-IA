@@ -18,7 +18,7 @@ Le righe **✅** sono già codificate nel pilota (`castello-anima-variants.xml`)
 | high | impeccabilita | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c6p4-fomite-peccato` ✅ | ciò perché l'annichilazione che fece in Dio, ma non perché in lei non resti il fomito del … |
 | high | quietismo | margin-left | #ink_2 (#s-teresa) | `seg-b3-c7p17-glossa-fortezza-timore` | cioè per la fortezza che intende in sé di Dio, che quanto sta lacciuto suo deve temere |
 | high | quietismo | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c8p27-continua-oratione` | sì bene i sensi non donano in desordene, anzi son corretti del centro dell'oratione |
-| high | quietismo | margin | #ink_3-dark (#s-teresa) | `seg-b3-c10p6-precisazione-volonta` | cioè non ha sensi, e passioni tanto vive che impediscano il suo vuolere |
+| high | quietismo | inline | #ink_3-dark (#s-teresa) | `seg-b3-c10p6-precisazione-volonta` | cioè non ha sensi, e passioni tanto vive che impediscano il suo vuolere |
 | high | impeccabilita | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c6p8-innocenza-guardia` | però sappiasi che siemo in via, tememo, poiché siano a tempi le potemo |
 | high | quietismo | margin-left | #ink_2 (#s-teresa) | `seg-b3-c7p17-glossa-desiderio-temporaneo` | cioè per qualche tempo dura il desider niente |
 | high | dottrinale | supralinear | #ink_1 (#s-teresa) | `seg-b2-c7p33-certezza-salvatione` | intervallo di |
@@ -37,10 +37,9 @@ Le righe **✅** sono già codificate nel pilota (`castello-anima-variants.xml`)
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b3-c6p22-fiamma-estasi` | alle volte |
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b1-c6p5-obedienza-penitenza` | obedienza |
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b3-c34p6-mutatione-oscuro` | habituale |
-| low | ambiguita | supralinear | #ink_3-dark (#s-teresa) | `seg-b3-c2p3-comparatione-teresa` | adacquar |
 | low | quietismo | supralinear | #ink_1 (#s-teresa) | `seg-b3-c3p3-raccoglimento` | silentio |
 
-**Totale aggiunte sostanziali censite: 30** (di cui 12 `high`, 1 `critical`). Una sola, `seg-b3-c8p4-riequilibrio-vita`, sta nello specchio di scrittura (`@place="inline"`): è un'aggiunta tardiva `#ink_3-dark`, tenuta nel censimento fuori dal criterio di posizione.
+**Totale aggiunte sostanziali censite: 29** (di cui 12 `high`, 1 `critical`). Due, `seg-b3-c8p4-riequilibrio-vita` e `seg-b3-c10p6-precisazione-volonta`, stanno nello specchio di scrittura (`@place="inline"`): sono aggiunte tardive `#ink_3-dark`, tenute nel censimento fuori dal criterio di posizione.
 
 > Nota sulle **mani**: `#ink_2` = seconda fase autografa (strato tardivo non accertato);
 > `#ink_3-dark` = strato prudenziale tardivo T3 (d'autrice);

@@ -249,7 +249,7 @@ Questo protocollo attua la dichiarazione d'uso dell'IA del repository — [**AI-
     </sch:rule>
   </sch:pattern>
 
-  <!-- co-occorrenza / cardinalita' degli assi sul seg. Cardinalita' CONFERMATE sul corpus (944 seg)
+  <!-- co-occorrenza / cardinalita' degli assi sul seg. Cardinalita' CONFERMATE sul corpus (944 seg con @ana)
        e imposte anche da cooccurrence_guard.py (asse ricavato dalla tassonomia, non per-prefisso):
        impact/operation/risk/exposition = 1 ; func >= 1 ; mystic_state = 0..1 ; 1 fase base ;
        phase-critical = 0..1 con base ; relation = 0..n. Lo Schematron verifica CARDINALITA' e FORMA;
@@ -637,7 +637,7 @@ This runbook implements the repository's AI-use disclosure — [**AI-USE.md**](h
     </sch:rule>
   </sch:pattern>
 
-  <!-- axis co-occurrence / cardinality on the seg. Cardinalities CONFIRMED on the corpus (944 seg)
+  <!-- axis co-occurrence / cardinality on the seg. Cardinalities CONFIRMED on the corpus (944 seg with @ana)
        and also enforced by cooccurrence_guard.py (axis derived from the taxonomy, not by prefix):
        impact/operation/risk/exposition = 1 ; func >= 1 ; mystic_state = 0..1 ; 1 base phase ;
        phase-critical = 0..1 with base ; relation = 0..n. The Schematron checks CARDINALITY and FORM;

@@ -172,7 +172,8 @@ function parse(text){
     if(symN&&nb&&symN!==nb) reasons.push(`N_band «${symN}» ≠ banda del valore (${nb})`);
     if(symA&&ab&&symA!==ab) reasons.push(`A_band «${symA}» ≠ banda del valore (${ab})`);
     if(!seg) reasons.push("nessun <seg> corrispondente");
-    rows.push({id,text:seg?seg.textContent.trim().replace(/\s+/g," "):"",op,F,
+    const coda=segById[id+"-F"];   // seconda parte di un segmento discontinuo (@part="F")
+    rows.push({id,text:seg?(seg.textContent+(coda?" "+coda.textContent:"")).trim().replace(/\s+/g," "):"",op,F,
       N,A,symN,symA,nb,ab,I:declI,declClass,calcClass,calcI,
       cert:fs.getAttribute("cert")||seg&&seg.getAttribute("cert")||"",
       ok:reasons.length===0,reasons});

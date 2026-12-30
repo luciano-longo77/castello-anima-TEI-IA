@@ -7,11 +7,11 @@
 **Editor**: Luciano Longo  
 **Licenza**: CC BY 4.0
 
-**Script:** [`tools/sensitivity.py`](../tools/sensitivity.py) · **Dato:** `tei/text/castello-anima-teiText.xml` (944 `<seg>` = 944 `<fs>`). Solo lettura, riproducibile.
+**Script:** [`tools/sensitivity.py`](../tools/sensitivity.py) · **Dato:** `tei/text/castello-anima-teiText.xml` (944 unità = 944 `<fs>`; gli elementi `<seg>` sono 946, perché due unità sono in due parti). Solo lettura, riproducibile.
 
 ## A cosa serve
 
-L'indice `I = (4·Fnorm + 2·N + A) / 7` e la sua classificazione in bande (`#impact-low/medium/high/critical`) poggiano su parametri **scelti a tavolino**: i pesi AHP `F:N:A = 4:2:1`, i valori-ancora (N 0.90/0.75/0.55/0.30 · A 0.85/0.675/0.40) e le soglie (0.50 / 0.66 / 0.82). La domanda legittima di un revisore è: *le conclusioni interpretative dipendono da queste scelte, o sono robuste?* Questa analisi lo misura: perturba ogni gruppo di parametri e conta quanti dei 944 seg **cambiano banda** rispetto al baseline.
+L'indice `I = (4·Fnorm + 2·N + A) / 7` e la sua classificazione in bande (`#impact-low/medium/high/critical`) poggiano su parametri **scelti a tavolino**: i pesi AHP `F:N:A = 4:2:1`, i valori-ancora (N 0.90/0.75/0.55/0.30 · A 0.85/0.675/0.40) e le soglie (0.50 / 0.66 / 0.82). La domanda legittima di un revisore è: *le conclusioni interpretative dipendono da queste scelte, o sono robuste?* Questa analisi lo misura: perturba ogni gruppo di parametri e conta quante delle 944 unità **cambiano banda** rispetto al baseline.
 
 ## Metodo
 

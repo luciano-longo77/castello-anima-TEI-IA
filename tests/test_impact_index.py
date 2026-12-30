@@ -37,6 +37,12 @@ def test_corpus_reale_passa():
     assert "944 OK, 0 divergenti" in r.stdout and "0 saltati" in r.stdout
 
 
+def test_segmento_discontinuo_conta_una_volta(tmp_path):
+    parti = [OK_SEG.replace('xml:id="s1"', 'xml:id="s1" part="I" next="#s1-F"'), '<seg xml:id="s1-F" part="F" prev="#s1">b</seg>']
+    code, out = run(tmp_path, tei(parti, [OK_FS]))
+    assert code == 0 and "segmenti: 1 " in out and "1 OK, 0 divergenti" in out and "0 saltati" in out
+
+
 def test_ok(tmp_path):
     code, out = run(tmp_path, tei([OK_SEG], [OK_FS]))
     assert code == 0 and "1 OK, 0 divergenti" in out and "0 saltati" in out

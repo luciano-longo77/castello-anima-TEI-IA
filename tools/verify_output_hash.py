@@ -16,7 +16,8 @@ BASI DEL CALCOLO (ricostruite sui file, una per famiglia di operazioni)
   B. testo del segmento risultante, per le operazioni sottrattive (-CIT, +TEXTsub): il testo
      del <seg> nel teiText (senza tag e senza commenti) in cui il testo del <lem> e' sostituito
      dal testo del <rdg>. Il segmento risultante non e' conservato, ma e' deterministico e si
-     rigenera dal teiText.
+     rigenera dal teiText. Se il <rdg> dell'apparato d'autrice cambia dopo l'esecuzione, vale la
+     lezione a testo (il <seg> senza i suoi <rdg>).
 
   Per entrambe le basi sono ammesse tre forme dello spazio bianco, perche' le esecuzioni non
   le hanno normalizzate in modo uniforme: testo cosi' com'e', testo senza spazi iniziali e
@@ -58,14 +59,16 @@ def forme(s):
     return (("cosi' com'e'", s), ("senza spazi ai margini", s.strip()), ("spazi ridotti", " ".join(s.split())))
 
 
-def testo(el):
-    """Testo di un elemento senza tag, senza commenti e senza note editoriali (la lezione della fonte non e' testo d'autrice)."""
+def testo(el, rdg=True):
+    """Testo di un elemento senza tag, senza commenti e senza note editoriali (la lezione della fonte non e' testo d'autrice).
+    Con rdg=False anche senza <rdg>: la sola lezione a testo."""
     out = []
     def walk(e):
         if not isinstance(e.tag, str):          # commento o istruzione: solo la coda
             if e.tail: out.append(e.tail)
             return
-        if e.tag == "{%s}note" % TEI and e.get("type") == "editorial":   # solo la coda
+        if (e.tag == "{%s}note" % TEI and e.get("type") == "editorial"
+                or not rdg and e.tag == "{%s}rdg" % TEI):   # solo la coda
             if e.tail: out.append(e.tail)
             return
         if e.text: out.append(e.text)
@@ -121,7 +124,8 @@ def main(argv):
             lem = app.find("t:lem", NS); rdg = app.find("t:rdg", NS)
             lt = testo(lem) if lem is not None else ""
             rt = testo(rdg).strip() if rdg is not None else ""
-            for sb in (st, " ".join(st.split())):
+            sl = testo(seg_by_id[loc], rdg=False)
+            for sb in (st, " ".join(st.split()), sl, " ".join(sl.split())):
                 for lb in (lt, " ".join(lt.split()), lt.strip()):
                     if lb and lb in sb:
                         for nome, s in forme(sb.replace(lb, rt, 1)):
