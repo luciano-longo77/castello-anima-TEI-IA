@@ -31,12 +31,12 @@ Le righe **✅** sono già codificate nel pilota (`castello-anima-variants.xml`)
 | medium | ambiguita | margin-left | #ink_2 (#s-teresa) | `seg-b2-c3p8-proibir-lettura` | di legere libri, e discorrere con qualche faciltà di cose di spirito, si però Dio li darà… |
 | medium | dottrinale | supralinear | #ink_1 (#s-teresa) | `seg-b1-c5p23-conformita-volere` | da esser |
 | low | ambiguita | margin-right | #ink_1 (#s-teresa) | `seg-b3-c40p3-sonno-corpo` | S'intende però che il spirituali rsi corpo ed ere con l'hore grandissimi del corpo med no … |
-| low | ambiguita | margin-left | #ink_1 (#s-teresa) | `seg-b3-c5p9-non-desiderar-morte` | Ciò s'intende per non tempo dirà questo stato d'indiffirenza, che doppo verrà tempo bramer… |
+| low | ambiguita | margin-left | #ink_2 (#s-teresa) | `seg-b3-c5p9-non-desiderar-morte` | Ciò s'intende per non tempo dirà questo stato d'indiffirenza, che doppo verrà tempo bramer… |
 | low | ambiguita | margin-left | #ink_3-dark (#s-teresa) | `seg-b3-c3p14-mirabilia` | dico ciò non perché non s'ha detto la verità del fatto, ma perché son cose da non potersi … |
 | low | ambiguita | margin-left | #ink_1 (#s-teresa) | `seg-b3-c19p24-rimando-metatestuale` | Doppo d'haver fornito questo capitolo, e questo terzo libro, provo altre sorti d'unioni ch… |
 | low | ambiguita | margin-right | #ink_1 (#s-teresa) | `seg-b3-c16p6-carne-con-carne` | E viene l'anima a non credere più quanto mistero fede, ma per espirienza. |
 | low | ambiguita | margin-right | #ink_3-dark (#s-teresa) | `seg-b3-c38p13-persecutione-terzapersona` | ; e questo del palar tanto mi pareva peso |
-| low | ambiguita | margin | #ink_1 (#s-teresa) | `seg-b1-c4p47-san-paolo-vocatione` | Domine, quid vis me facere? |
+| low | ambiguita | margin | #ink_2 (#s-teresa) | `seg-b1-c4p47-san-paolo-vocatione` | Domine, quid vis me facere? |
 | low | ambiguita | margin-left | #ink_1 (#s-teresa) | `seg-b1-c11p58-carita-cura` | li deve la carità |
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b3-c34p7-effetti-taciuti` | la gratia di Dio |
 | low | ambiguita | supralinear | #ink_1 (#s-teresa) | `seg-b2-c20p6-fatica-salti` | certa fatica |

@@ -102,10 +102,18 @@ resta quello dell'interpretativa. In questo libro valgono le regole seguenti:
 - se le fonti concordano sull'intervento e solo la diplomatica ne precisa l'inchiostro più scuro,
   `cert="medium"`;
 - inchiostro più scuro → `#ink_3-dark`; inchiostro detto soltanto «diverso» → `#ink_2` con
-  `cert="medium"`, come le glosse di III.7; inchiostro più chiaro → `#ink_1`, perché nessuna mano dichiarata gli corrisponde;
+  `cert="medium"`, come le glosse di III.7, di I.4 (c. 9r) e di III.5 (c. 167r); inchiostro più chiaro → `#ink_1`, perché nessuna mano dichiarata gli corrisponde;
 - parola ricalcata con inchiostro più scuro, a testo invariato → `<retrace hand="#ink_1" cert="low">`;
 - restano fuori dall'apparato le correzioni di singole lettere, le false partenze, le virgole
   cassate, le parole di richiamo a piè di pagina, i segni e le macchie.
+
+**Inchiostro delle aggiunte del Libro III.** Le trascrizioni dell'editore dicono «inchiostro diverso».
+L'attribuzione allo strato tardivo `#ink_3-dark` poggia sulla descrizione dell'Introduzione di
+Rosa Casapullo all'edizione (p. 9), secondo la quale le aggiunte del terzo libro sono «tutte
+accomunate dal colore dell'inchiostro, di un bruno più scuro rispetto a quello sbiadito adoperato nel
+corpo del testo». Segue questa fonte anche III.38 § 20 (c. 258v, «Qui mi dichiaro che Dio non afflige
+tentando…»), che l'Introduzione cita fra quelle aggiunte (`cert="medium"`). Fanno eccezione, per
+decisione dell'editore, le tre glosse di III.7 e quella di III.5 (c. 167r), che restano `#ink_2`.
 
 ### 2.3 Convenzioni di supporto
 - `/` (nel testo-fonte) = fine di ogni carta → in TEI `<pb n="…"/>`.

@@ -384,7 +384,7 @@
                             <!-- mano originale #2 -->
                             <handNote xml:id="ink_2" scribe="s-teresa" script="cursive"
                                 medium="brown-ink" scope="minor" scribeRef="#s-teresa">
-                                <p n="1"> Nel terzo libro, e in cinque aggiunte del secondo, è attestata una seconda fase di
+                                <p n="1"> Nel terzo libro, in cinque aggiunte del secondo e in una del primo è attestata una seconda fase di
                                     intervento, ancora autografa, realizzata a inchiostro. Tali
                                     aggiunte (<ref target="#txt-1">T1</ref>, <ref target="#txt-2"
                                         >T2</ref>) consistono in glosse marginali, precisazioni
@@ -1064,6 +1064,12 @@
                         sull'autografo il 30/12/2026 (II.21 § 10, II.10 § 14, II.3 c. 69v, II.21 §
                         25). Le regole sono in <ref
                             target="../../docs/criteri-trascrizione.md">Nota al testo, §2.2</ref>. </p>
+                    <p n="3"> Nel Libro III le trascrizioni dell'editore dicono le aggiunte di
+                        «inchiostro diverso». L'attribuzione allo strato tardivo (#ink_3-dark) poggia
+                        sull'Introduzione di Casapullo all'edizione (p. 9), che le descrive «tutte
+                        accomunate dal colore dell'inchiostro, di un bruno più scuro rispetto a quello
+                        sbiadito adoperato nel corpo del testo». Restano #ink_2, per decisione
+                        dell'editore, le tre glosse di III.7 e quella di III.5 (c. 167r). </p>
                 </correction>
 
                 <interpretation xml:id="imp-idx">
@@ -2102,6 +2108,35 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change xml:id="rev-2026-12-30-passi-finali" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> Passi
+                finali dopo l'audit di collazione. Mani: le glosse marginali di I.4 § 23 («Domine, quid vis me
+                facere?», c. 9r) e di III.5 § 9 («Ciò s'intende per non tempo…», c. 167r) passano da #ink_1 a
+                #ink_2, con cert="medium" su add, perché la fonte le dice di inchiostro «diverso»; il seg
+                conserva #ink_1. I casi di #ink_2 sono ora dieci. Accenti: III.19 allineato forma per forma
+                all'interpretativa; dove questa non ha l'accento vale la normalizzazione del resto del testo.
+                Codifica interpretativa dei tratti del Libro II reintegrati il 30/12/2026, allo stesso livello del
+                resto del libro (prima occorrenza di ciascuna categoria nel segmento): 28 term, 51 rs e 4
+                rinvii interni (ref). Prov 8,31 in volgare è codificato come citazione in II.8 § 11, con la
+                relazione biblica in @ana. Tre seg cambiano operazione per decisione dell'editore, perché il
+                testo reintegrato contiene una recinzione: II.1 § 1 (la protesta in apertura) da delimitazione a
+                declaratio, rischio dottrinale, I da 0.405 a 0.907, critical; II.8 § 27 da delimitazione a
+                precisatio, rischio impeccabilità, I da 0.405 a 0.692, high; II.9 § 27 da delimitazione a
+                precisatio, I da 0.405 a 0.635, medium. Con l'operazione sono riallineati i commenti, subtype,
+                funzione, esposizione e fase. Inchiostro del Libro III: dichiarata la fonte dello strato tardivo
+                (Introduzione di Casapullo, p. 9) in correction e in docs/criteri-trascrizione.md §2.2; III.38 § 20
+                («Qui mi dichiaro che Dio non afflige tentando…», c. 258v), che l'Introduzione cita fra le
+                aggiunte più scure, passa da #ink_1 a #ink_3-dark, cert="medium", con il suo seg. Pilota:
+                registrata in logs/ una nuova esecuzione di -CIT su seg-b2-c8p9-luce-tenebre, sul testo
+                reintegrato, con impronta f5009546450b, che tools/verify_output_hash.py ricalcola dai file; le
+                misure e l'approvazione sono confermate e le righe precedenti restano. Segmentazione
+                invariata; nel testo di lettura cambiano soltanto gli accenti di III.19. I seg interessati portano
+                change con il rinvio a questa voce. Classi ora: low 717, medium 94, high 114, critical 19;
+                operazioni: delimitazione 727, precisatio 162, riequilibrio 31, declaratio 19, attenuatio 5;
+                guardie tardive #ink_3-dark con certezza almeno media: 11 nel Libro II, 20 nel Libro III.
+                Conteggi ora: term 1817, rs 2253, ref 9, cit 41 (33 latine, 8 volgari), change 128;
+                aggiornati nei documenti, nelle figure e in tools/conteggi_guard.py, che ora controlla anche le
+                guardie tardive per libro. docs/interventi-editoriali.md rigenerato.
+            </change>
             <change xml:id="rev-2026-12-30-apparato-l2" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> Apparato
                 d'autrice del Libro II codificato dalla diplomatica dell'editore (castelloI_II.doc) e
                 confrontato con l'apparato di pagina dell'interpretativa, nei capitoli II.1-5, II.7-10, II.20 e

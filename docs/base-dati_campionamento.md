@@ -160,8 +160,8 @@ Il campione consta di **29 loci di selezione** (corrispondenti a **36 capitoli**
 | III.24 | *Non si medita la passione, ma si "emita" Tristis est anima mea* | Citazione semiliturgica pericolosa → nodo critico |
 | III.32 | *Trasformatione nel crocefisso* (c. 241v) | Citazioni della **Passione** (*In manus tuas*, *Deus meus, ut quid dereliquisti me?*) → ancoraggio cristologico |
 | III.34 | *Trasformatione totale / matrimonio spirituale* | Culmine teologico → ideale per grafi intertestuali |
-| III.38 | *Sigillo d'ortodossia — «mi dichiaro»* (c. 256v) | **Declaratio critica** §6 6.3.1 |
-| III.39 | *«Mi dichiaro» + annichilazione* (c. 259v) | **Declaratio critica** + *annichil* ×5; glosse §6 6.3.2/6.10.1 (panteismo) |
+| III.38 | *Sigillo d'ortodossia — «mi dichiaro»* (c. 258v) | **Declaratio critica** §6 6.3.1 |
+| III.39 | *«Mi dichiaro» (c. 261v) + annichilazione* (c. 259v) | **Declaratio critica** + *annichil* ×5; glosse §6 6.3.2/6.10.1 (panteismo) |
 | III.40 | *Ultima cella dell'anima* (ultimo capitolo) | Segmento finale per chiudere il ciclo ascensionale |
 
 ## 2. Razionale dei capitoli selezionati

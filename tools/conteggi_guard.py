@@ -4,7 +4,7 @@
 Guardia dei conteggi - i numeri canonici del corpus, verificati in macchina.
 
 La documentazione e il paper affermano in prosa una serie di numeri-chiave
-(«946 <seg>», «944 unita'», «944 <fs>», «40 <cit>», «199 <linkGrp>: Libro I 40, II 46, III 113»,
+(«946 <seg>», «944 unita'», «944 <fs>», «41 <cit>», «199 <linkGrp>: Libro I 40, II 46, III 113»,
 «409 figure retoriche», «1011 fuochi semantici»). Sono affermazioni VERE oggi, ma
 scritte a mano: nulla impedisce che una modifica al corpus le faccia divergere
 SENZA far fallire la pipeline (ne' RelaxNG ne' Schematron contano gli elementi).
@@ -49,7 +49,7 @@ EXPECTED = {
     "seg":                946,   # elementi <seg> con xml:id
     "unita":              944,   # unita': un segmento discontinuo (@part="I" + @part="F") conta una volta
     "fs":                 944,   # feature-structure dell'indice d'impatto (1:1 con le unita')
-    "cit":                 40,   # citazioni (33 latine + 7 volgari)
+    "cit":                 41,   # citazioni (33 latine + 8 volgari)
     "linkGrp":            199,   # catene semantiche (totale)
     "span_rhetorical":    409,   # figure retoriche (standOff rhetorical-figures)
     "span_semantic":     1011,   # fuochi semantici (standOff semantic-focus)
@@ -60,17 +60,21 @@ EXPECTED_GUARDS = {"script": 16, "inline_main": 3, "totale": 19, "workflow": 6}
 
 # classi d'impatto e operazioni: token #impact-* e #operation-* dell'@ana, uno per unita'
 EXPECTED_ANA = {
-    "impact":    {"low": 720, "medium": 93, "high": 113, "critical": 18},
-    "operation": {"delimitazione": 730, "precisatio": 160, "riequilibrio": 31, "declaratio": 18, "attenuatio": 5},
+    "impact":    {"low": 717, "medium": 94, "high": 114, "critical": 19},
+    "operation": {"delimitazione": 727, "precisatio": 162, "riequilibrio": 31, "declaratio": 19, "attenuatio": 5},
 }
+
+# guardie tardive per libro: unita' con un <add hand="#ink_3-dark"> di certezza almeno media,
+# e quante di esse sono di classe alta o critica
+EXPECTED_LATE = {"1": (0, 0), "2": (11, 2), "3": (20, 14)}
 
 # catene per libro (Libro I / II / III), desunte dal prefisso seg-b<L> dei membri
 EXPECTED_CHAINS_BY_BOOK = {"1": 40, "2": 46, "3": 113}
 
 # Marcatori di serialià sul TESTO-LETTURA COSTITUITO (corpo del <text>; rimossi
 # <rdg>, <del>, standOff e commenti; rubriche <head> TENUTE). Conteggio LESSICALE,
-# criterio dichiarato (paper §3.1.3/§4.2): cioè = tutte le forme (incl. 4 senza
-# accento); s'intende = SOLA FORMULA s'intende/non s'intende (presente indic.);
+# criterio dichiarato (paper §3.1.3/§4.2): cioè = tutte le forme, anche senza
+# accento; s'intende = SOLA FORMULA s'intende/non s'intende (presente indic.);
 # mi dichiaro = performativa. Verificato sul teiText: 150 / 56 (9) / 4.
 EXPECTED_SERIAL = {
     "cioe":             150,   # \bcio[èée]\b
@@ -136,6 +140,18 @@ def count_ana(root, asse):
                    for t in (e.get("ana") or "").split() if t.startswith(f"#{asse}-"))
 
 
+def count_late(root):
+    """Per libro (dal prefisso seg-b<L>): (guardie tardive, di cui di classe alta o critica)."""
+    n = {}
+    for s in root.iter("{*}seg"):
+        m = re.match(r"seg-b(\d)-", s.get(XMLID) or "")
+        if m and s.get("ana") and any(a.get("hand") == "#ink_3-dark" and a.get("cert") != "low"
+                                      for a in s.iter("{*}add")):
+            t, f = n.get(m.group(1), (0, 0))
+            n[m.group(1)] = (t + 1, f + bool({"#impact-high", "#impact-critical"} & set(s.get("ana").split())))
+    return n
+
+
 def main(argv):
     path = argv[1] if len(argv) > 1 else "tei/text/castello-anima-teiText.xml"
     try:
@@ -190,6 +206,12 @@ def main(argv):
         obs = dict(count_ana(root, asse))
         if obs != exp:
             errors.append(f"{asse}: atteso {exp}, osservato {obs}")
+
+    late = count_late(root)
+    for book, exp in EXPECTED_LATE.items():
+        obs = late.get(book, (0, 0))
+        if obs != exp:
+            errors.append(f"guardie tardive Libro {book} (totale, alte o critiche): atteso {exp}, osservato {obs}")
 
     # 1:1 unita' <-> fs (invariante forte del modello)
     if observed["unita"] != observed["fs"]:

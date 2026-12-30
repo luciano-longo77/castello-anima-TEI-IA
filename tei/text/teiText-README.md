@@ -38,7 +38,7 @@ Il criterio di selezione è dichiarato nel `<samplingDecl>` dell'header e docume
 - **Gerarchia**: `<div type="book">` › `<div type="chapter">`; le rubriche sono `<head>`, il sommario che apre un Libro è `<argument>` (Libri II e III, mai nei capitoli).
 - **Unità di annotazione**: **`<seg>`** (sub-paragrafo) — l'unica che porta l'`@ana` interpretativo. Il paragrafo è `<p n="…">`.
 - **Materialità**: `<pb n="158r"/>` (foliazione reale), `<fw>` (segnature/richiami), `<lb break="no"/>` (solo parola spezzata).
-- **Cifre del campione**: **946** `<seg>`, per **944** unità (due segmenti sono discontinui, in due parti con `@part`) · **833** `<p>` · **269** `<pb>` · **1788** `<term>` · **2202** `<rs>` · **40** `<cit>`/`<bibl>`.
+- **Cifre del campione**: **946** `<seg>`, per **944** unità (due segmenti sono discontinui, in due parti con `@part`) · **833** `<p>` · **269** `<pb>` · **1817** `<term>` · **2253** `<rs>` · **41** `<cit>`/`<bibl>`.
 
 ## 3. I piani della codifica
 
@@ -51,7 +51,7 @@ Il testo è dato nella forma **interpretativa** costituita, a **normalizzazione 
 | **Ritracciature** | `<retrace>` | **73 `retrace` tutti `#ink_1`** (ritracciatura T0→T1); lo strato scuro tardivo prudenziale è `<add hand="#ink_3-dark">` (T3) |
 | **Integrazioni editoriali** | `<gap>` `<unclear>` `<supplied>` | 73 `gap` · 7 `unclear` · **207 `supplied`** (`@reason` prevalente `hole`, poi `damage`/`stain`/`omitted`/`editorial`/`illegible`/`heading-omitted`; `@resp="#editor"`, `@cert`) — le parentesi quadre `[ ]` della Nota al testo |
 | **Interpretativo** | `@ana` sul `<seg>` (8 assi) | governato dal `classDecl`; **1 valore per asse**, con eccezioni: `func` 1..n · `mystic_state` 0..1 · `relation` 0..n; `#phase-critical` è un modificatore della fase, non un asse. Cardinalità imposte da `cooccurrence_guard.py` |
-| **Intertesto** | `<cit>`/`<quote xml:lang="la">`/`<bibl>` | **40** citazioni (di cui **33** latine), registrate anche in [`docs/anagrafe-citazioni.md`](../../docs/anagrafe-citazioni.md) |
+| **Intertesto** | `<cit>`/`<quote xml:lang="la">`/`<bibl>` | **41** citazioni (di cui **33** latine), registrate anche in [`docs/anagrafe-citazioni.md`](../../docs/anagrafe-citazioni.md) |
 
 ## 4. I quattro strati `<standOff>`
 

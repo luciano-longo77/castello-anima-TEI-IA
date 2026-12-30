@@ -46,7 +46,6 @@ NS = {"t": TEI}
 
 # loci la cui base non si ricostruisce dai file conservati (verificato il 2026-12-20)
 NON_RICOSTRUIBILI = {
-    "seg-b2-c8p9-luce-tenebre",          # -CIT: il <lem> dell'apparato non coincide col testo del <seg>
     "seg-b1-c6p5-obedienza-penitenza",   # +TEXTsub, ripristino di cassatura
 }
 
@@ -99,6 +98,7 @@ def main(argv):
     T = etree.parse(text)
     seg_by_id = {s.get("{http://www.w3.org/XML/1998/namespace}id"): s for s in T.iter("{%s}seg" % TEI)}
     run_hash = {}
+    # un locus rieseguito ha piu' righe: vale l'ultima, le precedenti sono storia
     with open(runs, encoding="utf-8") as f:
         for r in csv.DictReader(f, delimiter="\t"):
             run_hash[(r["locus_id"], r["operation"])] = r["output_hash"]

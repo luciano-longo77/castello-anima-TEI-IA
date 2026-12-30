@@ -18,7 +18,7 @@
 
 | elemento | n | con `@hand` | con `@cert` |
 |---|---:|---:|---:|
-| `add` | 166 | 166 | 30 |
+| `add` | 166 | 166 | 32 |
 | `del` | 179 | 179 | 7 |
 | `subst` | 31 | 0 | 0 |
 | `retrace` | 73 | 73 | 55 |
@@ -52,7 +52,7 @@
 | # | elemento | carta | seg | tipo/valore | mano | cert | testo |
 |---:|---|---|---|---|---|---|---|
 | 1 | `add` | 1r | seg-b1-c1p1-miseria-creato | substitution | #ink_1 | low | quante |
-| 2 | `add` | 9r | seg-b1-c4p47-san-paolo-vocatione | addition | #ink_1 |  | Domine, quid vis me facere? |
+| 2 | `add` | 9r | seg-b1-c4p47-san-paolo-vocatione | addition | #ink_2 | medium | Domine, quid vis me facere? |
 | 3 | `add` | 11v | seg-b1-c5p23-conformita-volere | addition | #ink_1 |  | da esser |
 | 4 | `add` | 12v | seg-b1-c5p37-humilta-demonio | addition | #ink_1 |  | certa |
 | 5 | `add` | 12v | seg-b1-c5p38-humilta-vera-quiete | addition | #ink_1 |  | è vera |
@@ -160,7 +160,7 @@
 | 107 | `add` | 165r | seg-b3-c4p7-nuova-caccia-vecchia | supralinear | #ink_3-dark | low | le |
 | 108 | `add` | 167r | seg-b3-c5p7-amore-prossimo | substitution | #ink_1 |  | e |
 | 109 | `add` | 167r | seg-b3-c5p8-non-desiderar-croce | supralinear | #ink_1 |  | ar |
-| 110 | `add` | 167r | seg-b3-c5p9-non-desiderar-morte | margin-left | #ink_1 | medium | Ciò s'intende per non |
+| 110 | `add` | 167r | seg-b3-c5p9-non-desiderar-morte | margin-left | #ink_2 | medium | Ciò s'intende per non |
 | 111 | `add` | 167r | seg-b3-c5p10-palla-cera | inline | #ink_3-dark | medium | Ciò non s'intende a cose di male, ma che |
 | 112 | `add` | 168r | seg-b3-c6p2-trasformazione-fomite | margin-right | #ink_3-dark |  | More alli mali habiti dell' |
 | 113 | `add` | 168r | seg-b3-c6p3-morire-spogliarsi | supralinear | #ink_1 |  | con |
@@ -207,7 +207,7 @@
 | 154 | `add` | 257v | seg-b3-c38p9-brama-padre-preghiera | supralinear | #ink_1 |  | in |
 | 155 | `add` | 258r | seg-b3-c38p13-persecutione-terzapersona | supralinear | #ink_1 |  | queste |
 | 156 | `add` | 258r | seg-b3-c38p13-persecutione-terzapersona | margin-right | #ink_3-dark | medium | ; e questo del palar tanto mi pareva pes |
-| 157 | `add` | 258v | seg-b3-c38p19-dichiaro-permettendo | inline | #ink_1 |  | Qui mi dichiaro che |
+| 157 | `add` | 258v | seg-b3-c38p19-dichiaro-permettendo | inline | #ink_3-dark | medium | Qui mi dichiaro che |
 | 158 | `add` | 259r | - | inline | #ink_3-dark |  | per quanto può stare in via |
 | 159 | `add` | 259v | seg-b3-c39p5-precisazione-matrimonio | inline | #ink_3-dark |  | cioè fuor della sua capacetà, ma |
 | 160 | `add` | 259v | seg-b3-c39p5-precisazione-matrimonio | infralinear | #ink_1 |  | di essa |

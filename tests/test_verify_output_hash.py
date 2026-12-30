@@ -22,7 +22,17 @@ def copia(tmp_path):
 def test_passa_sul_repository():
     code, out = run(ROOT)
     assert code == 0, out[-2000:]
-    assert "14 codici ricalcolati" in out and "2 dichiarati non ricostruibili" in out
+    assert "15 codici ricalcolati" in out and "1 dichiarati non ricostruibili" in out
+
+
+def test_rieseguito_vale_l_ultima_riga(tmp_path):
+    repo = copia(tmp_path)
+    p = repo / "logs/runs.tsv"
+    righe = p.read_text(encoding="utf-8").splitlines(keepends=True)
+    assert "f5009546450b" in righe[-1]
+    p.write_text("".join(righe[:-1]), encoding="utf-8", newline="")      # resta la sola esecuzione storica
+    code, out = run(repo)
+    assert code == 1 and "fde0a870dfba in runs.tsv" in out, out[-2000:]
 
 
 def test_fallisce_su_codice_alterato(tmp_path):

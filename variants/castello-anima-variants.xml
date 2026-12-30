@@ -40,11 +40,11 @@
             <head>Varianti sperimentali della pipeline IA controllata (Fase 2)</head>
             <listApp type="counterfactual-ai">
                <app loc="seg-b2-c8p9-luce-tenebre" type="workflow-rimozione">
-                  <lem wit="#txt-c">, ch'è quel che dice il mio padre beato <rs type="fonte-mistica" ref="#p-john">Giovanni della Croce</rs>, cioè <cit><quote xml:lang="it">intendire, non intendendo</quote><bibl>Giovanni della Croce</bibl></cit></lem>
+                  <lem wit="#txt-c">, ch'è quel che dice il mio padre beato <rs type="fonte-mistica" ref="#p-john">Giovanni della Croce</rs>, cioè <cit> <quote xml:lang="it">intendire, non intendendo</quote> <bibl>Giovanni della Croce</bibl> </cit></lem>
                   <rdg resp="#AI_controllata" cert="high">
                      <!-- -CIT: formula attributiva + citazione rimosse; nessuna lezione le sostituisce -->
                   </rdg>
-                  <note type="run">model=n/a · seed=1 · prompt_hash=40eb6f886cf5 · output_hash=fde0a870dfba · reviewer=#editor · esito=approvata · D2: 2 catene toccate, 0 spezzate, 2 accorciate · cfr. logs/runs.tsv</note>
+                  <note type="run">esecuzione del 30/12/2026 sul testo reintegrato · model=n/a · seed=1 · prompt_hash=n/a · output_hash=f5009546450b · reviewer=#editor · esito=approvata · D2: 2 catene toccate, 0 spezzate, 2 accorciate · cfr. logs/runs.tsv</note>
                </app>
                <app loc="seg-b3-c40p7-declaratio-dossologia" type="workflow-rimozione">
                   <lem wit="#txt-c"> <cit><quote xml:lang="la"><term type="biblico">Soli Deo honor, et gloria</term></quote><bibl>1 Tim 1,17</bibl></cit></lem>

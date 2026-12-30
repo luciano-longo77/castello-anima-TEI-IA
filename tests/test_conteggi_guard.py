@@ -25,3 +25,12 @@ def test_conta_i_valori_di_un_asse():
     r = etree.fromstring('<p xmlns="http://www.tei-c.org/ns/1.0"><seg ana="#impact-low #operation-declaratio"/>'
                          '<seg ana="#impact-low"/><span ana="#impact-high"/><seg/></p>')
     assert cg.count_ana(r, "impact") == {"low": 2} and cg.count_ana(r, "operation") == {"declaratio": 1}
+
+
+def test_guardie_tardive_esclude_certezza_bassa():
+    r = etree.fromstring('<p xmlns="http://www.tei-c.org/ns/1.0">'
+                         '<seg xml:id="seg-b3-a" ana="#impact-critical"><add hand="#ink_3-dark"/><add hand="#ink_3-dark"/></seg>'
+                         '<seg xml:id="seg-b3-b" ana="#impact-low"><add hand="#ink_3-dark" cert="medium"/></seg>'
+                         '<seg xml:id="seg-b3-c" ana="#impact-high"><add hand="#ink_3-dark" cert="low"/></seg>'
+                         '<seg xml:id="seg-b2-d" ana="#impact-high"><add hand="#ink_2"/></seg></p>')
+    assert cg.count_late(r) == {"3": (2, 1)}
