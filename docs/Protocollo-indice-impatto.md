@@ -51,7 +51,9 @@ valuta.**
 Quando in un segmento coesistono più connettivi, **F** si legge dal marcatore che realizza la
 **funzione prudenziale del segmento**, non da un connettivo di servizio (per es. il *cioè* che
 chiarisce «sposalitio» accanto all'*intendo dunque dire* che ridefinisce la proposizione).
-Quando dichiarazione e precisazione convivono nello stesso segmento, si assegna la dichiarazione. Il
+Quando dichiarazione e precisazione convivono nello stesso segmento, si assegna la dichiarazione. La
+dichiarazione si riconosce dal performativo in prima persona (*mi dichiaro*, *mi protesto* seguace della
+Chiesa); la concessione (*non nego, però*) e la scusa per ignoranza non bastano. Il
 segmento, del resto, racchiude l'**asserzione esposta insieme al presidio** che la regola.
 
 ## Passo 1 - Assegnare N (necessità interpretativa): GIUDIZIO

@@ -22,7 +22,7 @@ Per ogni scenario lo script ricalcola `I` da `N_band`, `A_band`, `F` (le bande s
 
 ## Risultati
 
-Baseline: **717 low · 94 medium · 114 high · 19 critical**.
+Baseline: **716 low · 94 medium · 114 high · 20 critical**.
 
 | perturbazione | seg che cambiano banda |
 |---|---|

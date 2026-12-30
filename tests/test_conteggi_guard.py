@@ -34,3 +34,23 @@ def test_guardie_tardive_esclude_certezza_bassa():
                          '<seg xml:id="seg-b3-c" ana="#impact-high"><add hand="#ink_3-dark" cert="low"/></seg>'
                          '<seg xml:id="seg-b2-d" ana="#impact-high"><add hand="#ink_2"/></seg></p>')
     assert cg.count_late(r) == {"3": (2, 1)}
+
+
+def test_medie_di_I_nella_didascalia():
+    fs = '<fs corresp="#seg-b{}-x"><f name="I"><numeric value="{}"/></f></fs>'
+    r = etree.fromstring('<p xmlns="http://www.tei-c.org/ns/1.0">' + fs.format(1, "0.333") + fs.format(1, "0.405")
+                         + fs.format(2, "0.907") + '</p>')
+    assert cg.mean_I(r) == {"I": "0,37", "II": "0,91"}
+    assert cg.caption_means("per Libro (I medio: I 0,37 · II 0,91) e") == cg.mean_I(r)
+    assert cg.caption_means("senza didascalia") == {}
+
+
+def test_didascalia_rimasta_indietro_fa_fallire(tmp_path, monkeypatch, capsys):
+    root = Path(__file__).resolve().parents[1]
+    html = (root / cg.FIG2).read_text(encoding="utf-8")
+    vecchia = tmp_path / "fig2.html"
+    vecchia.write_text(html.replace("II 0,47", "II 0,46"), encoding="utf-8")
+    monkeypatch.chdir(root)
+    assert cg.main(["x"]) == 0
+    monkeypatch.setattr(cg, "FIG2", str(vecchia))
+    assert cg.main(["x"]) == 1 and "medie di I per libro" in capsys.readouterr().out

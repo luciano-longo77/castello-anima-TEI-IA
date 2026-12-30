@@ -60,8 +60,8 @@ EXPECTED_GUARDS = {"script": 16, "inline_main": 3, "totale": 19, "workflow": 6}
 
 # classi d'impatto e operazioni: token #impact-* e #operation-* dell'@ana, uno per unita'
 EXPECTED_ANA = {
-    "impact":    {"low": 717, "medium": 94, "high": 114, "critical": 19},
-    "operation": {"delimitazione": 727, "precisatio": 162, "riequilibrio": 31, "declaratio": 19, "attenuatio": 5},
+    "impact":    {"low": 716, "medium": 94, "high": 114, "critical": 20},
+    "operation": {"delimitazione": 726, "precisatio": 162, "riequilibrio": 31, "declaratio": 20, "attenuatio": 5},
 }
 
 # guardie tardive per libro: unita' con un <add hand="#ink_3-dark"> di certezza almeno media,
@@ -152,6 +152,26 @@ def count_late(root):
     return n
 
 
+FIG2 = "docs/figure/Figura2_heatmap-impatto.html"
+
+
+def mean_I(root):
+    """Media di I per libro (dal prefisso seg-b<L> di fs/@corresp), con due decimali e la virgola."""
+    vals = {}
+    for fs in root.iter("{*}fs"):
+        m = re.match(r"#seg-b(\d)-", fs.get("corresp") or "")
+        num = fs.find("{*}f[@name='I']/{*}numeric")
+        if m and num is not None:
+            vals.setdefault("I" * int(m.group(1)), []).append(float(num.get("value")))
+    return {b: f"{sum(v) / len(v):.2f}".replace(".", ",") for b, v in vals.items()}
+
+
+def caption_means(html):
+    """Medie dichiarate nella didascalia della Figura 2: «(I medio: I 0,35 · II 0,47 · III 0,50)»."""
+    m = re.search(r"\(I medio: ([^)]*)\)", html)
+    return dict(re.findall(r"\b(I{1,3}) (\d,\d+)", m.group(1))) if m else {}
+
+
 def main(argv):
     path = argv[1] if len(argv) > 1 else "tei/text/castello-anima-teiText.xml"
     try:
@@ -212,6 +232,14 @@ def main(argv):
         obs = late.get(book, (0, 0))
         if obs != exp:
             errors.append(f"guardie tardive Libro {book} (totale, alte o critiche): atteso {exp}, osservato {obs}")
+
+    try:
+        with open(FIG2, encoding="utf-8") as f:
+            dich = caption_means(f.read())
+    except OSError:
+        dich = {}
+    if dich != mean_I(root):
+        errors.append(f"medie di I per libro nella didascalia di {FIG2}: dichiarate {dich}, calcolate {mean_I(root)}")
 
     # 1:1 unita' <-> fs (invariante forte del modello)
     if observed["unita"] != observed["fs"]:

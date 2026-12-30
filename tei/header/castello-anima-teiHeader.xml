@@ -2108,6 +2108,20 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change xml:id="rev-2026-12-30-protesta-libro-I" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> La
+                protesta d'ortodossia nel proemio del Libro I. Per decisione dell'editore
+                seg-b1-pro-p2-invocatio-ortodossia («dalla quale io mi protesto esser seguace sino all'ultimo istante
+                di mia vita», c. 1r) passa da delimitazione a declaratio, rischio dottrinale, I da 0.333 a 0.907,
+                critical, come II.1 § 1; con l'operazione sono riallineati commento, subtype, funzione, esposizione
+                e fase. Restano invariati seg-b3-pro-p2-ignoranza (attenuatio) e
+                seg-b3-c7p13-precisazione-potenza-peccare (precisatio). La regola è in
+                docs/Protocollo-indice-impatto.md: la dichiarazione si riconosce dal performativo in prima persona; la
+                concessione («non nego, però») e la scusa per ignoranza non bastano. Segmentazione e testo di lettura
+                invariati. Classi ora: low 716, medium 94, high 114, critical 20; operazioni: delimitazione 726,
+                precisatio 162, riequilibrio 31, declaratio 20, attenuatio 5; rischi: ambiguità 770, dottrinale 38.
+                Conteggi ora: change 129; aggiornati nei documenti, nelle figure e in tools/conteggi_guard.py.
+                docs/base-dati_campionamento.md dichiara fuori dal campione III.9 e la prima parte di II.20.
+            </change>
             <change xml:id="rev-2026-12-30-passi-finali" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> Passi
                 finali dopo l'audit di collazione. Mani: le glosse marginali di I.4 § 23 («Domine, quid vis me
                 facere?», c. 9r) e di III.5 § 9 («Ciò s'intende per non tempo…», c. 167r) passano da #ink_1 a
