@@ -2108,6 +2108,15 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change xml:id="rev-2026-12-31-pb-165v" when="2026-12-31" who="#editor" ana="#fase-quality-assurance"> Cambio
+                di carta mancante in III.4: aggiunto pb 165v all'inizio del § 5 («E qui pare mi disdicesse di
+                quanto ho detto sopra»), dentro seg-b3-c4p5-precisatio-sospensione, come 167v in III.5. Il punto
+                è concorde nella trascrizione diplomatica e nell'interpretativa dell'editore e nell'edizione a
+                stampa (p. 283): c. 165r finisce con «senza però detrimento di corpo». Il seg porta change con il
+                rinvio a questa voce. Testo di lettura, segmentazione, @ana e indice invariati. Conteggi ora: pb
+                270, change 130; aggiornati nei documenti. docs/interventi-editoriali.md rigenerato: gli
+                interventi di III.4 §§ 5, 7 e 8 passano da c. 165r a c. 165v.
+            </change>
             <change xml:id="rev-2026-12-30-protesta-libro-I" when="2026-12-30" who="#editor" ana="#fase-quality-assurance"> La
                 protesta d'ortodossia nel proemio del Libro I. Per decisione dell'editore
                 seg-b1-pro-p2-invocatio-ortodossia («dalla quale io mi protesto esser seguace sino all'ultimo istante

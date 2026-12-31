@@ -156,8 +156,8 @@
 | 103 | `add` | 163v | seg-b3-c3p7-declaratio-verita | substitution | #ink_1 |  | i |
 | 104 | `add` | 163v | seg-b3-c3p7-declaratio-verita | substitution | #ink_1 |  | i |
 | 105 | `add` | 164v | seg-b3-c3p14-mirabilia | margin-left | #ink_3-dark | medium | dico ciò non perché non s'ha detto la |
-| 106 | `add` | 165r | seg-b3-c4p5-precisatio-sospensione | substitution | #ink_1 |  | i |
-| 107 | `add` | 165r | seg-b3-c4p7-nuova-caccia-vecchia | supralinear | #ink_3-dark | low | le |
+| 106 | `add` | 165v | seg-b3-c4p5-precisatio-sospensione | substitution | #ink_1 |  | i |
+| 107 | `add` | 165v | seg-b3-c4p7-nuova-caccia-vecchia | supralinear | #ink_3-dark | low | le |
 | 108 | `add` | 167r | seg-b3-c5p7-amore-prossimo | substitution | #ink_1 |  | e |
 | 109 | `add` | 167r | seg-b3-c5p8-non-desiderar-croce | supralinear | #ink_1 |  | ar |
 | 110 | `add` | 167r | seg-b3-c5p9-non-desiderar-morte | margin-left | #ink_2 | medium | Ciò s'intende per non |
@@ -327,7 +327,7 @@
 | 274 | `del` | 163v | seg-b3-c3p7-statuette | deletion | #ink_1 |  | di silen |
 | 275 | `del` | 164r | seg-b3-c3p12-linguaggio | deletion | #ink_1 |  |  |
 | 276 | `del` | 165r | seg-b3-c4p3-ineffabilita-labirinto | deletion | #ink_1 |  | pa |
-| 277 | `del` | 165r | seg-b3-c4p5-precisatio-sospensione | correction | #ink_1 |  | e |
+| 277 | `del` | 165v | seg-b3-c4p5-precisatio-sospensione | correction | #ink_1 |  | e |
 | 278 | `del` | 167r | seg-b3-c5p7-amore-prossimo | correction | #ink_1 |  | a |
 | 279 | `del` | 167v | seg-b3-c5p12-affetti-persi | deletion | #ink_1 |  | che |
 | 280 | `del` | 167v | seg-b3-c5p16-tocchi-sostanza | deletion | #ink_1 |  | vecchi |
@@ -421,7 +421,7 @@
 | 368 | `subst` | 162v | seg-b3-c3p1-esortazione |  |  |  |  |
 | 369 | `subst` | 163v | seg-b3-c3p7-declaratio-verita |  |  |  |  |
 | 370 | `subst` | 163v | seg-b3-c3p7-declaratio-verita |  |  |  |  |
-| 371 | `subst` | 165r | seg-b3-c4p5-precisatio-sospensione |  |  |  |  |
+| 371 | `subst` | 165v | seg-b3-c4p5-precisatio-sospensione |  |  |  |  |
 | 372 | `subst` | 167r | seg-b3-c5p7-amore-prossimo |  |  |  |  |
 | 373 | `subst` | 176v | seg-b3-c8p10-quattroparti |  |  |  |  |
 | 374 | `subst` | 193r | seg-b3-c12p2-atteggiare-acquisita |  |  |  |  |
@@ -462,7 +462,7 @@
 | 409 | `retrace` | 164v | seg-b3-c4p2-attuale-habituale |  | #ink_1 | medium | l |
 | 410 | `retrace` | 165r | seg-b3-c4p3-ineffabilita-labirinto |  | #ink_1 | medium | c |
 | 411 | `retrace` | 165r | seg-b3-c4p3-ineffabilita-labirinto |  | #ink_1 | medium | n |
-| 412 | `retrace` | 165r | seg-b3-c4p7-nuova-caccia-vecchia |  | #ink_1 | medium | s |
+| 412 | `retrace` | 165v | seg-b3-c4p7-nuova-caccia-vecchia |  | #ink_1 | medium | s |
 | 413 | `retrace` | 166v | seg-b3-c5p6-cessano-zeli |  | #ink_1 | medium | z |
 | 414 | `retrace` | 167v | seg-b3-c5p12-affetti-persi |  | #ink_1 | medium | a |
 | 415 | `retrace` | 169r | seg-b3-c6p8-innocenza-guardia |  | #ink_1 |  | b |
@@ -692,7 +692,7 @@
 | 639 | `supplied` | 163v | seg-b3-c3p7-magnificar | hole |  | medium | i |
 | 640 | `supplied` | 164v | seg-b3-c3p14-mirabilia | hole |  | medium | modo |
 | 641 | `supplied` | 164v | seg-b3-c3p14-mirabilia | hole |  | medium | arse |
-| 642 | `supplied` | 165r | seg-b3-c4p8-conclusio | hole |  | medium | à |
+| 642 | `supplied` | 165v | seg-b3-c4p8-conclusio | hole |  | medium | à |
 | 643 | `supplied` | 166v | seg-b3-c5p6-non-capace-pena | hole |  | medium | e |
 | 644 | `supplied` | 167r | seg-b3-c5p7-amore-prossimo | hole |  | medium | i |
 | 645 | `supplied` | 167r | seg-b3-c5p9-non-desiderar-morte | hole |  | medium | e |

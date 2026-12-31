@@ -13,15 +13,15 @@ Nell'ottica della **trasparenza** e dell'integrità della ricerca, questo docume
 ### Strumenti impiegati
 Non tutti gli strumenti elencati sono usati in ogni fase; la sezione **«Ambiti d'uso»** specifica l'impiego effettivo.
 
-- **Claude (claude-opus-4-8) / Claude Code (Anthropic)** — assistente conversazionale e di programmazione.
+- **Claude (claude-opus-4-8) / Claude Code (Anthropic)** — assistente conversazionale e di programmazione; revisione della codifica e dei file assistita da modelli Claude (Anthropic), con seconde letture di Codex (OpenAI) e Gemini (Google).
 - **Google Gemini** e **Gemini Notebook** — assistente conversazionale e analisi/sintesi di documenti; e modello di riserva della pipeline, configurato e mai invocato.
 - **Elicit** (elicit.com) — assistente di ricerca per il reperimento e la sintesi della letteratura scientifica.
 - **Litmaps** (litmaps.com) — mappatura e visualizzazione delle reti di citazioni della letteratura scientifica.
 
 ### Ambiti d'uso
 L'IA è stata usata come **strumento di supporto** per:
-- **Codifica TEI** — compiti tecnici e ripetitivi (controlli di validità XML/TEI, coerenza della marcatura, bozze di script di verifica) e **test di protocolli di trascrizione automatizzata**;
-- **Esperimenti controllati** (Fase 2) — generazione di *varianti sperimentali* di singoli luoghi (rimozione di una citazione `-CIT`, ripristino dello stato anteriore a una revisione d'autrice o di mano esterna (cassatura o aggiunta) `+TEXTsub`, integrazione di una citazione richiamata `+CIT`) al **solo scopo di misurarne l'effetto** su chiarezza, coesione e stabilità dottrinale. Ogni variante è **validata dall'editore** (l'IA *propone, non decide*; nessuna fonte inventata — la citazione deve esistere nell'anagrafe), è **tracciata** (modello, seed, hash, esito in `logs/runs.tsv`) e **non entra mai nel testo costituito**: resta in un apparato *esterno* (`variants/`), separato dall'edizione. Metodo in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
+- **Codifica TEI** — compiti tecnici e ripetitivi (controlli di validità XML/TEI, coerenza della marcatura, bozze di script di verifica) e **test di protocolli di trascrizione automatizzata**. Nella revisione della codifica il modello propone i valori di `@ana` e l'editore li accoglie o li corregge; la pratica è circoscritta alla revisione;
+- **Esperimenti controllati** (Fase 2) — generazione di *varianti sperimentali* di singoli luoghi (rimozione di una citazione `-CIT`, ripristino dello stato anteriore a una revisione d'autrice (cassatura o aggiunta) `+TEXTsub`, integrazione di una citazione richiamata `+CIT`) al **solo scopo di misurarne l'effetto** su chiarezza, coesione e stabilità dottrinale. Ogni variante è **validata dall'editore** (l'IA *propone, non decide*; nessuna fonte inventata — la citazione deve esistere nell'anagrafe), è **tracciata** (modello, seed, hash, esito in `logs/runs.tsv`; per le operazioni sottrattive `-CIT` e `+TEXTsub`, eseguite anch'esse dal modello, il campo `model` porta `n/a` per convenzione) e **non entra mai nel testo costituito**: resta in un apparato *esterno* (`variants/`), separato dall'edizione. Metodo in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
 - **Ricognizione bibliografica** — reperimento, mappatura e sintesi preliminare della letteratura (Elicit, Litmaps), sempre con **verifica diretta** di ogni fonte e citazione da parte dell'autore.
 
 ### Supervisione umana e responsabilità
@@ -42,7 +42,7 @@ L'IA è stata usata come **strumento di supporto** per:
 
 ### Tracciabilità e riproducibilità
 - Il contributo dell'IA è **assistivo e supervisionato**: è dichiarato in questo documento ed è ricostruibile dalla **cronologia dei commit** del repository, di cui l'autore è l'unico autore.
-- L'autore **conserva i modelli di *prompt*** e i flussi di *prompt-engineering* impiegati, organizzati come ***skill* riutilizzabili** degli strumenti di IA e sottoposti a **revisione mensile**. Le istanze dei *prompt* sul singolo luogo del testo non sono conservate: il registro ne riporta solo il codice `prompt_hash` ([`logs/README.md`](logs/README.md)).
+- L'autore **conserva i modelli di *prompt*** e i flussi di *prompt-engineering* impiegati, organizzati come ***skill* riutilizzabili** degli strumenti di IA e sottoposti a **revisione mensile**. Il modello di *prompt* di `+TEXTsub` è stato fissato il 31 dicembre 2026, dopo le esecuzioni registrate ([protocollo](docs/protocollo-IA-codifica.md), Task F). Le istanze dei *prompt* sul singolo luogo del testo non sono conservate: il registro ne riporta solo il codice `prompt_hash` ([`logs/README.md`](logs/README.md)).
 - Per la **codifica TEI assistita da AI**, il metodo operativo — ruolo dell'AI, prompt, cardinalità, guardie e verifica — è fissato nel [**protocollo operativo per la codifica assistita da AI**](docs/protocollo-IA-codifica.md), versionato col repository e verificabile in CI: attua in modo concreto i principi di trasparenza e sorveglianza umana dichiarati qui.
 
 ### Allineamento ai principi di *Trustworthy AI*
@@ -59,15 +59,15 @@ In the spirit of **transparency** and research integrity, this document clearly 
 ### Tools used
 Not all listed tools are used at every stage; the **"Scope of use"** section specifies actual use.
 
-- **Claude (claude-opus-4-8) / Claude Code (Anthropic)** — conversational and coding assistant.
+- **Claude (claude-opus-4-8) / Claude Code (Anthropic)** — conversational and coding assistant; review of the encoding and files assisted by Claude models (Anthropic), with second readings by Codex (OpenAI) and Gemini (Google).
 - **Google Gemini** and **Gemini Notebook** — conversational assistant and document analysis/synthesis; and the pipeline's fallback model, configured and never invoked.
 - **Elicit** (elicit.com) — research assistant for finding and summarising scholarly literature.
 - **Litmaps** (litmaps.com) — mapping and visualisation of scholarly citation networks.
 
 ### Scope of use
 AI was used as a **supporting tool** for:
-- **TEI encoding** — technical and repetitive tasks (XML/TEI validity checks, markup consistency, drafts of verification scripts) and **testing of automated transcription protocols**;
-- **Controlled experiments** (Phase 2) — generation of *experimental variants* of individual loci (citation removal `-CIT`, restoration of the state prior to an authorial or external-hand revision (a cancellation or an addition) `+TEXTsub`, integration of an alluded citation `+CIT`) **solely to measure their effect** on clarity, cohesion and doctrinal stability. Every variant is **editor-validated** (the AI *proposes, does not decide*; no invented sources — the citation must exist in the authority list), **traced** (model, seed, hash, outcome in `logs/runs.tsv`) and **never enters the constituted text**: it stays in an *external* apparatus (`variants/`), separate from the edition. Method in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
+- **TEI encoding** — technical and repetitive tasks (XML/TEI validity checks, markup consistency, drafts of verification scripts) and **testing of automated transcription protocols**. In the revision of the encoding the model proposes the `@ana` values and the editor accepts or corrects them; the practice is confined to the revision;
+- **Controlled experiments** (Phase 2) — generation of *experimental variants* of individual loci (citation removal `-CIT`, restoration of the state prior to an authorial revision (a cancellation or an addition) `+TEXTsub`, integration of an alluded citation `+CIT`) **solely to measure their effect** on clarity, cohesion and doctrinal stability. Every variant is **editor-validated** (the AI *proposes, does not decide*; no invented sources — the citation must exist in the authority list), **traced** (model, seed, hash, outcome in `logs/runs.tsv`; for the subtractive operations `-CIT` and `+TEXTsub`, also carried out by the model, the `model` field is `n/a` by convention) and **never enters the constituted text**: it stays in an *external* apparatus (`variants/`), separate from the edition. Method in [`docs/protocollo-IA-codifica.md`](docs/protocollo-IA-codifica.md);
 - **Bibliographic reconnaissance** — finding, mapping and preliminary summarising of the literature (Elicit, Litmaps), always with the author's **direct verification** of every source and citation.
 
 ### Human oversight and responsibility
@@ -88,7 +88,7 @@ AI was used as a **supporting tool** for:
 
 ### Traceability and reproducibility
 - The AI contribution is **assistive and supervised**: it is disclosed in this document and reconstructable from the repository's **commit history**, of which the author is the sole author.
-- The author **keeps the *prompt* templates** and the *prompt-engineering* workflows used, organised as **reusable *skills*** for the AI tools and subject to **monthly review**. The prompts instantiated on individual loci are not kept: the log records only their `prompt_hash` code ([`logs/README.md`](logs/README.md)).
+- The author **keeps the *prompt* templates** and the *prompt-engineering* workflows used, organised as **reusable *skills*** for the AI tools and subject to **monthly review**. The `+TEXTsub` *prompt* template was fixed on 31 December 2026, after the recorded runs ([protocol](docs/protocollo-IA-codifica.md), Task F). The prompts instantiated on individual loci are not kept: the log records only their `prompt_hash` code ([`logs/README.md`](logs/README.md)).
 - For **AI-assisted TEI encoding**, the operational method — the AI's role, prompts, cardinalities, guards and verification — is fixed in the [**AI-assisted encoding protocol**](docs/protocollo-IA-codifica.md), versioned with the repository and CI-verifiable: it concretely implements the transparency and human-oversight principles declared here.
 
 ### Alignment with *Trustworthy AI* principles
@@ -103,4 +103,4 @@ This use is consistent with the *Ethics Guidelines for Trustworthy AI* (High-Lev
 
 ---
 
-*Ultimo aggiornamento · Last updated: 11 · 08 · 2026 — Luciano Longo*
+*Ultimo aggiornamento · Last updated: 31 · 12 · 2026 — Luciano Longo*

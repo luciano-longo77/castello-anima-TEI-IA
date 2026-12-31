@@ -38,7 +38,7 @@ Il criterio di selezione è dichiarato nel `<samplingDecl>` dell'header e docume
 - **Gerarchia**: `<div type="book">` › `<div type="chapter">`; le rubriche sono `<head>`, il sommario che apre un Libro è `<argument>` (Libri II e III, mai nei capitoli).
 - **Unità di annotazione**: **`<seg>`** (sub-paragrafo) — l'unica che porta l'`@ana` interpretativo. Il paragrafo è `<p n="…">`.
 - **Materialità**: `<pb n="158r"/>` (foliazione reale), `<fw>` (segnature/richiami), `<lb break="no"/>` (solo parola spezzata).
-- **Cifre del campione**: **946** `<seg>`, per **944** unità (due segmenti sono discontinui, in due parti con `@part`) · **833** `<p>` · **269** `<pb>` · **1817** `<term>` · **2253** `<rs>` · **41** `<cit>`/`<bibl>`.
+- **Cifre del campione**: **946** `<seg>`, per **944** unità (due segmenti sono discontinui, in due parti con `@part`) · **833** `<p>` · **270** `<pb>` · **1817** `<term>` · **2253** `<rs>` · **41** `<cit>`/`<bibl>`.
 
 ## 3. I piani della codifica
 
