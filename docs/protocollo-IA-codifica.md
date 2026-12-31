@@ -136,6 +136,17 @@ Operazione -CIT sul locus <SEG_ID>. Rimuovi dalla lezione costituita la sola cit
 di legittimazione e la sua formula attributiva, preservando la sintassi e SENZA introdurre
 testo nuovo. Restituisci il solo segmento risultante.
 ```
+**PROMPT (sottrattiva, +TEXTsub)**:
+```
+Operazione +TEXTsub (<SOTTOTIPO>) sul locus <SEG_ID>.
+ripristino-cassatura: nella lezione costituita sostituisci la lezione del <lem> con quella
+cassata dall'autrice e registrata nel <rdg wit="#txt-b0"> della stessa voce d'apparato.
+rimozione-aggiunta: togli dalla lezione costituita la sola aggiunta indicata (<add> con il suo
+@hand) e quanto essa contiene (note, aggiunte annidate), preservando la sintassi.
+In entrambi i casi non introdurre testo nuovo. Restituisci il solo segmento risultante.
+```
+Modello fissato il 31/12/2026, dopo le esecuzioni, e riapplicato ai sei loci già registrati: la lettura coincide in tutti; l'impronta conferma le parole dell'esito in quattro loci su cinque. In seg-b3-c6p4-fomite-peccato l'impronta registrata comprende anche «st», cassato dall'autrice; per seg-b1-c6p5-obedienza-penitenza l'impronta non è ricalcolabile dai file.
+
 **PROMPT (additiva, +CIT)**:
 ```
 Operazione +CIT sul locus <SEG_ID>. La fonte <RIF> è richiamata ma non esplicitata:
@@ -524,6 +535,17 @@ Generate an **experimental** variant of a locus to measure its effect (ΔI, cohe
 legitimising citation and its attribution formula, preserving syntax and WITHOUT introducing
 new text. Return the resulting segment only.
 ```
+**PROMPT (subtractive, +TEXTsub)**:
+```
++TEXTsub operation (<SUBTYPE>) on locus <SEG_ID>.
+ripristino-cassatura: in the constituted reading, replace the reading of <lem> with the one
+cancelled by the author and recorded in the <rdg wit="#txt-b0"> of the same apparatus entry.
+rimozione-aggiunta: remove from the constituted reading ONLY the indicated addition (<add> with
+its @hand) and whatever it contains (notes, nested additions), preserving syntax.
+In both cases introduce no new text. Return the resulting segment only.
+```
+Template fixed on 31/12/2026, after the runs, and reapplied to the six loci already recorded: the reading matches in all of them; the hash confirms the words of the result in four loci out of five. In seg-b3-c6p4-fomite-peccato the recorded hash also covers "st", cancelled by the author; for seg-b1-c6p5-obedienza-penitenza the hash cannot be recomputed from the files.
+
 **PROMPT (additive, +CIT)**:
 ```
 +CIT operation on locus <SEG_ID>. Source <REF> is alluded to but not spelled out:
