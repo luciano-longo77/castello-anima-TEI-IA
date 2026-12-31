@@ -17,7 +17,7 @@
   (un `<TEI>` autonomo con `<listApp type="counterfactual-ai">`): raccoglie tutte le
   varianti, ciascuna ancorata per `@loc` al `<seg>` del testo. Il teiText di produzione
   resta **intatto** (link unidirezionale: dall'apparato al testo, mai il contrario).
-- [`backlog-textsub-additions.md`](backlog-textsub-additions.md) — **censimento** delle aggiunte marginali/interlineari (guardie T3) candidate a un +TEXTsub del sottotipo *rimozione-aggiunta*; backlog di estensione post-paper.
+- [`backlog-textsub-additions.md`](backlog-textsub-additions.md) — **censimento** delle aggiunte d'autrice a margine, in interlinea e nello specchio di scrittura, candidate a un +TEXTsub del sottotipo *rimozione-aggiunta*; backlog di estensione post-paper.
 - questo `README.md`.
 
 Per ogni **locus × operazione** una variante generata sotto controllo:
@@ -53,9 +53,8 @@ Ogni variante approvata è:
    `teiHeader` → `xenoData/audit_trail`): `locus_id · operation · seed · model · prompt_hash ·
    output_hash · reviewer · esito · notes`.
 
-Così la variante non è un file scollegato: **entra nella tradizione critica** del testo come
-apparato (un `<rdg>` in `<app>`, come una variante d'autore), ma **esterna** al testo — ancorata al
-`<seg>` per `@loc` — ed è **rigenerabile** dalla lezione costituita (per le sottrattive) o **certificata** dall'`output_hash` (per il +CIT generativo, che non ha un seed effettivo).
+La prova sperimentale è registrata con la stessa grammatica dell'apparato (un `<rdg>` in `<app>`), ma
+non è una lezione della tradizione e resta **esterna** al testo: è ancorata al `<seg>` per `@loc` ed è **rigenerabile** dalla lezione costituita (per le sottrattive) o **certificata** dall'`output_hash` (per il +CIT generativo, che non ha un seed effettivo).
 
 ## Nota del 21/12/2026: i +CIT di Gal 2,20
 Cinque `app` +CIT inseriscono Gal 2,20 (`seg-b3-c8p24-divenuta-altrodio`,

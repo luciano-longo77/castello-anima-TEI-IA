@@ -27,7 +27,7 @@ La **fonte normativa è il TEI** — `../tei/taxonomy/tassonomia-gh.xml`. Il fil
 python3 ../tools/gen_skos.py ../tei/taxonomy/tassonomia-gh.xml https://w3id.org/castello-anima-vocab/ alignments.tsv > castello-anima-vocab.ttl
 ```
 
-La CI (`Vocab SKOS`) impone due invarianti a ogni push: **(1) sync** — il `.ttl` committato deve essere byte-identico alla rigenerazione dalla tassonomia; **(2) round-trip** — ogni token `@ana` e ogni banda del teiText deve avere un `skos:Concept` con quella `notation`.
+La CI (`Vocab SKOS`) impone due invarianti sui push e sulle pull request verso `main` che toccano i file di sua competenza: **(1) sync** — il `.ttl` committato deve essere byte-identico alla rigenerazione dalla tassonomia; **(2) round-trip** — ogni token `@ana` e ogni banda del teiText deve avere un `skos:Concept` con quella `notation`.
 
 ## Modello
 
@@ -39,7 +39,7 @@ La CI (`Vocab SKOS`) impone due invarianti a ogni push: **(1) sync** — il `.tt
 
 ## URI e persistenza
 
-Base URI: `https://w3id.org/castello-anima-vocab/` (ogni concetto = base + `xml:id`). Persistenza via **w3id.org** (vedi `../w3id/`) con **GitHub Pages** come host del file. Gli URI «si accendono» quando la PR a w3id passa, senza rigenerare (la base è già nel `.ttl`).
+Base URI: `https://w3id.org/castello-anima-vocab/` (ogni concetto = base + `xml:id`). Persistenza via **w3id.org** (vedi `../w3id/`) con **GitHub Pages** come host del file. Gli URI sono attivi: la pull request a w3id ([perma-id/w3id.org#6580](https://github.com/perma-id/w3id.org/pull/6580)) è stata accolta.
 
 ## Allineamenti esterni (opzionali)
 

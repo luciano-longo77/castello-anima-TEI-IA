@@ -2108,6 +2108,25 @@
                 xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="mets.xml"/>
         </xenoData>
         <revisionDesc status="consolidated">
+            <change xml:id="rev-2026-12-31-verifica-documentazione" when="2026-12-31" who="#editor" ana="#fase-quality-assurance"> Verifica
+                della documentazione Markdown sui dati del repository. docs/base-dati_campionamento.md: i cit del
+                testo sono 41 (il documento ne dichiarava 40) e l'authority list del § 3.4 comprende ora anche
+                Ps 135,4, Act 9,6 e S. Agostino, Serm. 151,7, già presenti nell'Appendice e nell'anagrafe. Le
+                operazioni della Fase 2 sono dette «sperimentali» anche nella guida introduttiva, e
+                variants/README.md dichiara che la prova sperimentale resta esterna al testo e non è una lezione.
+                docs/architettura.md distingue le fonti dai derivati effettivi; docs/indice-impatto.md indica dove
+                stanno i modelli di prompt e il percorso esatto dei comandi; vocab/README.md dà per attivi gli URI
+                w3id. Allineate le descrizioni della CI e i rinvii interni. AI-USE.md dichiara le dieci
+                rigenerazioni automatiche dei documenti derivati; il censimento +TEXTsub comprende ora le otto
+                aggiunte prima escluse (46 in tutto); il protocollo e il Sistema Tassonomico non prescrivono più
+                rami e pull request; corretto un refuso nel commento di gen-interventi-editoriali.yml.
+                III.39 §§ 5 e 6, c. 259v: «di essa» e «o altre cose simili», in interlinea inferiore, passano da ink_1 a
+                ink_3-dark, perché la diplomatica le dà come fine delle aggiunte tardive che le contengono.
+                Nel § 6 l'interlinea è limitata a «cose simili» (nota 5 della diplomatica): «o altre» resta nel rigo,
+                dentro la stessa aggiunta tardiva.
+                Testo, segmentazione, @ana e indice invariati; nell'apparato cambiano soltanto la mano di queste due
+                aggiunte e, nel § 6, l'estensione dell'interlinea. Conteggi ora: change 131; aggiornati nei documenti.
+            </change>
             <change xml:id="rev-2026-12-31-pb-165v" when="2026-12-31" who="#editor" ana="#fase-quality-assurance"> Cambio
                 di carta mancante in III.4: aggiunto pb 165v all'inizio del § 5 («E qui pare mi disdicesse di
                 quanto ho detto sopra»), dentro seg-b3-c4p5-precisatio-sospensione, come 167v in III.5. Il punto

@@ -28,7 +28,7 @@ sono stati **scartati**: contengono cancellature illeggibili (`<gap>`) o frammen
 lezione sostanziale da ripristinare. La ricognizione dell'intero testo (179 `<del>`, di cui 147 con testo
 leggibile, 73 di 1-2 caratteri) conferma che l'autografo **non attesta auto-censura di passaggi**: le forme +TEXTsub praticabili
 sono la (a) su una vera sostituzione di parola e la (b) sulle guardie prudenziali a margine. Censimento
-completo delle aggiunte in [`../variants/backlog-textsub-additions.md`](../variants/backlog-textsub-additions.md).
+delle 46 aggiunte sostanziali a margine, in interlinea e tardive nello specchio di scrittura in [`../variants/backlog-textsub-additions.md`](../variants/backlog-textsub-additions.md).
 
 ## Nota su +CIT (cluster «un altro Dio»)
 Il +CIT opera sul **cluster di deificazione** «l'anima divenuta un altro Dio (per participatione/gratia)».

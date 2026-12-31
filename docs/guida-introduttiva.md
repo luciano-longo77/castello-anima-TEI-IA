@@ -46,9 +46,9 @@ tematiche). Le citazioni latine sono marcate come `<cit>` e censite a parte.
 ## 3. La pipeline sperimentale (come lavora l'IA)
 
 Per misurare quanto un elemento *regge* il testo, la pipeline ne genera una **variante
-sperimentale** e ne osserva l'effetto. Le operazioni consolidate sono tre:
+sperimentale** e ne osserva l'effetto. Le operazioni sperimentali sono tre:
 
-- **−CIT** — toglie una citazione di legittimazione, con la sua formula attributiva (sottrattiva);
+- **−CIT** — rimozione di una citazione, con la sua formula attributiva (sottrattiva);
 - **+TEXTsub** — ripristino dello stato anteriore a una revisione, in due sottotipi (*ripristino-cassatura* e *rimozione-aggiunta*) (sottrattiva);
 - **+CIT** — esplicita una citazione **allusa e attestata** (additiva: l'**unica** operazione generativa).
 

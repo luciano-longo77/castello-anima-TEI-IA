@@ -34,7 +34,7 @@
 
 **Ambiente di verifica** (locale come in CI): `python3` + `lxml`, `xmllint` (`libxml2-utils`), `jing`; le guardie in `.github/workflows/scripts/`, `schema/tei_all.rng`, `schema/impactindex.sch`. **Per la riproducibilità, fissa e registra le versioni** (nel change log o in un file di ambiente): TEI P5 (release del `tei_all.rng` vendorizzato), `python`, `lxml`, `libxml2`/`xmllint`, `jing`; e — quando si usa l'AI — **modello e versione**.
 
-**Stato di lavoro**: si opera **su un ramo, mai su `main`**; **un capitolo/segmento per volta**; nulla si consegna se non passa §3.
+**Stato di lavoro**: si opera sulla copia locale; il commit lo fa l'editore, dopo la verifica del §3; **un capitolo/segmento per volta**; nulla si consegna se non passa §3.
 
 ## 1. Confini (non negoziabili)
 1. **Proponi, non decidere.** Ogni intervento è una proposta; valida l'editore umano.
@@ -433,7 +433,7 @@ Questo protocollo attua la dichiarazione d'uso dell'IA del repository — [**AI-
 
 **Verification environment** (local, as in CI): `python3` + `lxml`, `xmllint` (`libxml2-utils`), `jing`; the guards in `.github/workflows/scripts/`, `schema/tei_all.rng`, `schema/impactindex.sch`. **For reproducibility, pin and record the versions** (in the change log or an environment file): TEI P5 (the vendored `tei_all.rng` release), `python`, `lxml`, `libxml2`/`xmllint`, `jing`; and — when the AI is used — **model and version**.
 
-**Working state**: work **on a branch, never `main`**; **one chapter/segment at a time**; nothing ships unless it passes §3.
+**Working state**: work on the local copy; the editor makes the commit, after the §3 verification; **one chapter/segment at a time**; nothing ships unless it passes §3.
 
 ## 1. Boundaries (non-negotiable)
 1. **Propose, don't decide.** Every intervention is a proposal; the human editor validates.

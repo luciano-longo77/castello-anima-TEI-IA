@@ -95,8 +95,8 @@ Serialità decrescente dei marcatori nel campione codificato — **cioè 150 · 
 
 ## N e A - bande e valori-ancora
 
-Poiché la formula richiede un **numero** ma il giudizio filologico è affidabile solo a
-livello di **banda**, N e A si assegnano scegliendo una banda; il valore è poi determinato da
+La formula richiede un **numero**, mentre il giudizio filologico è affidabile solo a
+livello di **banda**. N e A si assegnano perciò scegliendo una banda; il valore è poi determinato da
 un **valore-ancora fisso** per banda. L'annotatore sceglie la banda, non il decimale.
 
 | Parametro | Critica | Alta | Media | Bassa |
@@ -210,11 +210,11 @@ Due modalità:
 
 ```bash
 # audit dell'intero teiText + validazione TEI
-python3 impact_index.py tei/text/castello-anima-teiText.xml \
+python3 tools/impact_index.py tei/text/castello-anima-teiText.xml \
         --rng <schema-relaxng> --sch <regole-schematron>
 
 # authoring da bande decise dall'annotatore
-python3 impact_index.py tei/text/castello-anima-teiText.xml --bands bande.csv
+python3 tools/impact_index.py tei/text/castello-anima-teiText.xml --bands bande.csv
 ```
 
 ```csv
@@ -272,8 +272,9 @@ da postulato a evidenza verificabile.
 
 L'IA agisce come **perturbatore controllato**, mai come interprete:
 
-- modello, parametri (**temperatura, top-p; seed nominale**), prompt e audit-trail sono fissati e
-  registrati nel blocco `xenoData` del teiHeader;
+- modello, parametri (**temperatura, top-p**), operazioni e campi dell'audit-trail sono dichiarati nel
+  blocco `xenoData` del teiHeader; i modelli di prompt stanno nel [protocollo](protocollo-IA-codifica.md)
+  (Task F), il seed, nominale, in [`logs/runs.tsv`](../logs/runs.tsv);
 - ogni output è sottoposto a controllo *expert-in-the-loop*: l'IA propone la perturbazione,
   il filologo ne stabilisce l'accettabilità dottrinale, teologica e stilistica;
 - l'**indice d'impatto è calcolato dalla formula AHP su N/A/F ed è quindi indipendente dal
@@ -304,4 +305,4 @@ L'indice d'impatto è uno **strumento euristico formalizzato**, non una misura a
 
 **6. Riproducibilità vs tracciabilità.** Le operazioni sottrattive (−CIT, +TEXTsub) operano su testo già presente e sono **deterministiche**; l'unica operazione **generativa** (+CIT) usa un motore che non espone un `seed`, quindi **non è riproducibile** in senso stretto. *Mitigazione:* per il +CIT si garantisce **tracciabilità** (modello+versione, prompt, `output_hash` dell'esito validato), non riproducibilità: ogni esito è *verificabile a posteriori*, pur non essendo *rigenerabile* identico.
 
-**Perimetro di validità.** Entro questi confini il metodo è uno strumento **formale, trasparente e auditabile** per trattare citazioni, glosse e rimandi come entità comparabili e per saggiarne la funzione con esperimenti ripetibili e revisionati (*expert-in-the-loop*). La sua forza non è la generalizzazione statistica, ma la **falsificabilità della pipeline**: ogni passo — annotazione, indice, variante sperimentale, misura — è ispezionabile, contestabile e rifattibile. I limiti qui dichiarati non indeboliscono i risultati: ne **definiscono l'ambito di validità**.
+**Perimetro di validità.** Entro questi confini il metodo è uno strumento **formale, trasparente e auditabile** per trattare citazioni, glosse e rimandi come entità comparabili e per saggiarne la funzione con esperimenti ripetibili e revisionati (*expert-in-the-loop*). La sua forza sta nella **falsificabilità della pipeline**: ogni passo — annotazione, indice, variante sperimentale, misura — è ispezionabile, contestabile e rifattibile. I limiti qui dichiarati non indeboliscono i risultati: ne **definiscono l'ambito di validità**.

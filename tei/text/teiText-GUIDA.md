@@ -39,7 +39,7 @@ Il testo è dato nella forma **interpretativa** costituita, a normalizzazione gr
        ├── <div type="book" n="2">          ← Libro II (11 capitoli: II.1–II.5, II.7–II.10, II.20, II.21)
        └── <div type="book" n="3">          ← Libro III (proemio + 19 capitoli)
              └── <div type="chapter" n="1">  ← III-cap1 → <p> → <seg xml:id="seg-b3-cNpP-label" ana="…">
- └── <standOff type="impact-index">        ← una <fs> per <seg>
+ └── <standOff type="impact-index">        ← una <fs> per unità (944; i <seg> sono 946)
  └── <standOff type="rhetorical-figures">  ← figure retoriche (<span>)
  └── <standOff type="semantic-focus">      ← aree tematiche (<span>)
  └── <standOff type="semantic-chains">     ← catene e relazioni (<link>)

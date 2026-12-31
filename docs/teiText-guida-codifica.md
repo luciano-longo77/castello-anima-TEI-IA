@@ -139,7 +139,7 @@ L'**indice d'impatto** tiene distinta la *categoria discreta* dal *calcolo*. La 
 
 Il `@cert` del `<seg>` e quello della sua `<fs>` di norma coincidono. Possono divergere quando l'incertezza riguarda le bande: il segmento è sicuro nella delimitazione e nell'interpretazione, mentre la scelta di `N_band` e `A_band` lo è meno. I casi sono tre, con `cert="high"` sul `<seg>` e `cert="medium"` sulla `<fs>`: `seg-b3-c19p24-rimando-metatestuale`, `seg-b3-c34p13-tentatione-agostino`, `seg-b3-c39p16-rubrica-insensibile`.
 
-Le **catene semantiche** raccolgono nello **`<standOff>`** i legami tematici e relazionali fra `<seg>`: nello `<standOff type="semantic-chains">` ogni `<linkGrp type="…" subtype="…">` contiene un `<link target="#seg-… #seg-…">` che unisce i segmenti che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). A differenza dell'indice d'impatto (una `<fs>` per seg) e del focus (una o più aree per seg), le catene sono **facoltative** e collegano *insiemi* di segmenti. Coprono **tutti e tre i libri**: 199 `<linkGrp>` in totale (Libro I 40, Libro II 46, Libro III 113).
+Le **catene semantiche** raccolgono nello **`<standOff>`** i legami tematici e relazionali fra `<seg>`: nello `<standOff type="semantic-chains">` ogni `<linkGrp type="…" subtype="…">` contiene un `<link target="#seg-… #seg-…">` che unisce i segmenti che condividono un tema, una metafora o una relazione (rischio↔operazione, intertesto). A differenza dell'indice d'impatto (una `<fs>` per unità) e del focus (una o più aree per seg), le catene sono **facoltative** e collegano *insiemi* di segmenti. Coprono **tutti e tre i libri**: 199 `<linkGrp>` in totale (Libro I 40, Libro II 46, Libro III 113).
 
 ## 6. Citazioni ed entità
 

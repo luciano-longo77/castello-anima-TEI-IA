@@ -44,7 +44,7 @@ Il sistema tassonomico si fonda sui seguenti principi strutturali:
 
 * Ogni valore dell'attributo `@ana` fa riferimento in modo **esplicito e univoco** a una categoria dichiarata in una tassonomia all'interno di `classDecl`.
 * Ogni tassonomia definisce **un asse interpretativo distinto**, non riducibile agli altri.
-* Le tassonomie sono **ortogonali ma non indipendenti**: la loro combinazione è regolata da vincoli interpretativi espliciti, alcuni **enforced da Schematron** (automatico) e altri **gestiti in fase editoriale** (manuale).
+* Le tassonomie sono **ortogonali ma non indipendenti**: la loro combinazione è regolata da vincoli interpretativi espliciti, alcuni **imposti da Schematron** (automatico) e altri **gestiti in fase editoriale** (manuale).
 
 Non è ammessa l'introduzione di valori annotativi che non siano dichiarati nelle tassonomie. Il modello non è ontologico in senso rigido, ma costituisce una **ontologia interpretativa leggera**, progettata per garantire:
 
@@ -312,7 +312,7 @@ Glosse esplicative che smorzano formulazioni rischiose...
 il vincolo è **formalmente dichiarato ma non ancora codificato in Schematron** (vedi §8.3).
 È gestito mediante **linee guide editoriali** e **revisione manuale** in fase di annotazione.
 
-**Status**: Un futuro aggiornamento a `taxonomy-sch.sch` dovrà includere una regola Schematron che enforci questa corrispondenza automaticamente, con l'eccezione dei sette segmenti elencati sopra.
+**Status**: Un futuro aggiornamento a `taxonomy-sch.sch` dovrà includere una regola Schematron che imponga questa corrispondenza automaticamente, con l'eccezione dei sette segmenti elencati sopra.
 
 ## 7. Querying (XPath/XQuery – esempi)
 >**Nota:** le query presuppongono che il namespace TEI (`xmlns:tei="http://www.tei-c.org/ns/1.0"`) sia correttamente dichiarato nel processore XPath/XQuery e che `@ana` contenga **pointer** (fragment identifier con `#`).
@@ -387,7 +387,7 @@ Parte di questi vincoli è oggi **imposta automaticamente dalla CI**; resta manu
 Se utilizzi questo sistema tassonomico o i file di validazione nella tua ricerca, cita come segue:
 
 **Citazione bibliografica**
-> Luciano Longo, *Sistema Tassonomico del modello TEI interpretativo per il Castello dell'anima di Teresa di San Geronimo* (versione 2026), Repository GitHub: https://github.com/luciano-longo77/castello-anima-TEI-IA
+> Luciano Longo, *Sistema Tassonomico del modello TEI interpretativo per il Castello dell'anima di Teresa di San Geronimo* (edizione 1.0, 2026), Repository GitHub: https://github.com/luciano-longo77/castello-anima-TEI-IA
 
 **Formato BibTeX**
 
@@ -403,10 +403,10 @@ Se utilizzi questo sistema tassonomico o i file di validazione nella tua ricerca
 ```
 
 ## 10. Workflow: aggiornamento e rigenerazione
-Ogni modifica al sistema tassonomico deve avvenire tramite **Pull Request** e includere:
+Ogni modifica al sistema tassonomico deve includere:
 
 1. **Aggiornamento di `tei/taxonomy/tassonomia-gh.xml`**: aggiunta/modifica di categorie o descrizioni.
-2. **Rigenerazione dello schema** (se necessario): usare Roma (oXygen) per generare `taxonomy-rng.rng` e `taxonomy-sch.sch` a partire da `tei/taxonomy/schema/taxonomy-odd.odd`. Aggiornare poi le impronte in `tei/taxonomy/schema/taxonomy-odd.sha256`, che la CI confronta con i tre file, e includere nella PR l'ODD, i due file generati e le impronte.
+2. **Rigenerazione dello schema** (se necessario): usare Roma (oXygen) per generare `taxonomy-rng.rng` e `taxonomy-sch.sch` a partire da `tei/taxonomy/schema/taxonomy-odd.odd`. Aggiornare poi le impronte in `tei/taxonomy/schema/taxonomy-odd.sha256`, che la CI confronta con i tre file, e includere nella stessa modifica l'ODD, i due file generati e le impronte.
 3. **Aggiornamento del presente documento (`Sistema Tassonomico.md`)** per riflettere i nuovi assi, categorie, o vincoli, inclusi eventuali aggiornamenti alla mappatura a tre assi interpretativi (§2) se una nuova tassonomia viene introdotta.
 
 ## 11. Materiali della cartella

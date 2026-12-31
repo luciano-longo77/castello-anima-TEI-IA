@@ -46,7 +46,7 @@
 
 ## Introduzione
 
-Il presente documento descrive la struttura del dataset utilizzato per l'edizione digitale e l'analisi computazionale del *Castello dell'anima* di suor Teresa di San Geronimo. L'obiettivo è fornire una base dati chiara, riusabile e trasparente per la pipeline TEI+IA sviluppata nel progetto, in cui la codifica TEI P5, l'analisi delle funzioni retorico‑dottrinali e la generazione controllata di varianti sperimentali (-CIT, +TEXTsub, +CIT) operano in modo integrato. Il dataset raccoglie i capitoli dei tre libri dell'opera che presentano maggiore rilevanza per la ricerca: sezioni ad alta sensibilità dottrinale, segmenti con densità intertestuale significativa e passaggi caratterizzati da glosse autoriali, chiarificazioni e dispositivi di sorveglianza. Per ciascun capitolo viene indicato il motivo della selezione, in relazione ai fenomeni mistici, pedagogici o prudenziali che il modello TEI deve rappresentare. Accanto alla definizione del campione, il documento include un'authority list completa delle citazioni bibliche, liturgiche, patristiche e mistiche utilizzate nel testo, con una classificazione funzionale (legittimazione, ancoraggio cristologico, marcatori di sofferenza, citazioni sponsali, sigilli dottrinali). Una sezione dedicata raccoglie inoltre le glosse selezionate come **matrice tipizzata sugli assi della tassonomia** (`operation`+F, `func`, `risk`, `mystic_state`/`relation`, `impact`), con i valori N, A e I calcolati per ciascuna occorrenza. Chiude il documento un quadro sintetico dell'intertestualità del Castello, che include riferimenti alla tradizione teresiana, giovannea e alle mistiche femminili post‑tridentine, oltre a elementi di quietismo, agiografia e intertestualità culturale. Insieme, questi materiali costituiscono la base metodologica, filologica e computazionale per l'intera analisi del manoscritto e garantiscono la piena riusabilità del dataset nel repository.
+Il presente documento descrive la struttura del dataset utilizzato per l'edizione digitale e l'analisi computazionale del *Castello dell'anima* di suor Teresa di San Geronimo. L'obiettivo è fornire una base dati chiara, riusabile e trasparente per la pipeline TEI+IA sviluppata nel progetto, in cui la codifica TEI P5, l'analisi delle funzioni retorico‑dottrinali e la generazione controllata di varianti sperimentali (-CIT, +TEXTsub, +CIT) operano in modo integrato. Il dataset raccoglie i capitoli dei tre libri dell'opera che presentano maggiore rilevanza per la ricerca: sezioni ad alta sensibilità dottrinale, segmenti con densità intertestuale significativa e passaggi caratterizzati da glosse autoriali, chiarificazioni e dispositivi di sorveglianza. Per ciascun capitolo viene indicato il motivo della selezione, in relazione ai fenomeni mistici, pedagogici o prudenziali che il modello TEI deve rappresentare. Accanto alla definizione del campione, il documento include un'authority list completa delle citazioni bibliche, liturgiche, patristiche e mistiche utilizzate nel testo, con una classificazione funzionale (legittimazione, ancoraggio cristologico, marcatori di sofferenza, citazioni sponsali, sigilli dottrinali). Una sezione dedicata raccoglie inoltre le glosse selezionate come **matrice tipizzata sugli assi della tassonomia** (`operation`+F, `func`, `risk`, `mystic_state`/`relation`, `impact`), con i valori N, A e I calcolati per ciascuna occorrenza. Chiude il documento un quadro sintetico dell'intertestualità del Castello, che include riferimenti alla tradizione teresiana, giovannea e alle mistiche femminili post‑tridentine, oltre a elementi di quietismo, agiografia e intertestualità culturale. Insieme, questi materiali costituiscono la base metodologica, filologica e computazionale per l'intera analisi del manoscritto e rendono riusabile il dataset nel repository.
 
 Questo documento costituisce la documentazione ufficiale del dataset utilizzato nel progetto *Intertestualità sotto sorveglianza: modello TEI+IA per il Castello dell'anima*. Raccoglie e descrive:
 
@@ -94,13 +94,15 @@ Questo documento è incluso nella cartella `docs/` del repository:
 
 ## Struttura del documento
 
-1. *Dataset* → capitoli selezionati e motivazioni
-2. *Razionale* metodologico della selezione
-3. *Authority list* delle citazioni
-4. *Citazioni* classificate per funzione e rischio
-5. *Glosse* tipizzate
-6. *Intertestualità* strutturale
-7. *Allegati* e riferimenti critici
+- §1 *Dataset* → capitoli selezionati
+- §2 *Razionale* metodologico della selezione
+- §3 *Citazioni utili* alla base dati, con l'*authority list* (§3.4)
+- §4 *Citazioni rilevanti*, classificate per funzione
+- §6 *Glosse* tipizzate
+- §7 *Intertestualità* strutturale
+- *Appendice*: authority file
+
+La numerazione passa dal §4 al §6: i numeri dei paragrafi delle glosse restano fissi perché altri documenti li citano.
 
 ## 1. Dataset
 
@@ -294,6 +296,7 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 - *Circumdederunt me dolores mortis* — Ps 114,3 (cc. 137v, 213r)
 - *Salvum me fac Deus* — Ps 68,2-3 (c. 236r)
 - *Astitit regina a dextris* — Ps 44,10 (c. 111r)
+- *Qui facit mirabilia magna solus* — Ps 135,4 (cc. 164v, 173r, 175v)
 
 #### 3.4.2 Vangeli
 - *Tristis est anima mea usque ad mortem* — Mt 26,38 (cc. 43r, 219r, 219v)
@@ -317,17 +320,19 @@ L'intero dataset può essere rappresentato in TEI P5 secondo lo schema proposto 
 - *Iam hiems transiit, imber abiit et recessit… surge amica mea et veni* — Ct 2,10-16 (cc. 146r, 146v, 185r, 185v)
 - *Secretum meum mihi* — Is 24,16 (cc. 29v, 66v, 148v, 175v, 195r)
 - *Deliciae meae esse cum filiis hominum* — Prov 8,31 (c. 239r)
+- *Domine, quid vis me facere?* — Act 9,6 (c. 9r, I.4)
 
 #### 3.4.5 Patristica e scolastica
 - *Amor meus crucifissus est, et ego cum illo* — S. Ignazio, *Ad Romanos* 7 (c. 219v, III.24)
 - *De Civitate Dei* — S. Agostino (c. 248v)
+- *In hoc bello est tota vita Sanctorum* — S. Agostino, Serm. 151,7 (c. 248r, III.34)
 - *Summa contra Gentiles* III.38 — S. Tommaso d'Aquino (cc. 133r, 160v)
 
 #### 3.4.6 Liturgia
 - *Pater noster, qui es in caelis* (c. 21r)
 - *Te Deum* (*Dignare Domine / Pleni sunt caeli / Te Deum laudamus*) (cc. 100r, 100v, 113v, 114r, 216r, 252v)
 
-**Totale attestato: 32 citazioni distinte** (26 bibliche + 3 patristiche + 1 scolastica + 2 liturgiche). *(Conteggio allineato all'anagrafe delle citazioni, `docs/anagrafe-citazioni.md`, registro dedicato; le 32 **fonti distinte** corrispondono a 40 **occorrenze** di `<cit>` nel testo TEI, con ricorrenze multiple di alcune fonti.)*
+**Totale attestato: 32 citazioni distinte** (26 bibliche + 3 patristiche + 1 scolastica + 2 liturgiche). *(Conteggio allineato all'anagrafe delle citazioni, `docs/anagrafe-citazioni.md`, registro dedicato; le 32 **fonti distinte** corrispondono a 41 **occorrenze** di `<cit>` nel testo TEI, con ricorrenze multiple di alcune fonti.)*
 
 ## 4. Citazioni rilevanti
 
@@ -438,7 +443,7 @@ La banda critica coincide con le due *declaratio* (F=3) d'autrice (III.38, III.3
 
 ### 7.1. Il rapporto con Teresa d'Ávila: continuità e rovesciamento
 
-Nel *Castello dell'anima*, la presenza della tradizione teresiana emerge nella metafora del "castello", che nel Seicento religioso è uno dei nuclei più riconoscibili della mistica femminile. Tuttavia, il senso dell'immagine viene profondamente trasformato. Nel modello avilese, il castello è la struttura stessa dell'anima e il percorso mistico consiste nel penetrare progressivamente nelle sue stanze più interiori. Nel *Castello* siciliano, al contrario, l'immagine viene ricontestualizzata: non è l'anima a essere un castello, ma è l'"orazione" ad avere la forma di un edificio ascensivo. L'orante non entra in sé, ma *costruisce* un luogo interiore. Questo spostamento semantico ha conseguenze decisive: **(1)** introduce una logica attiva (costruire) al posto di una logica introspettiva (entrare); **(2)** colloca l'esperienza mistica all'interno di una pedagogia ascetica più che visionaria; **(3)** crea un modello più compatibile con un contesto inquisitoriale, dove l'autonomia esperienziale poteva essere sospetta; **(4)** qui l'intertestualità non è imitazione, ma rielaborazione regolativa: l'immagine tradizionale permette di aprire un linguaggio familiare, ma il suo significato viene spostato per assicurare tracciabilità e ortodossia.
+Nel *Castello dell'anima*, la presenza della tradizione teresiana emerge nella metafora del "castello", che nel Seicento religioso è uno dei nuclei più riconoscibili della mistica femminile. Tuttavia, il senso dell'immagine viene profondamente trasformato. Nel modello avilese, il castello è la struttura stessa dell'anima e il percorso mistico consiste nel penetrare progressivamente nelle sue stanze più interiori. Nel *Castello* siciliano, al contrario, l'immagine viene ricontestualizzata: è l'"orazione", e non più l'anima, ad avere la forma di un edificio ascensivo. L'orante non entra in sé, ma *costruisce* un luogo interiore. Questo spostamento semantico ha conseguenze decisive: **(1)** introduce una logica attiva (costruire) al posto di una logica introspettiva (entrare); **(2)** colloca l'esperienza mistica all'interno di una pedagogia ascetica più che visionaria; **(3)** crea un modello più compatibile con un contesto inquisitoriale, dove l'autonomia esperienziale poteva essere sospetta; **(4)** qui l'intertestualità è una rielaborazione regolativa: l'immagine tradizionale permette di aprire un linguaggio familiare, ma il suo significato viene spostato per assicurare tracciabilità e ortodossia.
 
 ### 7.2. Presenza della tradizione giovannea: tecnica delle potenze e logica della notte
 
@@ -462,7 +467,7 @@ La presenza di formule che provengono dalla tradizione letteraria profana, come 
 
 ### 7.7. Intertesto esperienziale: l'esperienza personale come fonte legittimante
 
-Il testo fa ampio uso della formula *non parlo senza l'esperienza* in contesti centrali della direzione spirituale e del discernimento. Questa strategia non è retorica ma è un rimando mistico vero e proprio. L'esperienza, nel quadro femminile post‑tridentino, sostituisce l'autorità dottrinale e diventa un'intertestualità interna, dove l'autrice richiama il proprio vissuto come fonte del discorso spirituale. La sua esperienza è modellata su quella delle mistiche canoniche.
+Il testo fa ampio uso della formula *non parlo senza l'esperienza* in contesti centrali della direzione spirituale e del discernimento. Questa strategia va oltre la retorica ed è un rimando mistico. L'esperienza, nel quadro femminile post‑tridentino, sostituisce l'autorità dottrinale e diventa un'intertestualità interna, dove l'autrice richiama il proprio vissuto come fonte del discorso spirituale. La sua esperienza è modellata su quella delle mistiche canoniche.
 
 ## Appendice — Authority File
 

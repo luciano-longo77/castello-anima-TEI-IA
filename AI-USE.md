@@ -41,7 +41,7 @@ L'IA è stata usata come **strumento di supporto** per:
 - Non sono stati immessi dati personali o riservati oltre a quanto strettamente necessario e lecito.
 
 ### Tracciabilità e riproducibilità
-- Il contributo dell'IA è **assistivo e supervisionato**: è dichiarato in questo documento ed è ricostruibile dalla **cronologia dei commit** del repository, di cui l'autore è l'unico autore.
+- Il contributo dell'IA è **assistivo e supervisionato**: è dichiarato in questo documento ed è ricostruibile dalla **cronologia dei commit** del repository, di cui l'autore è l'unico autore, salvo dieci rigenerazioni automatiche dei documenti derivati.
 - L'autore **conserva i modelli di *prompt*** e i flussi di *prompt-engineering* impiegati, organizzati come ***skill* riutilizzabili** degli strumenti di IA e sottoposti a **revisione mensile**. Il modello di *prompt* di `+TEXTsub` è stato fissato il 31 dicembre 2026, dopo le esecuzioni registrate ([protocollo](docs/protocollo-IA-codifica.md), Task F). Le istanze dei *prompt* sul singolo luogo del testo non sono conservate: il registro ne riporta solo il codice `prompt_hash` ([`logs/README.md`](logs/README.md)).
 - Per la **codifica TEI assistita da AI**, il metodo operativo — ruolo dell'AI, prompt, cardinalità, guardie e verifica — è fissato nel [**protocollo operativo per la codifica assistita da AI**](docs/protocollo-IA-codifica.md), versionato col repository e verificabile in CI: attua in modo concreto i principi di trasparenza e sorveglianza umana dichiarati qui.
 
@@ -87,7 +87,7 @@ AI was used as a **supporting tool** for:
 - No personal or confidential data were entered beyond what is strictly necessary and lawful.
 
 ### Traceability and reproducibility
-- The AI contribution is **assistive and supervised**: it is disclosed in this document and reconstructable from the repository's **commit history**, of which the author is the sole author.
+- The AI contribution is **assistive and supervised**: it is disclosed in this document and reconstructable from the repository's **commit history**, of which the author is the sole author, except for ten automatic regenerations of the derived documents.
 - The author **keeps the *prompt* templates** and the *prompt-engineering* workflows used, organised as **reusable *skills*** for the AI tools and subject to **monthly review**. The `+TEXTsub` *prompt* template was fixed on 31 December 2026, after the recorded runs ([protocol](docs/protocollo-IA-codifica.md), Task F). The prompts instantiated on individual loci are not kept: the log records only their `prompt_hash` code ([`logs/README.md`](logs/README.md)).
 - For **AI-assisted TEI encoding**, the operational method — the AI's role, prompts, cardinalities, guards and verification — is fixed in the [**AI-assisted encoding protocol**](docs/protocollo-IA-codifica.md), versioned with the repository and CI-verifiable: it concretely implements the transparency and human-oversight principles declared here.
 

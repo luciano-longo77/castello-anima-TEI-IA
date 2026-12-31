@@ -40,7 +40,7 @@ flowchart LR
   subgraph D["Derivati, generati dagli script"]
     DD["docs/data-dictionary.md"]
     IE["docs/interventi-editoriali.md"]
-    V["vocab/<br/>vocabolario SKOS"]
+    V["vocab/castello-anima-vocab.ttl<br/>vocabolario SKOS"]
   end
   subgraph E["Parte sperimentale"]
     VA["variants/<br/>varianti IA"]
@@ -60,13 +60,13 @@ flowchart LR
 
 ## 2. Le quattro parti
 
-Le **fonti** sono gli unici file che si modificano a mano. Ogni altra parte del repository le controlla, ne deriva qualcosa o le usa come base degli esperimenti.
+Le **fonti** sono i file TEI da cui dipende il resto, e si modificano a mano. Schemi, guardie, script, varianti, registri e guide sono anch'essi scritti a mano; soltanto i **derivati** (§4) sono prodotti dagli script e non si modificano direttamente.
 
 ```mermaid
 flowchart LR
   F["<b>Fonti</b><br/>si editano a mano<br/>tei/text · tei/header · tei/taxonomy"]
-  C["<b>Controlli</b><br/>a ogni push<br/>.github/workflows · schema/"]
-  D["<b>Derivati</b><br/>generati dagli script<br/>docs/ · vocab/ · w3id/"]
+  C["<b>Controlli</b><br/>sui push e sulle pull request verso main<br/>che toccano i file di competenza<br/>.github/workflows · schema/"]
+  D["<b>Derivati</b><br/>generati dagli script<br/>docs/data-dictionary.md<br/>docs/interventi-editoriali.md<br/>vocab/castello-anima-vocab.ttl"]
   S["<b>Sperimentazione IA</b><br/>varianti e misure<br/>variants/ · logs/"]
   F --> C
   F --> D
@@ -92,19 +92,19 @@ flowchart LR
 
 ## 4. I derivati
 
-Dalla tassonomia si generano il [dizionario delle categorie](data-dictionary.md) e il [vocabolario SKOS](../vocab/), pubblicato con indirizzi stabili in [`w3id/`](../w3id/); dal testo si genera il [rendiconto degli interventi editoriali](interventi-editoriali.md). I derivati non si modificano a mano: li producono gli script di `tools/` (`gen_data_dictionary.py`, `gen_skos.py`, `estrattore_interventi.py`), e i workflow *Genera data-dictionary*, *Genera interventi-editoriali* e *Vocab SKOS* li rigenerano o ne verificano l'allineamento.
+Dalla tassonomia si generano il [dizionario delle categorie](data-dictionary.md) e il [vocabolario SKOS](../vocab/), pubblicato con indirizzi stabili su w3id.org (la configurazione è descritta in [`w3id/`](../w3id/)); dal testo si genera il [rendiconto degli interventi editoriali](interventi-editoriali.md). I derivati non si modificano a mano: li producono gli script di `tools/` (`gen_data_dictionary.py`, `gen_skos.py`, `estrattore_interventi.py`), e i workflow *Genera data-dictionary*, *Genera interventi-editoriali* e *Vocab SKOS* li rigenerano o ne verificano l'allineamento.
 
 ```mermaid
 flowchart TB
   X["<b>Tassonomia</b>"]
   T["<b>Testo</b>"]
   DD["docs/data-dictionary.md<br/>le categorie degli assi"]
-  VO["vocab/<br/>vocabolario SKOS e sito"]
-  W["w3id/<br/>indirizzi stabili"]
+  VO["vocab/castello-anima-vocab.ttl<br/>vocabolario SKOS"]
+  W["w3id.org<br/>indirizzi stabili"]
   IE["docs/interventi-editoriali.md<br/>ogni intervento marcato"]
   X --> DD
   X --> VO
-  VO --> W
+  VO -. "pubblicato su" .-> W
   T --> IE
 ```
 

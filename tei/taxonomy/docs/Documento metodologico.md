@@ -35,7 +35,7 @@ La tassonomia qui presentata non è una ontologia tematica del contenuto testual
 
 Nel contesto del *Castello dell'anima*, l'annotazione comporta necessariamente l'attivazione di categorie interpretative non neutre: funzioni retoriche, strategie prudenziali, livelli di rischio dottrinale, gradi di esposizione concettuale. La tassonomia assume come principio di base che tali categorie **non possano rimanere implicite**, né essere affidate a etichette estemporanee o a note discorsive non formalizzate.
 
-Per questo motivo la tassonomia è modellizzata come **oggetto TEI autonomo**, collocato nel `teiHeader` e separato dal corpo del testo. Essa non descrive il testo, ma **dichiara le condizioni interpretative del suo trattamento**. Il suo statuto è quindi metatestuale ed ermeneutico: la tassonomia non è un supporto dell'edizione, ma una infrastruttura concettuale che precede e governa l'annotazione.
+Per questo motivo la tassonomia è modellizzata come **oggetto TEI autonomo**, collocato nel `teiHeader` e separato dal corpo del testo. Essa non descrive il testo, ma **dichiara le condizioni interpretative del suo trattamento**. Il suo statuto è quindi metatestuale ed ermeneutico: la tassonomia è un'infrastruttura concettuale che precede e governa l'annotazione.
 
 ---
 
@@ -81,7 +81,7 @@ A questi otto assi si affiancano, come elementi `<taxonomy>` a sé, due **tasson
 
 ### 2.3 Categorie e descrizioni
 
-Ogni categoria è identificata da un `xml:id` stabile ed è obbligatoriamente accompagnata da un elemento `<catDesc>`. La descrizione non ha valore meramente documentativo, ma costituisce il **luogo in cui l'interpretazione viene resa esplicita**. Una categoria priva di `<catDesc>`, o con `<catDesc>` vuoto, è considerata metodologicamente invalida — vincolo imposto non solo a livello editoriale, ma verificato meccanicamente dal content model Relax NG e dai controlli Schematron dedicati. Questa scelta trasforma la tassonomia in uno spazio di responsabilità ermeneutica, impedendo l'uso di etichette prive di fondamento interpretativo dichiarato.
+Ogni categoria è identificata da un `xml:id` stabile ed è obbligatoriamente accompagnata da un elemento `<catDesc>`. La descrizione **rende esplicita l'interpretazione**. Una categoria priva di `<catDesc>`, o con `<catDesc>` vuoto, è considerata metodologicamente invalida — vincolo imposto non solo a livello editoriale, ma verificato meccanicamente dal content model Relax NG e dai controlli Schematron dedicati. Questa scelta trasforma la tassonomia in uno spazio di responsabilità ermeneutica, impedendo l'uso di etichette prive di fondamento interpretativo dichiarato.
 
 ---
 
@@ -128,4 +128,4 @@ L'annotazione non mira a classificare il testo, ma a **rendere visibile la strat
 
 La tassonomia interpretativa prudenziale qui presentata propone un modello alternativo all'annotazione tematica tradizionale. Formalizzando l'interpretazione come livello ontologico separato e governato, il modello consente di affrontare testi ad alta densità ermeneutica senza rinunciare al controllo metodologico.
 
-La TEI è utilizzata non solo come linguaggio di rappresentazione del testo, ma come **strumento di governo dell'atto interpretativo**. In questo senso, la tassonomia non è un complemento dell'edizione, ma una sua condizione epistemica dichiarata.
+La TEI è utilizzata non solo come linguaggio di rappresentazione del testo, ma come **strumento di governo dell'atto interpretativo**. In questo senso, la tassonomia è una condizione epistemica dichiarata dell'edizione.

@@ -82,4 +82,4 @@ Una riga per variante, schema:
 | `note` | motivazione; ed eventuale punteggio IA proposto se diverge |
 
 Insieme a **ΔI** (indice) e **Δcoesione** (D2), le quattro misure confluiscono nella tabella aggregata
-del §3.4 (T10).
+[`logs/T10-aggregato.tsv`](../logs/T10-aggregato.tsv) (T10).

@@ -3,7 +3,7 @@ name: Genera interventi-editoriali
 # Rigenera docs/interventi-editoriali.md da tei/text/castello-anima-teiText.xml e fallisce se il risultato
 # differisce dal file versionato. Il workflow è di sola lettura (contents: read):
 # non committa e non fa push. Il documento si rigenera in locale e si committa
-# con la pull request che modifical teiText, l'estrattore o questo workflow.
+# con la pull request che modifica il teiText, l'estrattore o questo workflow.
 
 on:
   push:

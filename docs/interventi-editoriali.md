@@ -210,9 +210,9 @@
 | 157 | `add` | 258v | seg-b3-c38p19-dichiaro-permettendo | inline | #ink_3-dark | medium | Qui mi dichiaro che |
 | 158 | `add` | 259r | - | inline | #ink_3-dark |  | per quanto può stare in via |
 | 159 | `add` | 259v | seg-b3-c39p5-precisazione-matrimonio | inline | #ink_3-dark |  | cioè fuor della sua capacetà, ma |
-| 160 | `add` | 259v | seg-b3-c39p5-precisazione-matrimonio | infralinear | #ink_1 |  | di essa |
+| 160 | `add` | 259v | seg-b3-c39p5-precisazione-matrimonio | infralinear | #ink_3-dark |  | di essa |
 | 161 | `add` | 259v | seg-b3-c39p6-precisazione-liberoarbitrio | inline | #ink_3-dark |  | cioè questa libertà perduta non intento  |
-| 162 | `add` | 259v | seg-b3-c39p6-precisazione-liberoarbitrio | infralinear | #ink_1 |  | o altre cose simili |
+| 162 | `add` | 259v | seg-b3-c39p6-precisazione-liberoarbitrio | infralinear | #ink_3-dark |  | cose simili |
 | 163 | `add` | 261v | seg-b3-c39p16-annichilazione-insensibile | supralinear | #ink_1 |  | di |
 | 164 | `add` | 261v | seg-b3-c39p16-declaratio-antipanteismo | inline | #ink_3-dark |  | Io mi dichiaro che in tutte queste sorti |
 | 165 | `add` | 262r | seg-b3-c39p21-corredenzione | inline | #ink_3-dark |  | Ciò s'intende unir li soi meriti con que |

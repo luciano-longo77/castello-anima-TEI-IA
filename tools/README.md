@@ -72,8 +72,8 @@ la banda, l'ancora è determinata. Per generare le `<fs>` di **molti** segmenti 
 
 Sola lettura. Apre un `teiText` compilato, legge le `<fs>`, **ricalcola I** dalle ancore e ne **verifica la
 coerenza** con la classe `#impact-*` (segnala `DIVERGE` con il motivo), valida i puntatori, mostra la
-**distribuzione** per classe e per F, ed **esporta CSV/JSON**. È l'anteprima browser di ciò che `impact_index.py`
-e lo Schematron fanno in CI.
+**distribuzione** per classe e per F, ed **esporta CSV/JSON**. È l'anteprima browser dei controlli che
+`impact_index.py` fa da riga di comando e lo Schematron in CI.
 
 ### `impact_index.py` — audit e authoring da riga di comando
 
@@ -130,7 +130,7 @@ Oltre agli aiuti all'indice d'impatto, la cartella contiene gli strumenti della 
 | `revisionDesc_guard.py` | **verifica standalone** del `revisionDesc` del teiHeader, in sola lettura: date ISO in ordine non crescente, `@who` e `@ana` (solo `fase`/`workflow`) risolti, numero di `<change>` uguale a quello dichiarato in [`../tei/header/teiHeader-GUIDA.md`](../tei/header/teiHeader-GUIDA.md); controlla anche che ogni `<?xml-model?>`/`<schemaRef>` locale punti a uno schema esistente. Fallisce (exit 1) su ogni violazione. Lancio **manuale**, non è una guardia CI |
 | `link_check.py` | **verifica standalone** della raggiungibilità degli URI esterni (VIAF, GeoNames, w3id, arXiv, DHQ…): **warning-only** (exit sempre 0). `--list` elenca gli URI senza rete. Lancio **manuale**, non è un workflow |
 
-**Generatori di artefatti derivati** (invocati dai workflow `gen-*` / `Vocab SKOS` della CI; il committato deve essere byte-identico alla rigenerazione)
+**Generatori di artefatti derivati** (`gen_edizione_skos.py` si lancia a mano; gli altri tre sono invocati dai workflow `gen-*` e `Vocab SKOS`, e il committato deve essere byte-identico alla rigenerazione)
 
 | File | Rigenera | Da |
 |---|---|---|
